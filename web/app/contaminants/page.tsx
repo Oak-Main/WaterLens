@@ -163,7 +163,7 @@ export default function ContaminantsIndexPage() {
                           href={`/contaminants/${c.code}`}
                           className="flex h-full flex-col rounded-2xl p-6 outline-none"
                         >
-                          <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="text-title-2 text-ink-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-200">
                               {c.name}
                             </h3>
