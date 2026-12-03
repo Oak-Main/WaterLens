@@ -1,0 +1,48 @@
+name: Argos visual tests
+
+# Takes screenshots of the built web app and uploads them to Argos for visual review.
+# Sign-in to Argos uses GitHub OIDC (id-token: write). There is no ARGOS_TOKEN.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: argos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  argos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          # Same Node.js version as the CI workflow.
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            visual-tests/package-lock.json
+      - name: Build the web app (same steps as the CI workflow)
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Install the visual tests
+        working-directory: visual-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run the visual tests and upload to Argos
+        working-directory: visual-tests
+        run: npx playwright test
