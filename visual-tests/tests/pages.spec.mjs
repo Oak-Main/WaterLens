@@ -54,10 +54,7 @@ for (const [name, path, expectedHeading] of PAGES) {
     await page.evaluate(settle);
     await argosScreenshot(page, name, {
       viewports: VIEWPORTS,
-      // Disposable detection control: only the two homepage captures change; no app source changes.
-      argosCSS: HIDE_CSS + (name === "home"
-        ? "\nmain { outline: 8px solid #ff00ff !important; outline-offset: -8px !important; }\n"
-        : ""),
+      argosCSS: HIDE_CSS,
       beforeScreenshot: async () => {
         await page.evaluate(settle);
         const heading = page.getByRole("heading", { level: 1 });
