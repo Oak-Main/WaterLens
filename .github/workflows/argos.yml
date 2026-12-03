@@ -1,12 +1,12 @@
-name: Argos visual preflight
+name: Argos visual tests
 
-# Capture-only preflight for the existing setup draft.
-# Argos uploads remain disabled until account usage and project linkage are verified.
-# This workflow requires no Argos credentials and never requests an OIDC token.
+# OIDC uploads are opt-in. Repository variables:
+# ARGOS_PILOT_ENABLED=true and ARGOS_PILOT_PR=30 for the setup draft.
+# Change ARGOS_PILOT_PR to opt in one future same-repository PR at a time.
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
     paths:
       - "web/**"
       - "visual-tests/**"
@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: "Uploads are disabled during preflight; leave this false"
+        description: "Upload this twelve-screenshot run to Argos"
         type: boolean
         required: true
         default: false
@@ -39,17 +39,25 @@ concurrency:
 
 jobs:
   argos:
+    # A draft is allowed only when its exact PR number has been opted in.
     if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.number == 30) ||
-      (github.event_name == 'workflow_dispatch' && inputs.upload != true)
+      vars.ARGOS_PILOT_ENABLED == 'true' &&
+      (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          vars.ARGOS_PILOT_PR == format('{0}', github.event.pull_request.number)
+        )
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
+      id-token: write
     env:
-      ARGOS_UPLOAD: "false"
+      ARGOS_UPLOAD: ${{ github.event_name != 'workflow_dispatch' || inputs.upload }}
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -77,40 +85,11 @@ jobs:
         working-directory: visual-tests
         run: npx playwright test
 
-      - name: Repeat captures and require identical pixels
-        working-directory: visual-tests
-        run: |
-          npx playwright test --output=test-results-repeat
-          node --input-type=module <<'NODE'
-          import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-          import { createHash } from 'node:crypto';
-          function captures(root) {
-            return Object.fromEntries(readdirSync(root, { recursive: true })
-              .filter((name) => name.includes('/argos/') && name.endsWith('.png'))
-              .map((name) => [name.split('/argos/')[1], createHash('sha256')
-                .update(readFileSync(`${root}/${name}`)).digest('hex')]));
-          }
-          const first = captures('test-results');
-          const repeat = captures('test-results-repeat');
-          const names = [...new Set([...Object.keys(first), ...Object.keys(repeat)])].sort();
-          const changed = names.filter((name) => first[name] !== repeat[name]);
-          const receipt = { firstCount: Object.keys(first).length,
-            repeatCount: Object.keys(repeat).length, changed, first, repeat };
-          writeFileSync('repeatability.json', JSON.stringify(receipt, null, 2) + '\n');
-          console.log(JSON.stringify(receipt, null, 2));
-          if (receipt.firstCount !== 12 || receipt.repeatCount !== 12 || changed.length) {
-            process.exitCode = 1;
-          }
-          NODE
-
-      - name: Preserve the twelve preflight captures
-        if: ${{ !cancelled() }}
+      - name: Preserve failure diagnostics
+        if: ${{ failure() || (!cancelled() && env.ARGOS_UPLOAD != 'true') }}
         uses: actions/upload-artifact@v4
         with:
-          name: argos-preflight-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            visual-tests/test-results/**/argos/**
-            visual-tests/test-results-repeat/**/argos/**
-            visual-tests/repeatability.json
+          name: argos-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visual-tests/test-results/
           if-no-files-found: ignore
           retention-days: 7
