@@ -1,25 +1,55 @@
-name: Argos visual tests
+name: Argos visual preflight
 
-# Takes screenshots of the built web app and uploads them to Argos for visual review.
-# Sign-in to Argos uses GitHub OIDC (id-token: write). There is no ARGOS_TOKEN.
+# Capture-only preflight for the existing setup draft.
+# Argos uploads remain disabled until account usage and project linkage are verified.
+# This workflow requires no Argos credentials and never requests an OIDC token.
 on:
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "web/**"
+      - "visual-tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
   push:
     branches: [main]
+    paths:
+      - "web/**"
+      - "visual-tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Uploads are disabled during preflight; leave this false"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: argos-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve main baseline runs; superseded PR captures may be cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   argos:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.number == 30) ||
+      (github.event_name == 'workflow_dispatch' && inputs.upload != true)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     env:
+      ARGOS_UPLOAD: "false"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +73,44 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-      - name: Run the visual tests and upload to Argos
+      - name: Capture visual tests (upload only when explicitly enabled)
         working-directory: visual-tests
         run: npx playwright test
+
+      - name: Repeat captures and require identical pixels
+        working-directory: visual-tests
+        run: |
+          npx playwright test --output=test-results-repeat
+          node --input-type=module <<'NODE'
+          import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          function captures(root) {
+            return Object.fromEntries(readdirSync(root, { recursive: true })
+              .filter((name) => name.includes('/argos/') && name.endsWith('.png'))
+              .map((name) => [name.split('/argos/')[1], createHash('sha256')
+                .update(readFileSync(`${root}/${name}`)).digest('hex')]));
+          }
+          const first = captures('test-results');
+          const repeat = captures('test-results-repeat');
+          const names = [...new Set([...Object.keys(first), ...Object.keys(repeat)])].sort();
+          const changed = names.filter((name) => first[name] !== repeat[name]);
+          const receipt = { firstCount: Object.keys(first).length,
+            repeatCount: Object.keys(repeat).length, changed, first, repeat };
+          writeFileSync('repeatability.json', JSON.stringify(receipt, null, 2) + '\n');
+          console.log(JSON.stringify(receipt, null, 2));
+          if (receipt.firstCount !== 12 || receipt.repeatCount !== 12 || changed.length) {
+            process.exitCode = 1;
+          }
+          NODE
+
+      - name: Preserve the twelve preflight captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: argos-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            visual-tests/test-results/**/argos/**
+            visual-tests/test-results-repeat/**/argos/**
+            visual-tests/repeatability.json
+          if-no-files-found: ignore
+          retention-days: 7

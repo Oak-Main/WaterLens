@@ -138,7 +138,7 @@ export default function ContaminantsIndexPage() {
 
       <Section>
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:gap-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:gap-12">
             <TableOfContents items={toc} className="lg:col-start-1" />
 
             <div className="space-y-14 lg:col-start-2">

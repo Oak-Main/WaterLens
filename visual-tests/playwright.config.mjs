@@ -8,18 +8,24 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // Startup runs are deliberate; a failed run must be diagnosed before retrying.
+  retries: 0,
   reporter: [
     process.env.CI ? ["dot"] : ["list"],
     [
       "@argos-ci/playwright/reporter",
-      // Screenshots are uploaded to Argos only in CI. Local runs just take them.
-      createArgosReporterOptions({ uploadToArgos: !!process.env.CI }),
+      // Both gates must be explicit; CI alone never spends the screenshot quota.
+      createArgosReporterOptions({
+        uploadToArgos: process.env.CI === "true" && process.env.ARGOS_UPLOAD === "true",
+      }),
     ],
   ],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "off",
+    screenshot: "off", // No extra Argos failure screenshots outside the twelve-image budget.
+    locale: "en-US",
+    timezoneId: "America/Los_Angeles",
     colorScheme: "light",
     // components/Reveal.tsx keeps blocks below the fold transparent until they are
     // scrolled into view. With reduced motion it renders them in their final state,

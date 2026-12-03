@@ -3,12 +3,12 @@ import { argosScreenshot } from "@argos-ci/playwright";
 
 // The homepage, then the first entries of the site's sitemap (web/app/sitemap.ts).
 const PAGES = [
-  ["home", "/"],
-  ["registry", "/registry"],
-  ["contaminants", "/contaminants"],
-  ["pws", "/pws"],
-  ["methodology", "/methodology"],
-  ["about", "/about"],
+  ["home", "/", /^Find potential water suppliers\s*and official records\.$/],
+  ["registry", "/registry", "Filter Certification Registry"],
+  ["contaminants", "/contaminants", "Drinking water contaminant glossary"],
+  ["pws", "/pws", "Water systems"],
+  ["methodology", "/methodology", "How the water system lookup works"],
+  ["about", "/about", "Closing the trust gap between water data and the people who drink it"],
 ];
 
 const VIEWPORTS = [
@@ -39,7 +39,7 @@ async function settle() {
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 }
 
-for (const [name, path] of PAGES) {
+for (const [name, path, expectedHeading] of PAGES) {
   test(`${name} (${path})`, async ({ page, baseURL }) => {
     await page.clock.setFixedTime(FIXED_NOW);
     // Only the local build is loaded: analytics, ads and other third-party requests are blocked.
@@ -49,7 +49,28 @@ for (const [name, path] of PAGES) {
     const response = await page.goto(path, { waitUntil: "networkidle" });
     // An error page must never become a baseline.
     expect(response?.status(), `${path} status`).toBe(200);
+    await expect(page).toHaveURL(new URL(path, baseURL).toString());
+    // Preserve the initial animation settling before Argos prepares the page.
     await page.evaluate(settle);
-    await argosScreenshot(page, name, { viewports: VIEWPORTS, argosCSS: HIDE_CSS });
+    await argosScreenshot(page, name, {
+      viewports: VIEWPORTS,
+      argosCSS: HIDE_CSS,
+      beforeScreenshot: async () => {
+        await page.evaluate(settle);
+        const heading = page.getByRole("heading", { level: 1 });
+        await expect(heading).toHaveText(expectedHeading);
+        await expect(heading).toBeVisible();
+
+        // This hook runs after Argos sets each viewport, before either capture.
+        const viewport = page.viewportSize();
+        expect(viewport, `${path} viewport`).not.toBeNull();
+        const scrollWidth = await page.evaluate(() =>
+          Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
+        );
+        expect(scrollWidth, `${path} overflows at ${viewport.width}px`).toBeLessThanOrEqual(
+          viewport.width + 1,
+        );
+      },
+    });
   });
 }
