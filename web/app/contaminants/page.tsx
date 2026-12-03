@@ -138,7 +138,7 @@ export default function ContaminantsIndexPage() {
 
       <Section>
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:gap-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:gap-12">
             <TableOfContents items={toc} className="lg:col-start-1" />
 
             <div className="space-y-14 lg:col-start-2">
@@ -163,7 +163,7 @@ export default function ContaminantsIndexPage() {
                           href={`/contaminants/${c.code}`}
                           className="flex h-full flex-col rounded-2xl p-6 outline-none"
                         >
-                          <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="text-title-2 text-ink-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-200">
                               {c.name}
                             </h3>
