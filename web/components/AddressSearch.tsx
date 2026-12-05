@@ -24,6 +24,7 @@ export default function AddressSearch({
   tone = "light",
   initialAddress = "",
   initialDwelling = "UNKNOWN",
+  label = "Water system address lookup",
 }: {
   variant?: "hero" | "compact";
   align?: "start" | "center";
@@ -31,6 +32,8 @@ export default function AddressSearch({
   tone?: "light" | "dark";
   initialAddress?: string;
   initialDwelling?: DwellingType;
+  /** Unique when more than one search landmark appears on the same page. */
+  label?: string;
 }) {
   const router = useRouter();
   const [address, setAddress] = useState(initialAddress);
@@ -101,7 +104,7 @@ export default function AddressSearch({
               }`
         }`}
         role="search"
-        aria-label="Water system address lookup"
+        aria-label={label}
       >
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="group flex flex-1 items-center gap-3 px-3">

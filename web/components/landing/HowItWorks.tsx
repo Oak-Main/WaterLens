@@ -95,7 +95,7 @@ export function HowItWorks() {
               <Card as="li" key={step.n} className="flex flex-col p-7">
                 <div className="flex items-center justify-between">
                   <IconTile>{step.icon}</IconTile>
-                  <span className="font-mono text-sm font-semibold text-ink-500 dark:text-ink-400">
+                  <span className="font-mono text-sm font-semibold text-ink-500 dark:text-ink-300">
                     {step.n}
                   </span>
                 </div>

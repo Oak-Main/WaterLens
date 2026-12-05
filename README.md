@@ -187,11 +187,18 @@ root:
 npm --prefix web ci
 npm --prefix web run build
 npm --prefix web run test:lookup-route
+npm --prefix web run test:a11y
 ```
 
+`test:a11y` starts the built Next.js app on an ephemeral local port and runs
+axe-core on the six D1-audited routes at 390 px and 1440 px in both light and
+dark themes. Set `A11Y_BASE_URL` to audit an already-running server, `CHROME_BIN`
+to select a Chrome executable, or `A11Y_OUTPUT_DIR` to save complete JSON results.
+
 CI installs both lockfiles, tests and typechecks the backend, then builds the
-web app and runs its production smoke suite. The smoke script starts and stops
-a local Next.js production server and uses bundled data without external APIs.
+web app, runs the axe accessibility gate, and runs its production smoke suite.
+The smoke script starts and stops a local Next.js production server and uses
+bundled data without external APIs.
 Vercel settings changes, merges that trigger production builds, and production
 deployment or promotion remain owner actions. For a failed preview, inspect the
 first build error and compare its commit and settings with the latest successful

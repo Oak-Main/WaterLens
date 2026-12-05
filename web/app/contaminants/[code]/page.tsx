@@ -179,7 +179,7 @@ function RegulationCopy({ c }: { c: ContaminantDefinition }) {
     return (
       <>
         <p>
-          The <a href={LEAD_AND_COPPER_RULE}>EPA Lead and Copper Rule</a> regulates{" "}
+          The <a href={LEAD_AND_COPPER_RULE} className="tap-target">EPA Lead and Copper Rule</a> regulates{" "}
           {c.name.toLowerCase()} through a treatment technique for corrosion control.
           The action level applies to the water system&rsquo;s 90th-percentile tap
           monitoring result. An exceedance triggers requirements under the rule.

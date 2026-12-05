@@ -81,14 +81,14 @@ function HealthContaminants({ codes }: { codes: string[] }) {
           {i > 0 ? <span aria-hidden="true">, </span> : null}
           <Link
             href={`/contaminants/${c.code}`}
-            className="underline decoration-ink-300 underline-offset-2 transition-colors hover:text-brand-700 hover:decoration-brand-400 dark:decoration-ink-500 dark:hover:text-brand-200"
+            className="tap-target underline decoration-ink-300 underline-offset-2 transition-colors hover:text-brand-700 hover:decoration-brand-400 dark:decoration-ink-500 dark:hover:text-brand-200"
           >
             {c.name}
           </Link>
         </span>
       ))}
       {rest > 0 ? (
-        <span className="text-ink-500 dark:text-ink-400"> +{rest} more</span>
+        <span className="text-ink-500 dark:text-ink-300"> +{rest} more</span>
       ) : null}
     </p>
   );
@@ -188,7 +188,7 @@ export function RegistryTable({ entries }: { entries: RegistryEntry[] }) {
                     {filter.model}
                   </div>
                   {entry.certifiers.length > 0 ? (
-                    <div className="mt-1 text-xs text-ink-500 dark:text-ink-400">
+                    <div className="mt-1 text-xs text-ink-500 dark:text-ink-300">
                       Certified by {entry.certifiers.join(", ")}
                     </div>
                   ) : null}

@@ -81,7 +81,8 @@ every `dark:` utility stayed inert.
 
 - **`ink-500` is the lightest permitted text colour**, and only on white or
   `ink-50`. `ink-400` and lighter are border/decoration values — never text.
-  (In dark mode `dark:text-ink-300/400` is light-on-dark and is fine.)
+  In dark mode use `dark:text-ink-300` for text on raised surfaces; `ink-400`
+  does not meet 4.5:1 on `surface-raised`.
 - Every `overflow-x-auto` container needs `tabIndex={0} role="region"` and an
   `aria-label`, or keyboard users cannot scroll it.
 - Focus rings follow the element's own radius and re-colour on inverse bands via
