@@ -99,6 +99,11 @@
 }
 
 @layer utilities {
+  .tap-target {
+    padding-block: 5px;
+    margin-block: -5px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -198,9 +203,10 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Disable rather than shorten: a near-zero box-shadow transition can leave
+       focus rings painted at their transparent start value. */
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
   .js .wql-reveal {

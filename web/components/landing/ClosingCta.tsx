@@ -28,7 +28,12 @@ export function ClosingCta() {
 
             <Reveal delay={80}>
               <div className="mx-auto mt-8 max-w-xl">
-                <AddressSearch variant="compact" tone="dark" align="center" />
+                <AddressSearch
+                  variant="compact"
+                  tone="dark"
+                  align="center"
+                  label="Water system address lookup at the bottom of the page"
+                />
               </div>
 
               <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-relaxed text-brand-200">

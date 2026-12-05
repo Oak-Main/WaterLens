@@ -119,7 +119,7 @@ export default function RegistryPage() {
                 <Card as="li" key={s} className="flex flex-col p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <StandardBadge standard={s} />
-                    <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
+                    <span className="text-xs font-medium text-ink-500 dark:text-ink-300">
                       {scopePhrase(s)}
                     </span>
                   </div>

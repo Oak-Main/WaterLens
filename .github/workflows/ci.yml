@@ -45,6 +45,11 @@ jobs:
       - name: Build web app
         working-directory: web
         run: npm run build
+      - name: Audit accessibility with axe
+        working-directory: web
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: npm run test:a11y
       - name: Test sitemap verifier failure paths
         working-directory: web
         run: npm run test:sitemap-verifier

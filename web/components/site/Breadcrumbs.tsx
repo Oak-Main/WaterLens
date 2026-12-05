@@ -41,7 +41,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {c.href ? (
                 <Link
                   href={c.href}
-                  className="transition-colors hover:text-brand-700 dark:hover:text-brand-200"
+                  className="tap-target transition-colors hover:text-brand-700 dark:hover:text-brand-200"
                 >
                   {c.label}
                 </Link>
