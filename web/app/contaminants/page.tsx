@@ -174,7 +174,7 @@ export default function ContaminantsIndexPage() {
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-2">
                             <Badge tone="brand">{limitText(c)}</Badge>
-                            <span className="text-xs text-ink-500 dark:text-ink-400">
+                            <span className="text-xs text-ink-500 dark:text-ink-300">
                               Goal: {goalText(c)}
                             </span>
                           </div>

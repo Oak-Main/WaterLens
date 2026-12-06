@@ -283,7 +283,7 @@ export function Stat({
         <div
           className={cx(
             "mt-0.5 text-xs",
-            inverse ? "text-brand-200/85" : "text-ink-500 dark:text-ink-400"
+            inverse ? "text-brand-200/85" : "text-ink-500 dark:text-ink-300"
           )}
         >
           {sub}

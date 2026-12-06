@@ -105,7 +105,7 @@ export function Differentiators() {
                       </div>
                     </td>
                     <td className="px-6 py-5">
-                      <div className="flex gap-2.5 text-sm text-ink-500 dark:text-ink-400">
+                      <div className="flex gap-2.5 text-sm text-ink-500 dark:text-ink-300">
                         <span className="mt-0.5 shrink-0 text-ink-400 dark:text-ink-500" aria-hidden="true">
                           <DashIcon />
                         </span>
@@ -135,7 +135,7 @@ export function Differentiators() {
                     {row.ours}
                   </span>
                 </div>
-                <div className="mt-2.5 flex gap-2.5 text-sm text-ink-500 dark:text-ink-400">
+                <div className="mt-2.5 flex gap-2.5 text-sm text-ink-500 dark:text-ink-300">
                   <span className="mt-0.5 shrink-0 text-ink-400 dark:text-ink-500" aria-hidden="true">
                     <DashIcon />
                   </span>
