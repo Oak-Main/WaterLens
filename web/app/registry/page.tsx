@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import {
   Card,
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/registry" },
   openGraph: {
-    title: "Filter Certification Registry · WaterQualityLens",
+    title: `Filter Certification Registry · ${SITE_NAME}`,
     description: DESCRIPTION,
     type: "website",
     url: "/registry",

@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { PAID_OFFERS_ENABLED } from "@/lib/offers";
 import { Button, Container } from "@/components/ui";
@@ -74,7 +75,7 @@ export function SiteFooter() {
             {DISCLAIMER_MEDICAL}
           </p>
           <div className="mt-4 flex flex-col justify-between gap-2 text-sm leading-relaxed text-ink-600 sm:flex-row dark:text-ink-300">
-            <span>© {new Date().getFullYear()} WaterQualityLens. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</span>
             <span className="max-w-xl">
               {PAID_OFFERS_ENABLED
                 ? "Some hardware links are affiliate placements, disclosed before the links. Commercial ranking never overrides data."

@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
@@ -25,7 +26,7 @@ export function generateMetadata(): Metadata {
     description,
     alternates: { canonical: "/methodology" },
     openGraph: {
-      title: `${title} · WaterQualityLens`,
+      title: `${title} · ${SITE_NAME}`,
       description,
       type: "article",
       url: "/methodology",

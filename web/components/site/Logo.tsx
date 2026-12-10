@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 
 /**
@@ -12,7 +13,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       className={`inline-flex items-center gap-2.5 font-semibold tracking-tight text-ink-900 dark:text-white ${className ?? ""}`}
-      aria-label="WaterQualityLens home"
+      aria-label={`${SITE_NAME} home`}
     >
       <svg
         width="28"
@@ -41,8 +42,7 @@ export function Logo({ className }: { className?: string }) {
         />
       </svg>
       <span className="text-[1.05rem]">
-        WaterQuality
-        <span className="text-brand-600 dark:text-brand-300">Lens</span>
+        {SITE_NAME}
       </span>
     </Link>
   );

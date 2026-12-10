@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import { PAID_OFFERS_ENABLED } from "@/lib/offers";
 import { Container, Section, SectionHeading, Card, Eyebrow, Badge } from "@/components/ui";
@@ -17,7 +18,7 @@ export function generateMetadata(): Metadata {
     description,
     alternates: { canonical: "/about" },
     openGraph: {
-      title: `${title} · WaterQualityLens`,
+      title: `${title} · ${SITE_NAME}`,
       description,
       type: "article",
       url: "/about",

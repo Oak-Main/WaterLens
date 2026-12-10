@@ -1,8 +1,9 @@
+import { SITE_NAME } from "@/lib/site";
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 export const alt =
-  "WaterQualityLens — public water system records and official reports.";
+  `${SITE_NAME} — public water system records and official reports.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -80,8 +81,7 @@ export default function OpengraphImage() {
               />
             </svg>
             <div style={{ display: "flex", fontSize: 30, fontWeight: 600 }}>
-              <span>WaterQuality</span>
-              <span style={{ color: "#7cb6d8" }}>Lens</span>
+              <span>{SITE_NAME}</span>
             </div>
           </div>
 
