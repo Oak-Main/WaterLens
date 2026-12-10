@@ -1,3 +1,4 @@
+import { SITE_NAME, SITE_TITLE } from "@/lib/site";
 import type { Metadata } from "next";
 import { Hero } from "@/components/landing/Hero";
 import { TrustStrip } from "@/components/landing/TrustStrip";
@@ -8,13 +9,14 @@ import { EducationTeaser } from "@/components/landing/EducationTeaser";
 import { ClosingCta } from "@/components/landing/ClosingCta";
 
 export const metadata: Metadata = {
-  title: "WaterQualityLens — Public water system records",
+  title: SITE_TITLE,
   description:
     "Search EPA ZIP coverage, follow links to official water records, and browse independent filter certifications.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "WaterQualityLens — Public water system records",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
     description:
       "Find a potential public water system, official water records, and independent filter certifications.",
     url: "/",
@@ -27,7 +29,7 @@ const faqJsonLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How does WaterQualityLens find my water system?",
+      name: `How does ${SITE_NAME} find my water system?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: "Where the EPA registry lists ZIP coverage, lookup can suggest a system. Check your water bill to confirm which system serves your address.",
@@ -51,7 +53,7 @@ const faqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "Does WaterQualityLens make medical claims?",
+      name: `Does ${SITE_NAME} make medical claims?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: "No. We report water-system engineering data and hardware certifications. We do not diagnose exposure, predict health outcomes, or provide medical advice.",

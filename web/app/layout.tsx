@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SiteNav } from "@/components/site/SiteNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 const SITE_DESC =
   "Look up a potential water system, find official water records, and browse independent filter certifications.";
 
@@ -31,8 +31,8 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "WaterQualityLens — Public water system records",
-    template: "%s · WaterQualityLens",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESC,
   applicationName: SITE_NAME,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: "WaterQualityLens — Public water system records",
+    title: SITE_TITLE,
     description: SITE_DESC,
   },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESC },

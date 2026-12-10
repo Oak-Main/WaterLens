@@ -7,4 +7,5 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.taptoglass.com"
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "WaterQualityLens";
+export const SITE_NAME = "TapToGlass";
+export const SITE_TITLE = `${SITE_NAME} — Public water system records`;

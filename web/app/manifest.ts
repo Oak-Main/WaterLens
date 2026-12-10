@@ -1,9 +1,10 @@
+import { SITE_NAME } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "WaterQualityLens — public water system records",
-    short_name: "WaterQualityLens",
+    name: `${SITE_NAME} — public water system records`,
+    short_name: SITE_NAME,
     description:
       "Look up possible water systems by ZIP code, find official reports, and browse independent filter certifications.",
     start_url: "/",

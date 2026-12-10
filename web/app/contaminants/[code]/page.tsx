@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -158,7 +159,7 @@ export async function generateMetadata(
     description,
     alternates: { canonical: `/contaminants/${c.code}` },
     openGraph: {
-      title: `${c.name} in Drinking Water · WaterQualityLens`,
+      title: `${c.name} in Drinking Water · ${SITE_NAME}`,
       description,
       type: "article",
       url: `/contaminants/${c.code}`,

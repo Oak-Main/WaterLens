@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/pws" },
   openGraph: {
-    title: `${TITLE} · WaterQualityLens`,
+    title: `${TITLE} · ${SITE_NAME}`,
     description: DESCRIPTION,
     url: "/pws",
     type: "website",

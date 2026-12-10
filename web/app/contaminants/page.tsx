@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Card, Container, Eyebrow, Pill, Section } from "@/components/ui";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/contaminants" },
   openGraph: {
-    title: "Drinking Water Contaminant Glossary · WaterQualityLens",
+    title: `Drinking Water Contaminant Glossary · ${SITE_NAME}`,
     description: DESCRIPTION,
     type: "website",
     url: "/contaminants",
