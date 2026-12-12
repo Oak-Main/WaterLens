@@ -112,6 +112,22 @@ export function HowItWorks() {
             ))}
           </ol>
         </Reveal>
+        <details id="water-report" className="mt-8 rounded-2xl bg-white px-6 text-ink-900 shadow-sm dark:bg-ink-900 dark:text-white">
+          <summary className="cursor-pointer py-5 text-lg font-semibold focus-visible:outline focus-visible:outline-2">
+            Which water report covers your home?
+          </summary>
+          <div className="max-w-3xl space-y-4 pb-6 leading-relaxed">
+            <p>Start with the name of your water supplier. The city on your mailing address may have several water systems, and a ZIP code alone can point to the wrong one. Look for the drinking water provider on your bill. If a landlord or building manager handles the account, ask for the supplier’s name and public water system number. You can do this without entering your street address into a public search form.</p>
+            <p>Search the utility’s website for “annual drinking water quality report” or “Consumer Confidence Report.” The <a className="font-semibold underline underline-offset-4" href="https://www.epa.gov/ccr/ccr-information-consumers">EPA consumer guide</a> links to a federal search tool if the report is hard to find. Check the name on the cover before you use the results. A wastewater or sewer bill can list a different agency.</p>
+            <p>These three examples cover tests conducted in 2025. The year on the cover matters more than the date you downloaded the file.</p>
+            <ul className="space-y-3"><li className="ml-5 list-disc"><a className="font-semibold underline underline-offset-4" href="https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf">City of San Diego (PDF)</a> identifies its system as 3710020. Match that number with the utility serving your building before applying the report to your household.</li>
+            <li className="ml-5 list-disc"><a className="font-semibold underline underline-offset-4" href="https://www.phoenix.gov/content/dam/phoenix/waterservicessite/documents/wsdprimarywqr.pdf">City of Phoenix (PDF)</a> publishes a system report. Use the <a className="font-semibold underline underline-offset-4" href="https://www.phoenix.gov/administration/departments/waterservices/water-quality/water-quality-reports.html">report archive</a> to choose a particular year or language if the current file changes.</li>
+            <li className="ml-5 list-disc"><a className="font-semibold underline underline-offset-4" href="https://www.cityofmadison.com/water/documents/water-quality/WaterQualityEnglish.pdf">Madison Water Utility, Wisconsin (PDF)</a> describes where the city’s groundwater comes from. Its <a className="font-semibold underline underline-offset-4" href="https://www.cityofmadison.com/news/2026-05-26/madison-water-utility-releases-latest-annual-drinking-water-quality-report">May 26, 2026 announcement</a> confirms the reporting year.</li></ul>
+            <p>Use the annual report to understand the system’s water sources, the substances the utility measured and how it reported those results. Read the units and footnotes before comparing two tables. A result from a system sampling point cannot tell you what a sample from your kitchen faucet would show.</p>
+            <p>For an interruption or advisory today, check the supplier’s current alerts and follow the instructions for the affected area. If your question concerns a particular tap, ask the supplier or local health department how to arrange the appropriate testing. If you have a private well, confirm which local well-testing guidance applies instead of assuming the nearby city’s report covers your water.</p>
+            <p className="text-sm">Report links checked December 11, 2026.</p>
+          </div>
+        </details>
       </Container>
     </Section>
   );
