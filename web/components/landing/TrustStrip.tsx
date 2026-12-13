@@ -83,13 +83,13 @@ const SIGNALS: { icon: ReactNode; label: string; detail: string }[] = [
   },
   {
     icon: <BadgeCheckIcon />,
-    label: "Independent NSF/ANSI verification",
-    detail: "NSF · WQA · IAPMO · audited quarterly",
+    label: "Filter claim guide",
+    detail: "Model · cartridge · contaminant",
   },
   {
     icon: <ScaleIcon />,
     label: "No fear-based ratings",
-    detail: "Federal MCLs · no proprietary scores",
+    detail: "Federal and state references",
   },
 ];
 

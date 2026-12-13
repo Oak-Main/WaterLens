@@ -16,49 +16,19 @@ import { ViolationsList } from "@/components/results/ViolationsList";
 import { MatchTier } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { runLookup } from "@/lib/lookup";
-import type { DwellingType } from "@/lib/types";
+import { cookies } from "next/headers";
+import { epaWaterSystemUrl } from "@/lib/public-water-systems";
 
-const MIN_ADDRESS_LENGTH = 5;
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Water report",
+  description: "Check possible suppliers and find official water records.",
+  robots: { index: false, follow: false },
+};
 
-type SearchParams = { [key: string]: string | string[] | undefined };
-
-function firstParam(value: string | string[] | undefined): string {
-  return (Array.isArray(value) ? value[0] : value) ?? "";
-}
-
-function parseDwelling(value: string | string[] | undefined): DwellingType {
-  const v = firstParam(value);
-  if (v === "SINGLE_FAMILY" || v === "MULTI_FAMILY_RENTAL" || v === "UNKNOWN") return v;
-  return "UNKNOWN";
-}
-
-export async function generateMetadata(
-  props: {
-    searchParams?: Promise<SearchParams>;
-  }
-): Promise<Metadata> {
-  const searchParams = await props.searchParams;
-  const address = firstParam(searchParams?.address).trim();
-  const title = address ? `Water report for ${address}` : "Water report";
-  return {
-    title,
-    description: "Look up a potential water system and find official records.",
-    // The results page is dynamic and address-specific; keep it out of the index.
-    robots: { index: false, follow: false },
-  };
-}
-
-export default async function ResultsPage(
-  props: {
-    searchParams?: Promise<SearchParams>;
-  }
-) {
-  const searchParams = await props.searchParams;
-  const address = firstParam(searchParams?.address).trim();
-  const dwelling = parseDwelling(searchParams?.dwelling_type);
-
-  // --- State 0: no / too-short address — friendly prompt. -------------------
-  if (address.length < MIN_ADDRESS_LENGTH) {
+export default async function ResultsPage() {
+  const address = (await cookies()).get("water-zip")?.value ?? "";
+  if (!/^\d{5}$/.test(address)) {
     return (
       <Section tone="sunken" density="loose">
         <Container>
@@ -66,20 +36,20 @@ export default async function ResultsPage(
             <p className="text-eyebrow uppercase text-brand-600 dark:text-brand-300">
               Water report
             </p>
-            <h1 className="mt-3 text-display-2">Enter an address to see its water report</h1>
+            <h1 className="mt-3 text-display-2">Enter your ZIP code to find possible suppliers</h1>
             <p className="mx-auto mt-4 max-w-xl text-lede text-ink-600 dark:text-ink-300">
               Lookup can suggest a system where the EPA ZIP registry has coverage. The water systems directory links to official records.
             </p>
           </div>
           <div className="mx-auto mt-8 max-w-2xl">
-            <AddressSearch variant="compact" initialAddress={address} initialDwelling={dwelling} />
+            <AddressSearch variant="compact" />
           </div>
         </Container>
       </Section>
     );
   }
 
-  const result = await runLookup(address, dwelling);
+  const result = await runLookup(address);
   const matched = result.utility != null && result.match.tier !== MatchTier.NONE;
   const hasExceedances = result.detected_contaminants.length > 0;
   const noSamples = result.meta.resolution === "ZIP_REGISTRY";
@@ -96,7 +66,6 @@ export default async function ResultsPage(
               <AddressSearch
                 variant="compact"
                 initialAddress={result.query.address}
-                initialDwelling={result.query.dwelling_type}
               />
             </div>
           </div>
@@ -144,6 +113,19 @@ export default async function ResultsPage(
           </div>
 
           <div className="space-y-10">
+            {result.candidates && result.candidates.length > 1 && (
+              <section className="rounded-2xl border border-hairline bg-surface-raised p-6">
+                <h2 className="text-title-2">Possible suppliers in this ZIP code</h2>
+                <p className="my-3">Check the name and system ID on your water bill or contact your utility. The first listing does not confirm service.</p>
+                <ul className="divide-y divide-hairline">
+                  {result.candidates.map(system => (
+                    <li key={system.pwsid} className="py-3">
+                      <a href={epaWaterSystemUrl(system.pwsid)} className="font-medium underline underline-offset-4">{system.name} · {system.pwsid}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
               <div className="space-y-6">
                 <UtilityHeader utility={result.utility} freshness={result.data_freshness} />

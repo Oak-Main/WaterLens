@@ -15,7 +15,7 @@ const nextBin = require.resolve("next/dist/bin/next");
 
 // Selected from the rendered internal-link crawl documented in the D1 evidence:
 // home plus the five most-linked non-home pages (ties broken by link occurrences).
-const ROUTES = ["/", "/methodology", "/contaminants", "/registry", "/about", "/pws"];
+const ROUTES = ["/", "/methodology", "/contaminants", "/registry", "/about", "/pws", "/contaminants/CR6", "/contaminants/3014", "/contaminants/3100", "/contaminants/PB90", "/contaminants/1020"];
 const STATES = [
   { name: "desktop-light", viewport: { width: 1440, height: 900 }, theme: "light" },
   { name: "mobile-light", viewport: { width: 390, height: 844 }, theme: "light" },

@@ -9,7 +9,7 @@ const groups = [
   {
     title: "Product",
     links: [
-      { href: "/#lookup", label: "Address lookup" },
+      { href: "/#lookup", label: "ZIP lookup" },
       { href: "/pws", label: "Water systems" },
       { href: "/registry", label: "Filter Certification Registry" },
       { href: "/contaminants", label: "Contaminant glossary" },
@@ -28,7 +28,7 @@ const groups = [
     links: [
       { href: "/methodology#sources", label: "EPA SDWIS / Envirofacts" },
       { href: "/pws", label: "Official utility records" },
-      { href: "/registry", label: "NSF / WQA certifications" },
+      { href: "/registry", label: "Filter standards" },
     ],
   },
 ];
@@ -41,7 +41,7 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-              Official water system records and independent filter certification references.
+              Official water system records and a guide to filter claims.
             </p>
             <Button href="/#lookup" variant="secondary" size="sm" className="mt-5">
               Check my water

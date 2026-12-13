@@ -26,9 +26,9 @@ const references = [
     href: "/registry",
     title: "Filter Certification Registry",
     count: FILTERS.length,
-    unit: "certified filters",
+    unit: "filter models",
     description:
-      "Independently certified filtration, listed by the NSF/ANSI standard each unit actually holds.",
+      "Look up a model and learn how to check the exact reduction claim.",
   },
   {
     href: "/pws",
@@ -79,7 +79,7 @@ export default function NotFound() {
             </h1>
             <p className="mx-auto mt-4 max-w-md text-lede text-ink-600 dark:text-ink-300">
               The link may be outdated or the page may have moved. Your water data
-              is still a single lookup away — start from your address, or head back
+              is still a single lookup away — start from your ZIP code, or head back
               to the homepage.
             </p>
 

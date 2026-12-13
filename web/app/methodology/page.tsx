@@ -8,7 +8,7 @@ import {
   Card,
   Eyebrow,
   Badge,
-  Pill,
+
 } from "@/components/ui";
 import { Prose } from "@/components/institutional/Prose";
 import {
@@ -20,7 +20,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export function generateMetadata(): Metadata {
   const title = "Methodology";
   const description =
-    "How Tap to Glass uses the EPA ZIP registry, links to official water quality records, and presents filter certifications.";
+    "How Tap to Glass uses the EPA ZIP registry, links to official water quality records, and explains filter claims.";
   return {
     title,
     description,
@@ -35,9 +35,9 @@ export function generateMetadata(): Metadata {
 }
 
 const TOC: TocItem[] = [
-  { id: "resolution", label: "01 · Address resolution" },
+  { id: "resolution", label: "01 · ZIP lookup" },
   { id: "data", label: "02 · Data sourcing" },
-  { id: "matching", label: "03 · Filter matching" },
+  { id: "matching", label: "03 · Filter claims" },
   { id: "sources", label: "04 · Data & licensing" },
 ];
 
@@ -55,68 +55,11 @@ const SOURCES: {
   },
   {
     name: "NSF/ANSI, WQA, and IAPMO certification registries",
-    role: "Independent product certifications that back the filter database — curated and quarterly-audited against the source registries.",
-    license: "Curated from public certification listings",
+    role: "Check the precise model, cartridge, reduction claim, capacity and operating conditions in a current directory listing.",
+    license: "Consult the certifier’s current listing",
     tone: "verdant",
   },
 ];
-
-const STANDARDS: {
-  code: string;
-  label: string;
-  health: "health" | "aesthetic" | "material" | "retired";
-  note: string;
-}[] = [
-  {
-    code: "NSF 53",
-    label: "Health effects",
-    health: "health",
-    note: "Lead, VOCs, chromium, and (post-2022) PFAS. Satisfies a health hazard.",
-  },
-  {
-    code: "NSF 58",
-    label: "Reverse osmosis",
-    health: "health",
-    note: "Dissolved inorganics, arsenic, nitrate, and total PFAS. The only class that satisfies nitrate.",
-  },
-  {
-    code: "NSF 401",
-    label: "Emerging compounds",
-    health: "health",
-    note: "Trace pharmaceuticals and emerging contaminants. Satisfies a health hazard.",
-  },
-  {
-    code: "NSF 42",
-    label: "Aesthetic",
-    health: "aesthetic",
-    note: "Taste, odor, and chlorine — not a health claim. Isolated from hazard matching.",
-  },
-  {
-    code: "NSF 372",
-    label: "Lead-free materials",
-    health: "material",
-    note: "Certifies the device is made of lead-free materials — not that it removes lead.",
-  },
-  {
-    code: "P473",
-    label: "Retired 2022",
-    health: "retired",
-    note: "Folded into NSF 53 and 58; never treated as a standalone qualification.",
-  },
-];
-
-function healthBadge(kind: (typeof STANDARDS)[number]["health"]) {
-  switch (kind) {
-    case "health":
-      return <Badge tone="verdant">Qualifies</Badge>;
-    case "aesthetic":
-      return <Badge tone="ink">Aesthetic only</Badge>;
-    case "material":
-      return <Badge tone="ink">Materials only</Badge>;
-    case "retired":
-      return <Badge tone="ink">Retired</Badge>;
-  }
-}
 
 /**
  * All four parts of the document carry a number, so the sequence never breaks
@@ -148,8 +91,7 @@ export default function MethodologyPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lede text-ink-600 dark:text-ink-300">
               The lookup uses EPA ZIP records to identify possible water systems.
-              The directory links to official records. The certification registry
-              provides a reference by filter and contaminant.
+              The directory links to official records. The filter registry explains how to check a reduction claim.
             </p>
             <div className="mt-8 flex flex-wrap gap-2.5">
               <Badge tone="brand">EPA ZIP registry</Badge>
@@ -173,18 +115,15 @@ export default function MethodologyPage() {
                 className="scroll-mt-24"
               >
                 <SectionHeading
-                  eyebrow={<StepLabel n="01">Address resolution</StepLabel>}
+                  eyebrow={<StepLabel n="01">ZIP lookup</StepLabel>}
                   id="resolution-h"
-                  title="Resolving your address to a water system"
+                  title="Finding potential water systems"
                   lede="The EPA ZIP registry provides potential water systems. Confirm your supplier on your water bill."
                 />
 
                 <Prose className="mt-6">
                   <p>
-                    The lookup uses a ZIP code from the address or the Census geocoder.
-                    If the registry returns multiple systems, the lookup shows one
-                    candidate based on the population figures in the retrieved records.
-                    Confirm the supplier for your address with your water bill.
+                    Our form sends only a five-digit ZIP code. EPA registry coverage varies, and more than one supplier may serve a ZIP. We list possible systems so you can confirm the name and ID with your utility or water bill.
                   </p>
                 </Prose>
               </section>
@@ -246,117 +185,24 @@ export default function MethodologyPage() {
                 </div>
               </section>
 
-              {/* 03 — Filter matching */}
+              {/* 03 — Filter claims */}
               <section
                 id="matching"
                 aria-labelledby="matching-h"
                 className="scroll-mt-24"
               >
                 <SectionHeading
-                  eyebrow={<StepLabel n="03">Filter matching</StepLabel>}
+                  eyebrow={<StepLabel n="03">Filter claims</StepLabel>}
                   id="matching-h"
-                  title="Matching filters to hazards, honestly"
-                  lede="Recommending hardware is a coverage problem, not a marketing one. We solve a constrained set-cover: find the smallest set of genuinely certified products that addresses every health hazard in your report — and eliminate anything that only appears to help."
+                  title="How to verify a filter claim"
+                  lede="We list models for reference and withhold recommendations while certifications are under review."
                 />
 
                 <Prose className="mt-6">
-                  <p>
-                    The constraints are strict, and they are what make the answer
-                    trustworthy:
-                  </p>
-                  <ul>
-                    <li>
-                      Only <strong>NSF/ANSI 53, 58, and 401</strong>{" "}
-                      certifications can satisfy a health hazard. A product must
-                      carry a relevant health-effects certification to be eligible
-                      at all.
-                    </li>
-                    <li>
-                      <strong>NSF 42, NSF 372, and the retired P473</strong> are
-                      isolated from hazard matching. Aesthetic, materials, and
-                      obsolete certifications never count toward removing a
-                      contaminant.
-                    </li>
-                    <li>
-                      <strong>Nitrate is reverse-osmosis only.</strong>{" "}
-                      Carbon-based pitcher, faucet, and under-sink filters cannot
-                      remove it; only NSF 58 (or specific ion-exchange) systems
-                      qualify.
-                    </li>
-                    <li>
-                      <strong>Partial matches are eliminated.</strong> A product
-                      that covers some but not all of your hazards is not offered
-                      as if it were a complete solution.
-                    </li>
-                  </ul>
-                  <p>
-                    The result is a short, defensible set of options in which the
-                    recommendation follows the data. Commercial considerations
-                    never reorder scientific fit; a product link, paid or not,
-                    earns its place only after the product has qualified on the
-                    certification.
-                  </p>
+                  <p>Start with the certifier named on the label. Find the exact system and replacement cartridge in its current directory. Check the named contaminant, capacity, operating conditions and replacement interval.</p>
+                  <p>A laboratory test report or a standard number by itself cannot establish an active certification for that combination. If the documents disagree, confirm the listing with the certifier before relying on the claim.</p>
+                  <p><a href="/registry">Read the guide to filter standards and lead reduction</a></p>
                 </Prose>
-
-                <div
-                  className="mt-10 overflow-x-auto"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="Certification standards and how each is treated in filter matching, scrollable"
-                >
-                  <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-                    <caption className="sr-only">
-                      How each certification standard is treated in filter
-                      matching
-                    </caption>
-                    <thead>
-                      <tr className="border-b-2 border-ink-200 dark:border-white/15">
-                        <th
-                          scope="col"
-                          className="py-3 pr-4 font-semibold text-ink-900 dark:text-white"
-                        >
-                          Standard
-                        </th>
-                        <th
-                          scope="col"
-                          className="py-3 pr-4 font-semibold text-ink-900 dark:text-white"
-                        >
-                          Scope
-                        </th>
-                        <th
-                          scope="col"
-                          className="py-3 pr-4 font-semibold text-ink-900 dark:text-white"
-                        >
-                          Treatment
-                        </th>
-                        <th
-                          scope="col"
-                          className="py-3 font-semibold text-ink-900 dark:text-white"
-                        >
-                          What it means
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {STANDARDS.map((s) => (
-                        <tr key={s.code} className="border-b border-hairline align-top">
-                          <td className="py-4 pr-4">
-                            <Pill tone={s.health === "health" ? "verdant" : "ink"}>
-                              {s.code}
-                            </Pill>
-                          </td>
-                          <td className="py-4 pr-4 text-ink-700 dark:text-ink-200">
-                            {s.label}
-                          </td>
-                          <td className="py-4 pr-4">{healthBadge(s.health)}</td>
-                          <td className="py-4 text-ink-600 dark:text-ink-300">
-                            {s.note}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
               </section>
 
               {/* 04 — Data & licensing */}
@@ -389,10 +235,7 @@ export default function MethodologyPage() {
                 </ul>
 
                 <p className="mt-8 max-w-2xl text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-                  The registry lookup uses EPA ZIP associations. Certification data is curated from the
-                  NSF/ANSI, WQA, and IAPMO registries and audited quarterly. We
-                  report municipal engineering data only; WaterQualityLens is not
-                  a medical device.
+                  The lookup uses EPA ZIP associations. Consult the supplier or regulator for compliance findings and current public notices.
                 </p>
               </section>
             </div>

@@ -36,7 +36,7 @@ const ROWS: Row[] = [
   },
   {
     dimension: "Filter verification",
-    ours: "SKU-level, independent NSF/ANSI certification for each contaminant",
+    ours: "Model directory with guidance for checking reduction claims",
     others: "Broad brand affiliate links, not verified per-contaminant SKUs",
   },
   {
@@ -54,7 +54,7 @@ export function Differentiators() {
           <SectionHeading
             eyebrow="Why we’re different"
             title="An auditor’s standard, not an advocacy pitch"
-            lede="Most water-quality tools are built to alarm or to sell. We link to official water records and list independent filter certifications. Here is how that compares to the common approaches."
+          lede="See how we explain the limits of ZIP coverage, link to official water records and help you check filter claims."
           />
         </Reveal>
 

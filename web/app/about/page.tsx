@@ -49,12 +49,12 @@ const AUDIENCES: { group: string; who: string; need: string }[] = [
   {
     group: "Households making a decision",
     who: "Parents, expecting families, and renters",
-    need: "A clear, non-alarmist read on what is in the water and which certified filter — if any — actually addresses it.",
+    need: "Guidance on reading water reports and checking a filter’s reduction claims.",
   },
   {
     group: "Property professionals",
     who: "Homebuyers, realtors, and property managers",
-    need: "Defensible, address-level documentation with provenance they can share and stand behind during a transaction.",
+    need: "Official utility records with links to the original source.",
   },
 ];
 
@@ -110,13 +110,7 @@ export default function AboutPage() {
                     levels, sampling regimes, and certification standards.
                   </p>
                   <p>
-                    WaterQualityLens exists to close that gap. We take the same
-                    public municipal data and present it plainly — every value
-                    with its source, every uncertainty labeled, every
-                    recommendation traceable to an independent certification. Our
-                    measure of success is simple: you leave knowing more than you
-                    did, and trusting that what you were told is exactly what the
-                    record says.
+                    WaterQualityLens explains how to read your utility report, where to look for local notices and how to check a filter’s claims. We flag missing records so you can see what still needs confirmation.
                   </p>
                 </Prose>
               </section>
@@ -250,15 +244,11 @@ export default function AboutPage() {
                 <Prose className="mt-6">
                   <p>
                     {PAID_OFFERS_ENABLED
-                      ? "Some hardware links are affiliate placements, and a notice appears before them. We keep that revenue from ever touching the science: a product can only appear after it has independently qualified on the relevant NSF/ANSI health certification for a detected contaminant. Commercial ranking never overrides the data."
-                      : "Hardware links go straight to the manufacturers today and the lab-test link to SimpleLab's Tap Score. None carries affiliate tracking, so we earn no commission from them. If that changes, a notice will appear before any paid link. Either way, a product can only appear after it has independently qualified on the relevant NSF/ANSI health certification for a detected contaminant, and commercial ranking never overrides the data."}
+                      ? "We disclose paid links before you follow them."
+                      : "We earn no commission from the links on these pages."}
                   </p>
                   <p>
-                    Display advertising is restricted, and it never appears
-                    between the address input and the data it returns. The path
-                    from your question to the objective answer stays clear of
-                    anything we are paid to show. If a recommendation would not
-                    survive scrutiny on the certification alone, it does not run.
+                    The registry lists models for reference. We withhold recommendations until a certifier’s listing confirms the exact model, cartridge and reduction claim.
                   </p>
                 </Prose>
               </section>

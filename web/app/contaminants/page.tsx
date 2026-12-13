@@ -1,19 +1,18 @@
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Card, Container, Eyebrow, Pill, Section } from "@/components/ui";
+import { Card, Container, Eyebrow, Pill, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import {
   TableOfContents,
   type TocItem,
 } from "@/components/institutional/TableOfContents";
-import { CONTAMINANTS } from "@/lib/data";
-import { usesActionLevel } from "@/lib/regulatory-reference";
-import { formatUnit, formatValue } from "@/lib/format";
 import type { ContaminantDefinition } from "@/lib/types";
+import { CONTAMINANTS } from "@/lib/data";
+import { reference } from "@/lib/regulatory-reference";
 
 const DESCRIPTION =
-  "A plain-language reference for the drinking water contaminants tracked under the EPA Safe Drinking Water Act — legal limits (MCL), action levels, health goals (MCLG), units, and documented health effects for lead, PFAS, arsenic, nitrate, disinfection byproducts, and more.";
+  "Look up federal and state drinking water standards, public health goals, and when a water system needs follow-up testing.";
 
 export const metadata: Metadata = {
   title: "Drinking Water Contaminant Glossary",
@@ -26,25 +25,6 @@ export const metadata: Metadata = {
     url: "/contaminants",
   },
 };
-
-function firstSentence(text?: string): string {
-  if (!text) return "";
-  const match = text.match(/^[^.]*\./);
-  return (match ? match[0] : text).trim();
-}
-
-function limitText(c: ContaminantDefinition): string {
-  if (usesActionLevel(c.code)) return "Action level (90th percentile)";
-  const unit = formatUnit(c.unit);
-  if (c.mcl == null) return "No federal MCL";
-  return `${formatValue(c.mcl, unit)} MCL`;
-}
-
-function goalText(c: ContaminantDefinition): string {
-  const unit = formatUnit(c.unit);
-  if (c.health_goal == null) return "—";
-  return c.health_goal === 0 ? "0 (no safe level)" : formatValue(c.health_goal, unit);
-}
 
 function categorySlug(category: string): string {
   return `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
@@ -85,11 +65,9 @@ export default function ContaminantsIndexPage() {
               Drinking water contaminant glossary
             </h1>
             <p className="mt-5 text-lede text-ink-600 dark:text-ink-300">
-              A plain-language reference for the contaminants regulated under the
-              federal Safe Drinking Water Act. Each entry lists the contaminant&rsquo;s
-              regulatory threshold, its health goal, the reporting unit, and what long-term
-              exposure is associated with — sourced from EPA and state primacy-agency
-              documentation.
+              Compare federal and state drinking water rules. Some use a concentration limit.
+              Others require follow-up based on sampling patterns. Check the substance,
+              units, jurisdiction and monitoring period in your supplier’s report.
             </p>
             <p className="mt-3 text-sm text-ink-500 dark:text-ink-400">
               {CONTAMINANTS.length} contaminants across {ordered.length} categories.
@@ -106,9 +84,7 @@ export default function ContaminantsIndexPage() {
                   MCL — Maximum Contaminant Level
                 </dt>
                 <dd>
-                  The enforceable legal limit a utility may not exceed. It is set as
-                  close to the health goal as is feasible given available treatment
-                  technology and cost.
+                  An enforceable standard. The monitoring period and sampling rules determine how a system’s results are evaluated.
                 </dd>
               </div>
               <div>
@@ -125,11 +101,7 @@ export default function ContaminantsIndexPage() {
                   MCLG / health goal — Maximum Contaminant Level Goal
                 </dt>
                 <dd>
-                  The non-enforceable level below which there is no known or expected
-                  health risk. For carcinogens such as lead, arsenic, and several
-                  PFAS, the health goal is <span className="font-mono">0</span> — meaning
-                  no exposure is considered risk-free, even when a system is legally
-                  compliant.
+                  A non-enforceable federal health goal. California also sets advisory public health goals (PHGs). Neither is a utility compliance finding.
                 </dd>
               </div>
             </dl>
@@ -171,12 +143,12 @@ export default function ContaminantsIndexPage() {
                             <Pill tone="ink">{c.code}</Pill>
                           </div>
                           <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                            {firstSentence(c.health_effects)}
+                            {reference(c).summary}
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-2">
-                            <Badge tone="brand">{limitText(c)}</Badge>
+                            <span className="max-w-full rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs font-semibold text-brand-800 dark:bg-white/10 dark:text-brand-200">{reference(c).label} · {reference(c).value}</span>
                             <span className="text-xs text-ink-500 dark:text-ink-300">
-                              Goal: {goalText(c)}
+                              {reference(c).goalLabel} · {reference(c).goal}
                             </span>
                           </div>
                         </Link>

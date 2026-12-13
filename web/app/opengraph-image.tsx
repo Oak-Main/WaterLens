@@ -126,7 +126,7 @@ export default function OpengraphImage() {
             <span style={{ color: "rgba(255,255,255,0.3)" }}>·</span>
             <span>Official utility records</span>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>·</span>
-            <span>NSF/ANSI certified filters</span>
+            <span>Filter claim guide</span>
           </div>
         </div>
       </div>

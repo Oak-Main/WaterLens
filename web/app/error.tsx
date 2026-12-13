@@ -55,7 +55,7 @@ export default function RouteError({
               href="/"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-5 py-3 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
             >
-              Back to the address lookup
+              Back to the ZIP lookup
             </Link>
           </div>
         </div>

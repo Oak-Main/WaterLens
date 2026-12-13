@@ -44,7 +44,7 @@ type Step = {
 const STEPS: Step[] = [
   {
     n: "01",
-    title: "Enter your address",
+    title: "Enter your ZIP code",
     icon: <PinIcon />,
     tag: "ZIP registry",
     body: (
@@ -66,12 +66,12 @@ const STEPS: Step[] = [
   },
   {
     n: "03",
-    title: "Browse certified filters",
+    title: "Check a filter claim",
     icon: <FilterIcon />,
     tag: "SKU-level",
     body: (
       <>
-        The filter registry lists independent NSF/ANSI certifications by product and contaminant.
+        Check the exact model, cartridge and contaminant in a certifier’s directory.
       </>
     ),
   },
@@ -84,8 +84,8 @@ export function HowItWorks() {
         <Reveal>
           <SectionHeading
             eyebrow="How it works"
-            title="From an address to official sources"
-            lede="Look up a potential system, consult the official record, and explore filter certifications."
+            title="From a ZIP code to official sources"
+            lede="Look up a potential system, consult the official record, and learn how to check a filter claim."
           />
         </Reveal>
 

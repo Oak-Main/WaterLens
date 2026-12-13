@@ -134,7 +134,7 @@ export function EmptyState({
           <>
             <Button href="/pws" variant="secondary">Water systems directory</Button>
             <Button href="https://gispub.epa.gov/serviceareas" variant="secondary">EPA service-area map</Button>
-            <Button href="/" variant="secondary">Search a different address</Button>
+            <Button href="/" variant="secondary">Search another ZIP code</Button>
           </>
         ) : null}
       </div>

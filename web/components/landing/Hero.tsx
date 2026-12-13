@@ -4,7 +4,7 @@ import { HeroPlate } from "./HeroPlate";
 
 const TRUST_CHIPS = [
   "EPA ZIP registry",
-  "NSF/ANSI certified hardware only",
+  "Filter claim guide",
   "No account · no paywall",
 ];
 

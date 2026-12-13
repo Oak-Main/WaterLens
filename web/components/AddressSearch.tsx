@@ -1,47 +1,40 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useId, useState, useTransition } from "react";
-import type { DwellingType } from "@/lib/types";
-
-const DWELLINGS: { value: DwellingType; label: string }[] = [
-  { value: "SINGLE_FAMILY", label: "I own a home" },
-  { value: "MULTI_FAMILY_RENTAL", label: "I rent" },
-  { value: "UNKNOWN", label: "Not sure" },
-];
+import { useEffect, useId, useState } from "react";
 
 const EXAMPLES = [
-  { label: "Flint, MI", address: "1600 S Saginaw St, Flint, MI 48503" },
-  { label: "Newark, NJ", address: "920 Broad St, Newark, NJ 07102" },
-  { label: "Austin, TX", address: "301 W 2nd St, Austin, TX 78701" },
+  { label: "Flint, MI", address: "48503" },
+  { label: "Newark, NJ", address: "07102" },
+  { label: "Austin, TX", address: "78701" },
 ];
-
-const MIN_LENGTH = 5;
 
 export default function AddressSearch({
   variant = "hero",
   align = "center",
   tone = "light",
   initialAddress = "",
-  initialDwelling = "UNKNOWN",
-  label = "Water system address lookup",
+  label = "Water system ZIP lookup",
 }: {
   variant?: "hero" | "compact";
   align?: "start" | "center";
   /** `dark` re-styles the chrome for use on an inverse band. */
   tone?: "light" | "dark";
   initialAddress?: string;
-  initialDwelling?: DwellingType;
   /** Unique when more than one search landmark appears on the same page. */
   label?: string;
 }) {
-  const router = useRouter();
+
   const [address, setAddress] = useState(initialAddress);
-  const [dwelling, setDwelling] = useState<DwellingType>(initialDwelling);
   const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
   const [pendingExample, setPendingExample] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    const reset = () => setPending(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
   const errorId = useId();
   const inputId = useId();
 
@@ -71,18 +64,28 @@ export default function AddressSearch({
     return () => window.removeEventListener("keydown", onKey);
   }, [inputId]);
 
-  function go(addr: string, dw: DwellingType = dwelling) {
-    const a = addr.trim();
-    // Validate on submit rather than disabling the control — a primary CTA that
-    // renders greyed-out on first paint reads as broken.
-    if (a.length < MIN_LENGTH) {
-      setError("Enter a street address with a city, or a 5-digit ZIP code.");
+  async function go(addr: string) {
+    // Only a terminal ZIP may leave the device, even if a full address was pasted.
+    const zip = addr.trim().match(/(?:^|[\s,])(\d{5})(?:-\d{4})?$/)?.[1];
+    if (!zip) {
+      setError("Enter a five-digit ZIP code. Leave out your street address.");
       document.getElementById(inputId)?.focus();
       return;
     }
     setError(null);
-    const qs = new URLSearchParams({ address: a, dwelling_type: dw });
-    startTransition(() => router.push(`/results?${qs.toString()}`));
+    setAddress(zip);
+    setPending(true);
+    try {
+      const response = await fetch("/api/report", {
+        method: "POST", credentials: "same-origin", cache: "no-store", referrerPolicy: "no-referrer",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ zip }),
+      });
+      if (!response.ok) throw new Error("Report unavailable");
+      window.location.assign("/results");
+    } catch {
+      setPending(false);
+      setError("Couldn’t open your report. Please try again or check the water systems directory.");
+    }
   }
 
   const dark = tone === "dark";
@@ -122,7 +125,7 @@ export default function AddressSearch({
               <circle cx="12" cy="10.5" r="2.4" stroke="currentColor" strokeWidth="1.6" />
             </svg>
             <label htmlFor={inputId} className="sr-only">
-              Residential address or ZIP code
+              Five-digit ZIP code
             </label>
             <input
               id={inputId}
@@ -131,11 +134,11 @@ export default function AddressSearch({
                 setAddress(e.target.value);
                 if (error) setError(null);
               }}
-              inputMode="text"
-              autoComplete="street-address"
+              inputMode="numeric"
+              autoComplete="postal-code"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
-              placeholder="Home address or ZIP"
+              placeholder="Five-digit ZIP code"
               aria-keyshortcuts="/"
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
@@ -185,40 +188,9 @@ export default function AddressSearch({
         </p>
       ) : null}
 
-      <div
-        className={`mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 ${
-          align === "center" ? "justify-center" : "justify-start"
-        }`}
-      >
-        <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend
-            className={`mb-1.5 w-full text-xs ${
-              align === "center" ? "text-center" : ""
-            } ${dark ? "text-brand-200/80" : "text-ink-500 dark:text-ink-400"}`}
-          >
-            Dwelling type — tailors the hardware guidance
-          </legend>
-          {DWELLINGS.map((d) => (
-            <button
-              key={d.value}
-              type="button"
-              aria-pressed={dwelling === d.value}
-              onClick={() => setDwelling(d.value)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] motion-reduce:active:scale-100 ${
-                dwelling === d.value
-                  ? dark
-                    ? "border-brand-300/60 bg-brand-300/15 text-white"
-                    : "border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-300/40 dark:bg-brand-300/10 dark:text-brand-200"
-                  : dark
-                    ? "border-white/20 bg-white/[0.04] text-brand-100 hover:border-white/35"
-                    : "border-ink-200 bg-surface-raised text-ink-600 hover:border-ink-300 dark:border-white/15 dark:text-ink-300"
-              }`}
-            >
-              {d.label}
-            </button>
-          ))}
-        </fieldset>
-      </div>
+      <p className={`mt-3 text-sm ${dark ? "text-brand-100" : "text-ink-600 dark:text-ink-300"}`}>
+        Only your ZIP code is sent. A five-minute cookie keeps it out of your report link.
+      </p>
 
       {variant === "hero" && (
         <div

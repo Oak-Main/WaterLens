@@ -15,7 +15,7 @@ const INVALID = {
 };
 
 function dwelling(raw: string | null): DwellingType {
-  const v = (raw ?? "").toUpperCase();
+  const v = typeof raw === "string" ? raw.toUpperCase() : "";
   return v === "SINGLE_FAMILY" || v === "MULTI_FAMILY_RENTAL" ? v : "UNKNOWN";
 }
 
@@ -26,13 +26,13 @@ function validAddress(address: string): boolean {
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const address = (searchParams.get("address") ?? "").trim();
-  if (!validAddress(address)) {
-    return NextResponse.json(INVALID, { status: 422 });
+  if (!/^\d{5}$/.test(address)) {
+    return NextResponse.json({ error: "Use a five-digit ZIP code" }, { status: 422 });
   }
   const result = await runLookup(address, dwelling(searchParams.get("dwelling_type")));
   return NextResponse.json(result, {
     headers: {
-      "cache-control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      "cache-control": "private, no-store, max-age=0",
       "x-robots-tag": "noindex, nofollow",
     },
   });
@@ -51,13 +51,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const address = (typeof body.address === "string" ? body.address : "").trim();
+  const address = (typeof body?.address === "string" ? body.address : "").trim();
   if (!validAddress(address)) {
     return NextResponse.json(INVALID, { status: 422 });
   }
 
   const result = await runLookup(address, dwelling(body.dwelling_type ?? null));
   return NextResponse.json(result, {
-    headers: { "x-robots-tag": "noindex, nofollow" },
+    headers: { "x-robots-tag": "noindex, nofollow", "cache-control": "private, no-store, max-age=0" },
   });
 }

@@ -61,7 +61,7 @@ const DISCLOSURES: Disclosure[] = [
     badge: "Not medical advice",
     text: DISCLAIMER_MEDICAL,
     context:
-      "We report engineering measurements and hardware certifications — not health verdicts. Nothing here diagnoses exposure or predicts a toxicological outcome. For questions about your health, consult a licensed medical professional.",
+      "Consult your utility or local health department for current instructions and a health professional for medical questions.",
   },
   {
     id: "plumbing",
@@ -71,19 +71,17 @@ const DISCLOSURES: Disclosure[] = [
     badge: "System-level data",
     text: DISCLAIMER_PLUMBING,
     context:
-      "Utility data describes the water as it leaves the system, not as it arrives at your faucet. Contamination introduced by your home’s own pipes — a legacy lead service line, for instance — is invisible to system-level records. A point-of-use lab test is the only way to see it.",
+      "A utility report can cover a wide area. The plumbing at your building may affect your tap water.",
   },
   {
     id: "mapping",
     n: "03",
-    heading: "Mapping-confidence disclaimer",
-    // The single sanctioned amber surface: the Tier-3 mapping-ambiguity
-    // disclosure. Reinforced by the left rule and the tier label, never hue alone.
+    heading: "Supplier lookup",
     tone: "caution",
-    badge: "Tier 3 · Modeled",
+    badge: "ZIP coverage",
     text: DISCLAIMER_TIER3,
     context:
-      "When an address resolves only to a modeled radius, the underlying map is uncertain — so we say so. Confirm the utility name on your water bill, and consider a lab test before acting on a low-confidence match.",
+      "Coverage varies. Only your utility can confirm service at your property.",
   },
   {
     id: "affiliate",
@@ -93,8 +91,8 @@ const DISCLOSURES: Disclosure[] = [
     badge: PAID_OFFERS_ENABLED ? "Paid links disclosed" : "No paid links",
     text: DISCLAIMER_AFFILIATE,
     context: PAID_OFFERS_ENABLED
-      ? "Some hardware links are affiliate placements, and we may earn a commission. A notice appears before those links, and a product only appears after qualifying on the relevant NSF/ANSI health certification. Commercial ranking never reorders the science."
-      : "None of the hardware or lab-test links on this site carries affiliate tracking. Hardware links go straight to the manufacturer and the lab-test link to SimpleLab's Tap Score, and a product only appears after qualifying on the relevant NSF/ANSI health certification. If that changes, a notice will appear before any paid link.",
+      ? "A notice identifies paid placements."
+      : "The filter registry lists models for reference. We withhold reduction claims that lack a matching certification record.",
   },
 ];
 
@@ -222,10 +220,7 @@ export default function LegalPage() {
                 />
                 <Prose className="mt-6">
                   <p>
-                    WaterQualityLens is an informational tool. It aggregates
-                    public municipal water data and independent product
-                    certifications to help you understand your water and your
-                    filtration options. It is provided <strong>as is</strong>, for
+                    WaterQualityLens links to public water records and explains how to check filter claims. It is provided <strong>as is</strong>, for
                     general information, and does not constitute professional,
                     legal, or medical advice.
                   </p>
@@ -262,25 +257,17 @@ export default function LegalPage() {
                 />
                 <Prose className="mt-6">
                   <p>
-                    The core lookup is designed to be used{" "}
-                    <strong>anonymously</strong>. You do not need an account to
-                    check an address, and we do not require you to create one to
-                    see your results.
+                    You can search by ZIP code without creating an account.
                   </p>
                   <ul>
                     <li>
-                      <strong>No accounts for the core tool.</strong> Looking up
-                      an address does not create a profile tied to your identity.
+                      <strong>Lookup.</strong> The form sends a five-digit ZIP code. Please leave out your street address.
                     </li>
                     <li>
-                      <strong>Address handling.</strong> An address is used to
-                      resolve the serving water system and return your report; it
-                      is not sold.
+                      <strong>Report privacy.</strong> A first-party cookie keeps the ZIP code for five minutes so the results page can open without a location in the URL. A new search replaces it. On a shared device, close the report and clear site data when finished.
                     </li>
                     <li>
-                      <strong>Outbound product links.</strong> When you follow a
-                      product or lab-test link, the destination site operates
-                      under its own privacy practices, not ours.
+                      <strong>Analytics and links.</strong> We use Google Analytics on public information pages. The report opens without the analytics tag. Other sites have their own privacy practices.
                     </li>
                   </ul>
                 </Prose>

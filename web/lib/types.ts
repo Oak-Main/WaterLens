@@ -135,6 +135,7 @@ export interface LookupResult {
   coordinate: Coordinate | null;
   match: SpatialMatch;
   utility: WaterSystem | null;
+  candidates?: WaterSystem[];
   detected_contaminants: Detection[];
   /** Prior samples for the detected contaminants, oldest first. */
   history: HistoryPoint[];

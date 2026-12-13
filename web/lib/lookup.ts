@@ -7,18 +7,15 @@ import {
   MatchTier,
 } from "./constants";
 import { fetchZipCandidates } from "./epa-echo";
-import { geocode } from "./geocode";
+
 import type { DwellingType, LookupResult } from "./types";
 
 export async function runLookup(
   address: string,
   dwelling: DwellingType = "UNKNOWN"
 ): Promise<LookupResult> {
-  const zipOnly = /^\d{5}(?:-\d{4})?$/.test(address);
-  const geo = zipOnly ? null : await geocode(address);
-  // Without a Census ZIP, use only a terminal postal code. A leading number
-  // may be a street number, even when it has five digits.
-  const zip = geo?.zip?.match(/^\d{5}$/)?.[0] ?? address.match(/(?:^|[\s,])(\d{5})(?:-\d{4})?\s*$/)?.[1];
+  // Never submit a street address to a third-party geocoder.
+  const zip = address.match(/(?:^|[\s,])(\d{5})(?:-\d{4})?\s*$/)?.[1];
   const registry = zip ? await fetchZipCandidates(zip) : null;
   const candidates = registry?.systems ?? [];
 
@@ -30,11 +27,11 @@ export async function runLookup(
 
   return {
     query: {
-      address,
-      normalized_address: geo?.matched_address ?? null,
+      address: zip ?? "",
+      normalized_address: null,
       dwelling_type: dwelling,
     },
-    coordinate: geo?.coordinate ?? null,
+    coordinate: null,
     match: {
       pwsid: utility?.pwsid ?? null,
       tier: utility ? MatchTier.MATCHED : MatchTier.NONE,
@@ -43,6 +40,7 @@ export async function runLookup(
       requiresLabTestWarning: true,
     },
     utility,
+    candidates,
     // The public report has no verified samples or complete violation window.
     detected_contaminants: [],
     history: [],

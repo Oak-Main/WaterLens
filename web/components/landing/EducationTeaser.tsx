@@ -15,14 +15,12 @@ type Standard = {
 const STANDARDS: Standard[] = [
   {
     code: "NSF 42",
-    title: "Aesthetic, not health",
+    title: "Aesthetic effects",
     tone: "ink",
     tag: "Taste & odor",
     body: (
       <>
-        Reduces chlorine taste, odor, and particulates. It makes water more
-        pleasant &mdash; but a 42-only filter is not certified to remove any
-        health contaminant.
+        Check which taste, odor or particulate claims the listing covers. The standard number alone cannot establish lead reduction.
       </>
     ),
   },
@@ -30,12 +28,10 @@ const STANDARDS: Standard[] = [
     code: "NSF 53",
     title: "Health contaminants",
     tone: "brand",
-    tag: "Lead · VOCs · PFAS",
+    tag: "Specific reductions",
     body: (
       <>
-        The core health standard for point-of-use carbon filters: lead, many
-        VOCs, cysts, and (post-P473) PFAS reduction &mdash; verified to defined
-        limits.
+        Look for a named contaminant such as lead in the listing for your model and replacement cartridge.
       </>
     ),
   },
@@ -43,11 +39,10 @@ const STANDARDS: Standard[] = [
     code: "NSF 58",
     title: "Reverse osmosis",
     tone: "verdant",
-    tag: "Nitrate · arsenic · total PFAS",
+    tag: "Check optional claims",
     body: (
       <>
-        Governs reverse-osmosis systems that remove dissolved inorganics carbon
-        cannot &mdash; nitrate, arsenic, hexavalent chromium, and total PFAS.
+        Lead reduction is an optional claim for reverse osmosis systems. Check the listing for the reductions you need.
       </>
     ),
   },
@@ -59,9 +54,7 @@ const STANDARDS: Standard[] = [
     tag: "Often misread",
     body: (
       <>
-        Certifies the filter&rsquo;s own materials are lead-free &mdash; a
-        manufacturing claim, not a removal claim. It is frequently displayed to
-        imply lead removal it does not provide.
+        This standard covers lead content in materials that touch water. A separate claim is needed to establish lead reduction.
       </>
     ),
   },
@@ -74,8 +67,8 @@ export function EducationTeaser() {
         <Reveal>
           <SectionHeading
             eyebrow="The distinction that drives everything"
-            title="Not all certifications mean what the box implies"
-            lede="The NSF/ANSI standard printed on a filter tells you what it is actually proven to do. Confusing an aesthetic or materials standard for a health one is the single most common way shoppers overpay for protection they don’t get."
+          title="How to read a filter label"
+          lede="Start with the standard number. Then match your model, cartridge and contaminant to the certifier’s listing."
           />
         </Reveal>
 
