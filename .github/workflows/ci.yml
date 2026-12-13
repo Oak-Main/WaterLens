@@ -45,6 +45,9 @@ jobs:
       - name: Build web app
         working-directory: web
         run: npm run build
+      - name: Verify public AEO mirrors
+        working-directory: web
+        run: python3 scripts/check-aeo-next.py
       - name: Audit accessibility with axe
         working-directory: web
         env:

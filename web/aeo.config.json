@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "TapToGlass",
+  "origin": "https://www.taptoglass.com",
+  "description": "Public water-system directory and water-quality evidence guides.",
+  "pages": [
+    {
+      "id": "public-water-records",
+      "path": "/methodology",
+      "file": "methodology.html",
+      "section": "official-water-records",
+      "title": "Where to find official drinking water records",
+      "description": "Sources, sampling context and limits of water-system records.",
+      "fact_ids": [
+        "lead-and-copper-system-monitoring-2026"
+      ],
+      "stale_blacklist": []
+    }
+  ],
+  "canonical_facts": [
+    {
+      "id": "lead-and-copper-system-monitoring-2026",
+      "value": "system-level 90th-percentile tap monitoring",
+      "jurisdiction": "United States",
+      "applies_to": "Federal monitoring guidance as reviewed on December 13, 2026",
+      "effective_on": "2026-12-13",
+      "source_url": "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+      "source_title": "EPA Lead and Copper Rule",
+      "verified_on": "2026-12-13"
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "Where can I find monitoring and compliance records for my water utility?",
+      "page_id": "public-water-records"
+    },
+    {
+      "query": "What does system-level lead monitoring tell me?",
+      "page_id": "public-water-records"
+    }
+  ]
+}

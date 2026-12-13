@@ -139,13 +139,12 @@ export default function MethodologyPage() {
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                   <Prose>
-                    <p>
+                    <p id="official-water-records">
                       Consult the EPA Safe Drinking Water Information System (SDWIS),
                       your state regulator, or your utility for monitoring and compliance records.
                       Check each record&rsquo;s system ID, sample date, testing agency, units,
                       and applicable regulatory threshold. Lead and copper use action levels
-                      for system-level 90th-percentile tap monitoring under the EPA Lead and
-                      Copper Rule.
+                      for system-level 90th-percentile tap monitoring under the <a href="https://www.epa.gov/dwreginfo/lead-and-copper-rule">EPA Lead and Copper Rule</a>.
                     </p>
                   </Prose>
 

@@ -1,0 +1,7 @@
+# TapToGlass
+
+> Public water-system directory and water-quality evidence guides.
+
+## Public guides
+
+- [Where to find official drinking water records](<https://www.taptoglass.com/aeo/public-water-records.md>) – Sources, sampling context and limits of water-system records.
