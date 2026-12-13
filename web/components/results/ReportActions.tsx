@@ -2,12 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Share / print affordances for the report. This document is the thing a tenant
- * forwards to a landlord or brings to a council meeting, so it needs to leave
- * the browser. The URL already encodes the full query, so a copied link
- * reproduces the report exactly.
- */
+// Share the lookup entry point only. Printed reports remain local.
 
 function Icon({ d }: { d: string }) {
   return (
@@ -42,7 +37,7 @@ export function ReportActions() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(window.location.origin + "/#lookup");
       setCopied(true);
     } catch {
       // Clipboard can be blocked by permissions policy; fail quietly rather
@@ -53,8 +48,8 @@ export function ReportActions() {
   async function share() {
     try {
       await navigator.share({
-        title: document.title,
-        url: window.location.href,
+        title: "TapToGlass water system lookup",
+        url: window.location.origin + "/#lookup",
       });
     } catch {
       // User dismissed the share sheet — not an error.
@@ -65,7 +60,7 @@ export function ReportActions() {
     <div className="flex flex-wrap items-center gap-2" data-print-hide>
       <button type="button" onClick={copy} className={BTN}>
         <Icon d="M9 9V5.5A1.5 1.5 0 0 1 10.5 4h8A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H15M5.5 9h8A1.5 1.5 0 0 1 15 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 18.5v-8A1.5 1.5 0 0 1 5.5 9Z" />
-        {copied ? "Link copied" : "Copy link"}
+        {copied ? "Link copied" : "Copy lookup link"}
       </button>
 
       <button type="button" onClick={() => window.print()} className={BTN}>
@@ -76,12 +71,12 @@ export function ReportActions() {
       {canShare ? (
         <button type="button" onClick={share} className={BTN}>
           <Icon d="M12 16V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
-          Share
+          Share lookup
         </button>
       ) : null}
 
       <span aria-live="polite" className="sr-only">
-        {copied ? "Report link copied to clipboard" : ""}
+        {copied ? "Lookup link copied to clipboard" : ""}
       </span>
     </div>
   );

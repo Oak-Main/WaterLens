@@ -58,18 +58,17 @@ const nextConfig = {
         source: "/results",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          // Reports are deterministic for a given address, and the upstream
-          // registries update on a weekly cadence at best — so an identical
-          // lookup should not re-run the whole pipeline.
-          {
-            key: "Cache-Control",
-            value: "public, s-maxage=3600, stale-while-revalidate=86400",
-          },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
       {
         source: "/api/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
       },
     ];
   },

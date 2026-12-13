@@ -14,16 +14,16 @@ export const CONTAMINANTS: ContaminantDefinition[] = [
     health_effects: "Delays in physical and mental development in infants and children; kidney problems and high blood pressure in adults. No safe exposure level (MCLG = 0)." },
   { code: "CU90", name: "Copper", category: "Metal", mcl: null, health_goal: 1.3, unit: "mg/L", priority: 2,
     health_effects: "Short-term gastrointestinal distress; long-term liver or kidney damage above the action level." },
-  { code: "CR6", name: "Hexavalent Chromium", category: "Metal", mcl: 10, health_goal: 0.02, unit: "ug/L", priority: 1,
-    health_effects: "Known human carcinogen linked to stomach, lung, and nasal cancers with long-term ingestion. California PHG is 0.02 ug/L." },
+  { code: "CR6", name: "Hexavalent Chromium", category: "Metal", mcl: null, health_goal: null, unit: "ug/L", priority: 1,
+    health_effects: "California sets a separate limit and advisory public health goal for hexavalent chromium." },
   { code: "1020", name: "Total Chromium", category: "Metal", mcl: 100, health_goal: 100, unit: "ug/L", priority: 2,
-    health_effects: "Allergic dermatitis in sensitive individuals; total chromium includes carcinogenic hexavalent and trivalent forms." },
+    health_effects: "Total chromium includes both trivalent and hexavalent chromium." },
   { code: "1005", name: "Arsenic", category: "Metal", mcl: 10, health_goal: 0, unit: "ug/L", priority: 1,
     health_effects: "Skin damage and circulatory problems; long-term exposure increases bladder, lung, and skin cancer risk (MCLG = 0)." },
-  { code: "1040", name: "Nitrate", category: "Inorganic", mcl: 10, health_goal: 10, unit: "mg/L", priority: 1,
-    health_effects: "Causes methemoglobinemia (\"blue-baby syndrome\") in infants under 6 months. Carbon filters do NOT remove nitrate — reverse osmosis (NSF 58) only." },
-  { code: "1041", name: "Nitrite", category: "Inorganic", mcl: 1, health_goal: 1, unit: "mg/L", priority: 1,
-    health_effects: "Causes methemoglobinemia in infants; acutely dangerous. Removed only by reverse osmosis (NSF 58), not carbon filters." },
+  { code: "1040", name: "Nitrate", category: "Inorganic", mcl: 10, health_goal: 10, unit: "mg/L as nitrogen", priority: 1,
+    health_effects: "Elevated levels can cause serious illness in infants under six months. Follow local public health instructions." },
+  { code: "1041", name: "Nitrite", category: "Inorganic", mcl: 1, health_goal: 1, unit: "mg/L as nitrogen", priority: 1,
+    health_effects: "Elevated levels can cause serious illness in infants under six months. Follow local public health instructions." },
   { code: "1010", name: "Barium", category: "Metal", mcl: 2, health_goal: 2, unit: "mg/L", priority: 2,
     health_effects: "Increases blood pressure at elevated levels." },
   { code: "1015", name: "Cadmium", category: "Metal", mcl: 0.005, health_goal: 0.005, unit: "mg/L", priority: 2,
@@ -40,11 +40,11 @@ export const CONTAMINANTS: ContaminantDefinition[] = [
     health_effects: "Thyroid and immune effects; regulated under the EPA PFAS hazard-index mixture rule." },
   { code: "PFNA", name: "PFNA", category: "PFAS", mcl: 10, health_goal: 10, unit: "ng/L", priority: 1,
     health_effects: "Liver toxicity and developmental effects; regulated under the EPA PFAS hazard-index mixture rule." },
-  { code: "6590", name: "PFBS", category: "PFAS", mcl: null, health_goal: 0, unit: "ng/L", priority: 2,
+  { code: "6590", name: "PFBS", category: "PFAS", mcl: null, health_goal: null, unit: "ng/L", priority: 2,
     health_effects: "Thyroid effects; part of the PFAS mixture hazard-index rule." },
-  { code: "2950", name: "Total Trihalomethanes", category: "DBP", mcl: 80, health_goal: 0, unit: "ug/L", priority: 2,
+  { code: "2950", name: "Total Trihalomethanes", category: "DBP", mcl: 80, health_goal: null, unit: "ug/L", priority: 2,
     health_effects: "Long-term exposure increases bladder-cancer risk; disinfection byproduct of chlorination." },
-  { code: "2456", name: "Haloacetic Acids (HAA5)", category: "DBP", mcl: 60, health_goal: 0, unit: "ug/L", priority: 2,
+  { code: "2456", name: "Haloacetic Acids (HAA5)", category: "DBP", mcl: 60, health_goal: null, unit: "ug/L", priority: 2,
     health_effects: "Increased cancer risk with long-term exposure; disinfection byproduct of chlorination." },
   { code: "2990", name: "Benzene", category: "VOC", mcl: 5, health_goal: 0, unit: "ug/L", priority: 1,
     health_effects: "Anemia and decreased blood platelets; long-term exposure raises leukemia risk (MCLG = 0)." },
@@ -60,9 +60,9 @@ export const CONTAMINANTS: ContaminantDefinition[] = [
     health_effects: "Increased cancer risk with long-term exposure to radioactivity (MCLG = 0)." },
   { code: "1925", name: "Fluoride", category: "Inorganic", mcl: 4, health_goal: 4, unit: "mg/L", priority: 3,
     health_effects: "Dental and skeletal fluorosis with long-term exposure above the MCL; secondary standard is 2 mg/L." },
-  { code: "3100", name: "Total Coliform", category: "Microbiological", mcl: 0, health_goal: 0, unit: "MPN", priority: 1,
-    health_effects: "Indicates possible sewage or animal-waste contamination and potential pathogens." },
-  { code: "3014", name: "E. coli", category: "Microbiological", mcl: 0, health_goal: 0, unit: "MPN", priority: 1,
+  { code: "3100", name: "Total Coliform", category: "Microbiological", mcl: null, health_goal: null, unit: "Presence or absence", priority: 1,
+    health_effects: "An indicator used to check treatment and distribution. A positive result requires follow-up." },
+  { code: "3014", name: "E. coli", category: "Microbiological", mcl: null, health_goal: 0, unit: "Presence or absence", priority: 1,
     health_effects: "Indicates fecal contamination; can cause severe GI illness, dangerous for vulnerable groups." },
 ];
 
@@ -92,9 +92,12 @@ export const FILTERS: Filter[] = [
   { id: 11, brand: "SpringWell", model: "CF1 Whole House Filter", sku: "SW-CF1", form_factor: "WHOLE_HOUSE", price_usd: 1000, capacity_gallons: 1000000, affiliate_url: null, maker_url: "https://www.springwellwater.com/", active: 1 },
 ];
 
+// Historical mappings are pending review. A standard or a seller's test alone
+// cannot establish a current reduction claim for a specific system and cartridge.
 const c = (filter_id: number, standard: NsfStandard, contaminant_code: string, certifier = "NSF"): FilterClaim =>
-  ({ filter_id, standard, contaminant_code, certifier, verified: 1 });
+  ({ filter_id, standard, contaminant_code, certifier, verified: 0 });
 
+// Inventory only. A legacy row does not establish a model and cartridge certification.
 export const FILTER_CLAIMS: FilterClaim[] = [
   // 1 ZeroWater
   c(1, "42", "2950"), c(1, "53", "PB90"), c(1, "53", "CR6"), c(1, "53", "1020"),

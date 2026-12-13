@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { PublicAnalytics } from "@/components/PublicAnalytics";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SiteNav } from "@/components/site/SiteNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 const SITE_DESC =
-  "Look up a potential water system, find official water records, and browse independent filter certifications.";
+  "Look up a potential water system, find official water records, and learn how to check filter claims.";
 
 // Self-hosted variable faces (files committed under app/fonts). No CDN, no
 // network at build or runtime, and the type is the same on every platform.
@@ -82,14 +82,7 @@ const siteJsonLd = {
       url: SITE_URL,
       description: SITE_DESC,
       publisher: { "@id": `${SITE_URL}/#organization` },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${SITE_URL}/results?address={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
-      },
+
     },
   ],
 };
@@ -114,9 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="flex min-h-screen flex-col">
-        {/* GA4 aggregate analytics (GSC Ops BATCH-1 native tag) — CSP in next.config.mjs admits the gtag loader + GA endpoints */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-K5NKYS08G7" strategy="afterInteractive" />
-        <Script id="ga4-init" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K5NKYS08G7');`}</Script>
+        <PublicAnalytics />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"

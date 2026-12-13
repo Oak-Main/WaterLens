@@ -38,27 +38,17 @@ export const MODEL_RADIUS_KM = 15;
 
 // Disclaimers (§13) --------------------------------------------------------
 export const DISCLAIMER_MEDICAL =
-  "This tool aggregates municipal engineering data and hardware certifications. " +
-  "It does not diagnose exposure risks, predict toxicological outcomes, or offer medical advice.";
+  "This tool links to public water records and explains filter claims. It does not assess individual exposure or provide medical advice.";
 
 export const DISCLAIMER_TIER3 =
-  "The supplying utility for this address was resolved using a modeled radius (low confidence). " +
-  "Confirm the utility name printed on your water bill, and consider a physical Tap Score lab test for absolute certainty.";
+  "A ZIP code can have several suppliers. Confirm the name on your water bill.";
 
 export const DISCLAIMER_PLUMBING =
-  "Utility data is aggregated at the water-system level and cannot account for plumbing-specific " +
-  "contamination such as legacy household lead service lines. A point-of-use lab test is the only " +
-  "way to verify contamination introduced by your home's plumbing.";
+  "A system report cannot establish the water quality at your faucet. Ask your supplier about testing, especially if you are concerned about lead in plumbing.";
 
 export const DISCLAIMER_AFFILIATE = PAID_OFFERS_ENABLED
-  ? "Some recommended hardware links are affiliate placements. Products are surfaced solely because they " +
-    "hold independently verified NSF/ANSI health certifications for the detected contaminants; " +
-    "commercial rankings never override objective scientific data."
-  : "Recommended hardware links go directly to the manufacturers and the lab-test link to SimpleLab's Tap Score, " +
-    "with no affiliate tracking. Products are surfaced solely because they hold independently verified NSF/ANSI " +
-    "health certifications for the detected contaminants.";
+  ? "Some links may earn us a commission. We identify paid links before you follow them."
+  : "We earn no commission on these links. A model’s appearance in the registry does not establish its reduction claims.";
 
 export const NITRATE_WARNING =
-  "Nitrate/nitrite cannot be removed by standard carbon-based pitcher, faucet, or under-sink " +
-  "filters (NSF/ANSI 42 or 53). Only reverse-osmosis systems certified to NSF/ANSI 58 (or specific " +
-  "ion-exchange systems) are effective. Standard carbon filters will NOT protect against this contaminant.";
+  "Check for a specific nitrate or nitrite reduction claim. Follow your water supplier’s instructions about drinking water and preparing infant formula.";

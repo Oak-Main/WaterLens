@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_NAME} — public water system records`,
     short_name: SITE_NAME,
     description:
-      "Look up possible water systems by ZIP code, find official reports, and browse independent filter certifications.",
+      "Look up possible water systems by ZIP code, find official reports, and learn how to check filter claims.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f7f9",

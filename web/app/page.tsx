@@ -11,14 +11,14 @@ import { ClosingCta } from "@/components/landing/ClosingCta";
 export const metadata: Metadata = {
   title: SITE_TITLE,
   description:
-    "Search EPA ZIP coverage, follow links to official water records, and browse independent filter certifications.",
+    "Search EPA ZIP coverage, follow links to official water records, and learn how to check filter claims.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description:
-      "Find a potential public water system, official water records, and independent filter certifications.",
+      "Find a potential public water system, official water records, and guidance on filter claims.",
     url: "/",
   },
 };
@@ -48,7 +48,7 @@ const faqJsonLd = {
       name: "What does the filter registry show?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The filter registry lists filters by their independent NSF/ANSI certifications and the contaminants those certifications cover.",
+        text: "The registry lists filter models and explains how to check the exact cartridge and reduction claim. Product certifications are under review.",
       },
     },
     {
@@ -56,7 +56,7 @@ const faqJsonLd = {
       name: `Does ${SITE_NAME} make medical claims?`,
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. We report water-system engineering data and hardware certifications. We do not diagnose exposure, predict health outcomes, or provide medical advice.",
+        text: "No. We link to public utility records and explain filter claims. We do not diagnose exposure, predict health outcomes, or provide medical advice.",
       },
     },
   ],

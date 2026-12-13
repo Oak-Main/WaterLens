@@ -78,7 +78,7 @@ export default function PwsIndexPage() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/" variant="primary" size="md">
-              Look up your address
+              Look up your ZIP code
             </Button>
             <Button href="/contaminants" variant="secondary" size="md">
               Contaminant glossary

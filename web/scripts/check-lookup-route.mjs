@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
-import { execFile, spawn } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
-import { createServer } from "node:net";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { chromium } from "playwright";
 
 function checkFilterLinks(html, path) {
   const hardware = html.match(/<section\b[^>]*\bid="(?:hardware|filters)"[^>]*>[\s\S]*?<\/section>/i)?.[0];
@@ -16,7 +13,11 @@ function checkFilterLinks(html, path) {
   assert.doesNotMatch(html, /affil\.waterqualitylens\.com/i, path + ": link to the redirect host that did not resolve (2026-11-08)");
   assert.doesNotMatch(hardware, /\[\[COPY:/i, path + ": editorial placeholder");
   const links = [...hardware.matchAll(/<a\b[^>]*\baria-label="View at [^"]*\(opens in a new tab\)"[^>]*>/gi)];
-  assert.ok(links.length, path + ": expected filter maker links");
+  if (!links.length) {
+    assert.match(hardware, /Certification pending verification/);
+    assert.doesNotMatch(hardware, /Verified Partner|affiliate placement|rel="sponsored"|data-offer|>Verified</i);
+    return;
+  }
   // No paid destination is configured (lib/offers.ts), so the notice and every link say unpaid.
   assert.match(hardware.slice(0, links[0].index), /<p\b[^>]*role="note"[^>]*>[^<]*earns no commission[^<]*<\/p>/i,
     path + ": missing unpaid-link notice before the first filter link");
@@ -86,7 +87,7 @@ try {
     assert.equal(landing.status, 200);
     const html = await landing.text();
     assert.match(html, /id="lookup"/);
-    assert.match(html, /aria-label="Water system address lookup"/);
+    assert.match(html, /aria-label="Water system ZIP lookup"/);
     console.log(`PASS ${path} -> ${target.pathname}${target.search}${target.hash}`);
   }
   const missing = await fetch(`${origin}/check-missing-route`, { redirect: "manual", signal: AbortSignal.timeout(10000) });
@@ -95,14 +96,14 @@ try {
 
   const forbidden = /NJ-2026-004[45]|MI-2026-0012|Clear Springs Water District|July 1, 2026|2026-07-01|SDWIS_LCR|\bNo reported (?:contaminant|exceedance)|All reported values within federal limits/i;
   const reports = new Map([
-    ["NEWARK QA GEOCODE FIXTURE", "NJ0714001"],
-    ["FLINT QA 48503", "MI0002310"],
+    ["07102", "NJ0714001"],
+    ["48503", "MI0002310"],
   ]);
 
-  async function getHtml(path, expectedStatus = 200) {
+  async function getHtml(path, expectedStatus = 200, cookie = "") {
     const response = await fetch(origin + path, {
       // Streamed reports use the crawler response so raw HTML includes metadata.
-      headers: path.startsWith("/results?") ? { "User-Agent": "Twitterbot/1.0" } : {},
+      headers: path.startsWith("/results") ? { "User-Agent": "Twitterbot/1.0", Cookie: cookie } : {},
       redirect: "manual",
       signal: AbortSignal.timeout(10000),
     });
@@ -166,13 +167,41 @@ try {
   const { html: contaminantControl } = await getHtml("/contaminants/1005");
   assert.match(contaminantControl, /Legal MCL/);
 
-  const shortReport = "/results?address=QA&dwelling_type=MULTI_FAMILY_RENTAL";
-  const { html: shortHtml, response: shortResponse } = await getHtml(shortReport);
-  assert.match(shortHtml, /<title>[^<]*Water report for QA/);
-  assert.match(shortHtml, /Enter an address to see its water report/);
-  assert.match(shortHtml, /value="QA"/);
+  const { html: registry } = await getHtml("/registry");
+  assert.match(registry, /CF-AFFINITY/);
+  assert.match(registry, /Certification pending verification/);
+  for (const html of [home, registry, methodology, contaminantDirectory]) {
+    assert.doesNotMatch(html, /audited quarterly|independently verified to reduce|certified hardware only|results\?address=|Verified Partner|"@type":"Product"/i);
+  }
+  for (const [code, markers] of [
+    ["CR6", ["California MCL", "10 µg/L", "0.02 µg/L", "California PHG", "October 1, 2026", "October 1, 2027", "October 1, 2028"]],
+    ["1020", ["Federal MCL", "100 µg/L", "all forms of chromium"]],
+    ["3100", ["Treatment technique", "Check utility findings", "141.859"]],
+    ["3014", ["Based on routine and repeat testing", "is zero", "141.63"]],
+    ["PB90", ["15 parts per billion", "10 ppb beginning November 1, 2027", "90th-percentile", "Class I particulate"]],
+  ]) {
+    const path = "/contaminants/" + code;
+    const { html } = await getHtml(path);
+    for (const marker of markers) assert.ok(html.includes(marker), path + " missing " + marker);
+    assert.match(html, /Compliance status unavailable/);
+    assert.doesNotMatch(html, /independently verified to reduce|&amp; Certified Filters|automatically exceeds/i);
+    if (["3014", "3100"].includes(code)) assert.doesNotMatch(html, /Legal MCL|0 MPN/i);
+    if (code === "3100") assert.doesNotMatch(html, /Health goal \(MCLG\)/i);
+    checkFilterLinks(html, path);
+  }
+  const { html: shortHtml, response: shortResponse } = await getHtml("/results");
+  assert.match(shortHtml, /<title>[^<]*Water report/);
+  assert.match(shortHtml, /Enter your ZIP code/);
   assert.match(shortHtml, /name="robots" content="noindex, nofollow"/);
   assert.equal(shortResponse.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.match(shortResponse.headers.get("cache-control") ?? "", /no-store/);
+  assert.equal(shortResponse.headers.get("referrer-policy"), "no-referrer");
+  const legacy = await fetch(origin + "/results?address=SyntheticStreet", {
+    headers: { "User-Agent": "Twitterbot/1.0" }, redirect: "manual",
+  });
+  assert.equal(legacy.status, 307);
+  assert.equal(new URL(legacy.headers.get("location"), origin).href, origin + "/results");
+  assert.equal((await fetch(origin + "/api/lookup?address=SyntheticStreet")).status, 422);
 
   function checkCandidateHtml(html, pwsid) {
     assert.ok(html.includes(pwsid));
@@ -194,13 +223,25 @@ try {
     assert.doesNotMatch(JSON.stringify(report), forbidden);
   }
 
-  function reportPath(address) {
-    return "/results?" + new URLSearchParams({ address });
+  async function getReport(zip) {
+    const response = await fetch(origin + "/api/report", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ zip }),
+    });
+    assert.equal(response.status, 204);
+    const cookie = response.headers.get("set-cookie");
+    assert.match(cookie, /Path=\/results/i);
+    assert.match(cookie, /HttpOnly/i);
+    assert.match(cookie, /Max-Age=300/i);
+    const result = await getHtml("/results", 200, cookie.split(";")[0]);
+    assert.match(result.response.headers.get("cache-control") ?? "", /no-store/);
+    assert.doesNotMatch(result.html, /<title>[^<]*\d{5}|[?&]address=/i);
+    return result;
   }
 
   for (const [address, pwsid] of reports) {
-    const { html } = await getHtml(reportPath(address));
+    const { html } = await getReport(address);
     checkCandidateHtml(html, pwsid);
+    if (address === "07102") assert.match(html, /NJ0000001/);
     for (const method of ["GET", "POST"]) {
       const response = method === "GET"
         ? await fetch(origin + "/api/lookup?" + new URLSearchParams({ address }))
@@ -228,7 +269,7 @@ try {
   assert.equal(pagedReport.multi_system_count, 2);
   assert.equal(pagedReport.multi_system_warning, true);
   checkUnavailablePayload(pagedReport);
-  const { html: pagedHtml } = await getHtml(reportPath("00005"));
+  const { html: pagedHtml } = await getReport("00005");
   checkCandidateHtml(pagedHtml, "NJ0000006");
   assert.match(pagedHtml, /The ZIP registry returned multiple potential systems/);
 
@@ -247,14 +288,20 @@ try {
     ["07102 QA STREET WITHOUT ZIP", null, "not_queried", null],
     ["48503 QA STREET 07102-1234", "NJ0714001", "candidates", 2],
   ]) {
-    const response = await fetch(origin + "/api/lookup?" + new URLSearchParams({ address }));
+    const response = await fetch(origin + "/api/lookup", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address }),
+    });
+    assert.match(response.headers.get("cache-control") ?? "", /no-store/);
     assert.equal(response.status, 200);
     const report = await response.json();
     assert.equal(report.match.pwsid, pwsid);
     assert.equal(report.meta.registry_status, status);
     assert.equal(report.multi_system_count, count);
     checkUnavailablePayload(report);
-    const { html } = await getHtml(reportPath(address));
+    assert.doesNotMatch(JSON.stringify(report), /QA FIXTURE|QA STREET/);
+    const zip = address.match(/(?:^|[\s,])(\d{5})(?:-\d{4})?$/)?.[1];
+    if (!zip) { assert.equal(status, "not_queried"); continue; }
+    const { html } = await getReport(zip);
     if (pwsid) checkCandidateHtml(html, pwsid);
     else assert.match(html, /We couldn(?:'|&#x27;)t confirm your water system/);
     if (status === "unverified") assert.match(html, /EPA ZIP coverage for this lookup is unverified/);
@@ -262,21 +309,36 @@ try {
   }
   console.log("PASS public records, directory, reference thresholds, sitemap, and offline lookups");
 
-  // Exercise the final DOM of both streamed reports in a browser.
+  // Exercise the actual form, including the request body and final hydrated document.
   if (process.env.CHROME_BIN) {
-    const profile = await mkdtemp(join(tmpdir(), "waterlens-report-"));
+    const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
     try {
-      for (const [address, pwsid] of reports) {
-        const { stdout } = await promisify(execFile)(process.env.CHROME_BIN, [
-          "--headless", "--no-first-run", "--disable-background-networking",
-          "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
-          "--user-data-dir=" + profile, "--virtual-time-budget=5000", "--dump-dom", origin + reportPath(address),
-        ], { timeout: 30_000, maxBuffer: 4 * 1024 * 1024 });
-        checkCandidateHtml(stdout, pwsid);
+      for (const [zip, pwsid] of reports) {
+        const page = await browser.newPage({ viewport: { width: zip === "07102" ? 390 : 1440, height: 900 } });
+        const seen = [];
+        const posts = [];
+        await page.route("**/*", route => {
+          const req = route.request();
+          seen.push([req.url(), req.headers().referer, req.postData()]);
+          if (req.url() === origin + "/api/report") posts.push(req.postData());
+          return new URL(req.url()).origin === origin ? route.continue() : route.abort();
+        });
+        await page.goto(origin, { waitUntil: "networkidle" });
+        const input = page.locator('input[autocomplete="postal-code"]').first();
+        await input.fill("123 SyntheticStreet, QA " + zip);
+        await input.press("Enter");
+        await page.waitForURL(origin + "/results", { waitUntil: "networkidle", timeout: 15000 });
+        checkCandidateHtml(await page.content(), pwsid);
+        assert.deepEqual(posts, [JSON.stringify({ zip })]);
+        assert.doesNotMatch(JSON.stringify(seen) + await page.title() + output, /SyntheticStreet, QA|123(?:%20|\+| )SyntheticStreet/i);
+        assert.doesNotMatch(await page.title(), /\d{5}/);
+        assert.equal(await page.locator('script[src*="googletagmanager"]').count(), 0);
+        assert.equal(await page.evaluate(() => document.cookie.includes("water-zip")), false);
+        await page.close();
       }
-      console.log("PASS hydrated Newark and Flint registry results in Chrome");
+      console.log("PASS private ZIP lookup and hydrated Newark and Flint results in Chrome");
     } finally {
-      await rm(profile, { recursive: true, force: true });
+      await browser.close();
     }
   }
 } finally {

@@ -1,134 +1,22 @@
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
-import { offerAriaLabel, offerFor, offerLinkText } from "@/lib/offers";
-import {
-  Badge,
-  Button,
-  Card,
-  Container,
-  Eyebrow,
-  Pill,
-  Section,
-  SectionHeading,
-  Stat,
-  Tooltip,
-} from "@/components/ui";
+import { Card, Container, Eyebrow, Pill, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Prose } from "@/components/institutional/Prose";
-import { WaveDivider } from "@/components/graphics/WaveDivider";
-import {
-  CERTIFICATIONS,
-  CONTAMINANTS,
-  CONTAMINANT_BY_CODE,
-  FILTER_BY_ID,
-  FILTER_CLAIMS,
-} from "@/lib/data";
-import {
-  HEALTH_STANDARDS,
-  NITRATE_CODES,
-  NITRATE_WARNING,
-  NON_HEALTH_STANDARDS,
-} from "@/lib/constants";
-import {
-  FORM_FACTOR_LABEL,
-  formatUnit,
-  formatValue,
-  standardLabel,
-  usd,
-} from "@/lib/format";
-import { LEAD_AND_COPPER_RULE, usesActionLevel } from "@/lib/regulatory-reference";
-import type {
-  ContaminantDefinition,
-  Filter,
-  NsfStandard,
-} from "@/lib/types";
+import { FilterGuidance } from "@/components/FilterGuidance";
+import { CONTAMINANTS, CONTAMINANT_BY_CODE } from "@/lib/data";
+import { NITRATE_CODES, NITRATE_WARNING } from "@/lib/constants";
+import { reference, CA_DATES, EPA_CHROMIUM, EPA_STANDARDS, LEAD_AND_COPPER_RULE, usesActionLevel } from "@/lib/regulatory-reference";
 
 export const dynamicParams = false;
 
-const HEALTH = new Set<string>(HEALTH_STANDARDS);
-
-/** Dark-mode overrides for the Prose primitive's light-mode ink values. */
-const PROSE_DARK =
-  "dark:text-ink-300 dark:[&_strong]:text-ink-100 dark:[&_h3]:text-white dark:[&_a]:text-brand-200 dark:[&_a]:decoration-brand-300/40 dark:[&_code]:bg-white/10 dark:[&_code]:text-ink-100";
 
 export function generateStaticParams() {
   return CONTAMINANTS.map((c) => ({ code: c.code }));
 }
 
-interface VerifiedFilter {
-  filter: Filter;
-  standards: NsfStandard[];
-  certifiers: string[];
-}
-
-/** Filters holding a verified HEALTH-standard claim for this contaminant. */
-function verifiedFiltersFor(code: string): VerifiedFilter[] {
-  const byFilter = new Map<number, { standards: Set<NsfStandard>; certifiers: Set<string> }>();
-  for (const claim of FILTER_CLAIMS) {
-    if (claim.contaminant_code !== code || !claim.verified) continue;
-    if (!HEALTH.has(claim.standard)) continue;
-    const entry = byFilter.get(claim.filter_id) ?? {
-      standards: new Set<NsfStandard>(),
-      certifiers: new Set<string>(),
-    };
-    entry.standards.add(claim.standard);
-    entry.certifiers.add(claim.certifier);
-    byFilter.set(claim.filter_id, entry);
-  }
-
-  const out: VerifiedFilter[] = [];
-  for (const [filterId, entry] of byFilter) {
-    const filter = FILTER_BY_ID.get(filterId);
-    if (!filter || !filter.active) continue;
-    out.push({
-      filter,
-      standards: [...entry.standards].sort(),
-      certifiers: [...entry.certifiers].sort(),
-    });
-  }
-  // Broadest certification first, then price ascending.
-  return out.sort(
-    (a, b) =>
-      b.standards.length - a.standards.length ||
-      (a.filter.price_usd ?? Infinity) - (b.filter.price_usd ?? Infinity)
-  );
-}
-
-/**
- * How many ACTIVE registry products carry a verified claim for this
- * contaminant under each NSF/ANSI standard — health and non-health alike, so
- * the aesthetic/materials-only cases can be named explicitly.
- */
-function claimCountsByStandard(code: string): Map<NsfStandard, number> {
-  const byStandard = new Map<NsfStandard, Set<number>>();
-  for (const claim of FILTER_CLAIMS) {
-    if (claim.contaminant_code !== code || !claim.verified) continue;
-    const filter = FILTER_BY_ID.get(claim.filter_id);
-    if (!filter || !filter.active) continue;
-    const set = byStandard.get(claim.standard) ?? new Set<number>();
-    set.add(filter.id);
-    byStandard.set(claim.standard, set);
-  }
-  return new Map([...byStandard].map(([s, ids]) => [s, ids.size]));
-}
-
-function unitLabel(c: ContaminantDefinition): string {
-  return formatUnit(c.unit);
-}
-
-function limitValue(c: ContaminantDefinition): string | null {
-  if (c.mcl == null) return null;
-  return c.mcl === 0 ? "0" : formatValue(c.mcl, unitLabel(c));
-}
-
-function goalValue(c: ContaminantDefinition): string | null {
-  if (c.health_goal == null) return null;
-  return c.health_goal === 0 ? "0" : formatValue(c.health_goal, unitLabel(c));
-}
 
 export async function generateMetadata(
   props: {
@@ -140,22 +28,10 @@ export async function generateMetadata(
   if (!c) {
     return { title: "Contaminant not found", robots: { index: false, follow: true } };
   }
-  const unit = unitLabel(c);
-  const actionLevel = usesActionLevel(c.code);
-  const limit = actionLevel
-    ? "an EPA action level for 90th-percentile tap monitoring"
-    : c.mcl != null ? `federal MCL ${formatValue(c.mcl, unit)}` : "no federal MCL set";
-  const description = `${c.name} in drinking water — ${limit}, health goal ${
-    c.health_goal === 0 ? "0 (no safe level)" : c.health_goal != null ? formatValue(c.health_goal, unit) : "not set"
-  }, and the NSF/ANSI-certified filters independently verified to reduce it.`;
-
-  // Title carries the query-intent tail — GSC (Sep 2026) demand arrives as
-  // "benzene mcl" (#9), "hexavalent chromium water filter" (#92), "arsenic
-  // limits in drinking water" (#84) — and the page's own MCL/certification/
-  // filter sections ground every term. `absolute` keeps the full string in
-  // the SERP budget instead of stacking the layout brand suffix.
+  const info = reference(c);
+  const description = c.name + " in drinking water. " + info.summary;
   return {
-    title: { absolute: `${c.name} in Drinking Water — ${actionLevel ? "Action Level" : "MCL"} & Certified Filters` },
+    title: { absolute: c.name + " in Drinking Water — " + info.title },
     description,
     alternates: { canonical: `/contaminants/${c.code}` },
     openGraph: {
@@ -167,150 +43,62 @@ export async function generateMetadata(
   };
 }
 
-// --- Section (a): the regulatory narrative, built from the record ------------
-
-function RegulationCopy({ c }: { c: ContaminantDefinition }) {
-  const unit = unitLabel(c);
-  const mcl = limitValue(c);
-  const goal = goalValue(c);
-  const hasGap = c.mcl != null && c.health_goal != null && c.mcl !== c.health_goal;
-  const paragraphs: ReactNode[] = [];
-
-  if (usesActionLevel(c.code)) {
-    return (
-      <>
-        <p>
-          The <a href={LEAD_AND_COPPER_RULE} className="tap-target">EPA Lead and Copper Rule</a> regulates{" "}
-          {c.name.toLowerCase()} through a treatment technique for corrosion control.
-          The action level applies to the water system&rsquo;s 90th-percentile tap
-          monitoring result. An exceedance triggers requirements under the rule.
-        </p>
-        <p>
-          Use the rule in effect for the jurisdiction and monitoring period to
-          interpret a system result. An individual tap sample measures conditions
-          at that tap. The separate federal health goal is <code>{goal}</code> and
-          is non-enforceable.
-        </p>
-      </>
-    );
+function RuleDetails({ code }: { code: string }) {
+  if (CONTAMINANT_BY_CODE.get(code)?.category === "PFAS") {
+    return <p>See <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas">EPA’s PFAS drinking water rule and updates</a>. Check which substances, dates and sampling requirements apply to your report. A mixture index and an individual concentration use different scales.</p>;
   }
-
-  if (c.mcl == null) {
-    paragraphs.push(
-      <p key="no-mcl">
-        <strong>{c.name} carries no enforceable federal MCL.</strong> Nothing in the
-        federal Safe Drinking Water Act currently obliges a system to keep{" "}
-        {c.name} below a specific number, so a reported value cannot be
-        &ldquo;over the limit&rdquo; in the federal sense.{" "}
-        {goal != null ? (
-          <>
-            The health goal on record is <code>{goal}</code>, and a goal is advisory: it carries no compliance obligation and no
-            violation follows from exceeding it.
-          </>
-        ) : (
-          <>No federal health goal is on record either.</>
-        )}{" "}
-        Individual states may set their own enforceable limits, and monitoring may
-        still be required under other programs.
-      </p>
-    );
-  } else if (hasGap) {
-    paragraphs.push(
-      <p key="two-numbers">
-        Two different numbers govern {c.name}, and they are not interchangeable. The{" "}
-        <strong>Maximum Contaminant Level (MCL)</strong> is <code>{mcl}</code> — the
-        enforceable ceiling. A system reporting above it is in violation and owes its
-        customers notification and corrective action. The{" "}
-        <strong>health goal (MCLG)</strong> is <code>{goal}</code> and is{" "}
-        <strong>not</strong> enforceable.
-      </p>
-    );
-    paragraphs.push(
-      c.health_goal === 0 ? (
-        <p key="gap">
-          The health goal is zero. EPA sets a goal of zero when it has not identified
-          a level at which the contaminant is known or expected to be free of the
-          effects the standard was written to address. Zero is not attainable as an
-          enforceable standard with available treatment technology and cost, so the
-          MCL was set at <code>{mcl}</code> instead — the level EPA judged feasible.{" "}
-          <strong>
-            The practical consequence: a utility can report {c.name} anywhere between
-            zero and {mcl} and be fully compliant while still sitting above the health
-            goal.
-          </strong>{" "}
-          &ldquo;No violation&rdquo; and &ldquo;at the goal&rdquo; are different
-          statements about the same water.
-        </p>
-      ) : (
-        <p key="gap">
-          The gap between <code>{goal}</code> and <code>{mcl}</code> is the distance
-          between what the health-effects record points to and what treatment
-          technology and cost make enforceable. Inside that band a result is above
-          the health goal and below the legal limit at the same time, and is reported
-          as compliant. Where the health goal on record comes from a state
-          public-health goal rather than the federal MCLG, the health-effects note
-          below says so.
-        </p>
-      )
-    );
-  } else if (c.mcl === 0) {
-    paragraphs.push(
-      <p key="zero">
-        For {c.name} both the enforceable limit and the health goal are{" "}
-        <code>0</code>. There is no permissible band:{" "}
-        <strong>any confirmed detection is, by definition, an exceedance</strong>,
-        which is why {c.category.toLowerCase()} results are reported as
-        present/absent rather than as a concentration to be compared against a
-        threshold.
-      </p>
-    );
-  } else {
-    paragraphs.push(
-      <p key="equal">
-        For {c.name} the enforceable limit and the health goal are the same number,{" "}
-        <code>{mcl}</code>. EPA set the{" "}
-        <strong>Maximum Contaminant Level (MCL)</strong> at the{" "}
-        <strong>health goal (MCLG)</strong>, so there is no feasibility gap here:
-        meeting the legal limit also means meeting the health-based goal. A value
-        above <code>{mcl}</code> is both an exceedance of the goal and a violation of
-        the enforceable standard.
-      </p>
-    );
+  switch (code) {
+    case "CR6":
+      return <>
+        <p><strong>California’s drinking water limit for hexavalent chromium is 10 µg/L.</strong> California’s public health goal of 0.02 µg/L is advisory. The federal limit of 100 µg/L applies to total chromium, which includes several forms of chromium.</p>
+        <p>Check whether your utility report lists hexavalent chromium or total chromium. California’s compliance date depends on the size of the water system. Use the report for your system and year to check whether the standard applied and whether the utility reported a violation.</p>
+        <h3>When does California’s limit apply?</h3>
+        <p>For community water systems, use the number of service connections on October 1, 2024, when the rule took effect.</p>
+        <dl className="my-5 divide-y divide-hairline">
+          {CA_DATES.map(([size, date]) => (
+            <div key={size} className="grid gap-1 py-3 sm:grid-cols-2">
+              <dt>{size} connections</dt><dd className="font-semibold">{date}</dd>
+            </div>
+          ))}
+        </dl>
+        <p><a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html">California limit and health goal</a> · <a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/SWRCBDDW-21-003_hexavalent_chromium.html">California compliance dates</a> · <a href="https://www.epa.gov/sdwa/chromium-drinking-water">EPA total chromium standard</a></p>
+      </>;
+    case "1020":
+      return <p>The <a href={EPA_CHROMIUM}>federal limit of 100 µg/L</a> covers all forms of chromium combined. A total chromium result cannot tell you how much is <Link href="/contaminants/CR6">hexavalent chromium</Link>. Check the substance and units in your utility’s report before comparing values.</p>;
+    case "3100":
+      return <>
+        <p><strong>A positive total coliform result calls for follow-up.</strong> These bacteria help water providers check how well treatment and distribution systems are working. After a positive routine sample, providers generally have to collect repeat samples and test for E. coli. <a href="https://www.law.cornell.edu/cfr/text/40/141.859">Certain patterns of results or missed follow-up tests</a> require the provider to assess the system and correct any defects it finds.</p>
+        <p>One positive result alone does not establish a federal violation. Check your supplier’s latest notice for any instructions that apply to your address.</p>
+        <p><a href="https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule">EPA Revised Total Coliform Rule</a></p>
+      </>;
+    case "3014":
+      return <>
+        <p><strong>E. coli in drinking water can indicate fecal contamination.</strong> If your supplier or local health department issues a <a href="https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html">drinking water advisory</a>, follow its instructions right away. Check the notice for the affected area and current guidance.</p>
+        <p>The <a href="https://www.law.cornell.edu/cfr/text/40/141.52">federal health goal</a> for E. coli is zero. A water system’s compliance depends on the pattern of routine and repeat test results and whether the provider completed required follow-up testing. Check the utility or regulator’s finding for the sampling period.</p>
+        <p><a href="https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule">EPA rule summary</a> · <a href="https://www.law.cornell.edu/cfr/text/40/141.63">Federal compliance criteria</a></p>
+      </>;
+    case "PB90":
+      return <>
+        <p><strong>A utility report cannot tell you the lead level at your own faucet.</strong> The federal action level applies to the water system’s 90th-percentile tap monitoring result. Crossing it triggers additional requirements for the supplier. The federal health goal is zero. Plumbing in your building can affect your water, so ask your utility about testing your tap.</p>
+        <p>For reports governed by the current federal rule, the action level is 15 parts per billion (ppb). EPA lists 10 ppb beginning November 1, 2027. Check the rule that applies to the location and monitoring period in your report.</p>
+        <p><a href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations">EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a></p>
+      </>;
+    case "CU90":
+      return <p>The copper action level of 1.3 mg/L applies to the system’s 90th-percentile result. A sample from one faucet cannot establish the system’s compliance. Ask your utility about tap testing if you are concerned about your plumbing.</p>;
+    default:
+      return <>
+        <p>Check the substance, units, dates and sampling method in your utility’s annual report. A maximum contaminant level (MCL) sets a regulatory limit. A maximum contaminant level goal (MCLG) is a public health target. A single measurement may not represent the compliance period.</p>
+        {NITRATE_CODES.has(code) && <p><strong>{NITRATE_WARNING}</strong></p>}
+        <p><a href={EPA_STANDARDS}>Check EPA’s drinking water standards and notes</a></p>
+      </>;
   }
-
-  paragraphs.push(
-    <p key="unit">
-      Results are reported in <code>{unit}</code>. A laboratory result and the limits
-      above are only comparable when both are expressed in that same unit — a value
-      in a different unit will be off by orders of magnitude. WaterQualityLens groups{" "}
-      {c.name} under <strong>{c.category}</strong> for navigation; the grouping is
-      ours, the limits are the regulator&rsquo;s.
-    </p>
-  );
-
-  return <>{paragraphs}</>;
 }
-
-// --- Page -------------------------------------------------------------------
 
 export default async function ContaminantPage(props: { params: Promise<{ code: string }> }) {
   const params = await props.params;
   const c = CONTAMINANT_BY_CODE.get(params.code.toUpperCase());
   if (!c) notFound();
-
-  const unit = unitLabel(c);
-  const verified = verifiedFiltersFor(c.code);
-  const hardwarePaid = verified.some(({ filter }) => offerFor(filter)?.paid);
-  const actionLevel = usesActionLevel(c.code);
-  const isNitrate = NITRATE_CODES.has(c.code);
-  const counts = claimCountsByStandard(c.code);
-
-  const standardsShown: NsfStandard[] = [
-    ...(HEALTH_STANDARDS as readonly NsfStandard[]),
-    ...(NON_HEALTH_STANDARDS as readonly NsfStandard[]),
-    ...(c.category === "PFAS" ? (["P473"] as NsfStandard[]) : []),
-  ];
-
+  const info = reference(c);
   return (
     <>
       <Section tone="sunken" density="tight" className="pb-10">
@@ -331,363 +119,43 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
             <h1 className="text-display-2 text-ink-900 dark:text-white">
               {c.name}
             </h1>
-            {c.health_effects ? (
-              <div className="mt-5 border-l-2 border-ink-200 pl-4 dark:border-white/15">
-                <p className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
-                  <Tooltip content="The health basis on which the EPA sets this contaminant's drinking water standard. Reported verbatim from the regulatory record — it is not a diagnosis or a prediction about any individual.">
-                    EPA health-effects basis
-                  </Tooltip>
-                </p>
-                <p className="mt-2 text-lede text-ink-600 dark:text-ink-300">
-                  {c.health_effects}
-                </p>
-              </div>
-            ) : null}
+            <p className="mt-4 text-lede text-ink-600 dark:text-ink-300">{info.summary}</p>
           </div>
-
-          <dl className="mt-10 grid grid-cols-2 gap-6 rounded-2xl bg-surface-raised p-6 shadow-card ring-1 ring-ink-900/[0.055] sm:grid-cols-4 sm:p-8 dark:ring-white/10">
-            <div>
-              <dt className="sr-only">{actionLevel ? "Regulatory threshold" : "Maximum contaminant level"}</dt>
-              <dd>
-                <Stat
-                  value={actionLevel ? "Action level" : limitValue(c) ?? "None"}
-                  label={actionLevel ? "Regulatory threshold" : "Legal MCL"}
-                  sub={actionLevel ? "90th-percentile tap monitoring" : "Enforceable federal limit"}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt className="sr-only">Health goal</dt>
-              <dd>
-                <Stat
-                  value={
-                    c.health_goal != null ? formatValue(c.health_goal, unit) : "—"
-                  }
-                  label="Health goal (MCLG)"
-                  sub={c.health_goal === 0 ? "No safe exposure level" : "No known health risk"}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt className="sr-only">Category</dt>
-              <dd>
-                <Stat value={<span className="text-2xl">{c.category}</span>} label="Category" />
-              </dd>
-            </div>
-            <div>
-              <dt className="sr-only">Reporting unit</dt>
-              <dd>
-                <Stat value={<span className="text-2xl">{unit}</span>} label="Reporting unit" />
-              </dd>
-            </div>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[[info.label, info.value], [info.goalLabel, info.goal]].map(([label, value]) => (
+              <div key={label} className="rounded-2xl border border-hairline bg-surface-raised p-6">
+                <dt className="text-sm font-medium text-ink-600 dark:text-ink-300">{label}</dt>
+                <dd className="mt-2 text-title-1 text-ink-900 dark:text-white">{value}</dd>
+              </div>
+            ))}
           </dl>
         </Container>
       </Section>
-
-      <WaveDivider flip className="-mt-px text-surface-sunken" />
-
-      {isNitrate ? (
-        <Section density="tight" className="pt-0 pb-0">
-          <Container>
-            <Card className="border border-brand-200 bg-brand-50 p-6 dark:border-brand-300/25 dark:bg-brand-300/10">
-              <div className="flex items-center gap-2">
-                <Badge className="border-transparent bg-brand-800 text-white dark:bg-brand-300 dark:text-brand-950">
-                  Reverse osmosis required
-                </Badge>
-              </div>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-900 dark:text-brand-100">
-                {NITRATE_WARNING}
-              </p>
-            </Card>
-          </Container>
-        </Section>
-      ) : null}
-
-      {/* (a) Regulation --------------------------------------------------- */}
       <Section id="regulation">
         <Container>
-          <SectionHeading
-            eyebrow="Regulatory basis"
-            title={`How ${c.name} is regulated`}
-            lede={actionLevel
-              ? "How the 90th-percentile tap monitoring result can trigger requirements under the EPA Lead and Copper Rule, and how the action level differs from the health goal."
-              : "What the enforceable limit actually obliges a utility to do, and how it differs from the health-based goal it is measured against."}
-            id="regulation-heading"
-          />
-
-          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-14">
-            <Prose className={PROSE_DARK}>
-              <RegulationCopy c={c} />
-            </Prose>
-
-            <Card className="h-fit p-6">
-              <h3 className="text-title-2 text-ink-900 dark:text-white">
-                The record for {c.name}
-              </h3>
-              <dl className="mt-4 space-y-3 text-sm">
-                {[
-                  actionLevel
-                    ? ["Regulatory threshold", "Action level (90th percentile)"]
-                    : ["Enforceable limit (MCL)", limitValue(c) ?? "None set federally"],
-                  ["Health goal (MCLG)", goalValue(c) ?? "Not set"],
-                  ["Reporting unit", unit],
-                  ["Category", c.category],
-                  ["Contaminant code", c.code],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="flex items-baseline justify-between gap-4 border-b border-hairline pb-3 last:border-0 last:pb-0"
-                  >
-                    <dt className="text-ink-600 dark:text-ink-300">{label}</dt>
-                    <dd className="text-right font-mono font-medium text-ink-900 dark:text-white">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
-                Limits as published by EPA and state primacy agencies. This page
-                reports regulatory and certification records; it does not assess
-                anyone&rsquo;s exposure and makes no health prediction.
-              </p>
-            </Card>
+          <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
+            <div>
+              <h2 className="mb-5 text-title-1">{c.code === "PB90" ? "Lead at your tap" : "How to read your water report"}</h2>
+              <Prose>
+                <RuleDetails code={c.code} />
+                {usesActionLevel(c.code) && <p>Under the <a href={LEAD_AND_COPPER_RULE}>Lead and Copper Rule</a>, the system’s 90th-percentile tap monitoring result can trigger requirements for the supplier.</p>}
+              </Prose>
+            </div>
+            <aside>
+              <Card className="p-6">
+                <h2 className="text-title-2">Compliance status unavailable</h2>
+                <p className="my-4 text-ink-600 dark:text-ink-300">This reference has no verified compliance finding for your system. Check your supplier’s notices and report for the relevant period.</p>
+                <a className="font-semibold underline underline-offset-4" href="https://www.epa.gov/ccr">Find your Consumer Confidence Report</a>
+              </Card>
+            </aside>
           </div>
         </Container>
       </Section>
-
-      {/* (b) Certifications ------------------------------------------------ */}
-      <Section id="certifications" tone="sunken">
-        <Container>
-          <SectionHeading
-            eyebrow="Certification scope"
-            title={`Which certifications actually remove ${c.name}`}
-            lede={
-              <>
-                Only NSF/ANSI{" "}
-                {HEALTH_STANDARDS.map((s, i) => (
-                  <span key={s}>
-                    {i > 0 ? (i === HEALTH_STANDARDS.length - 1 ? " and " : ", ") : ""}
-                    {s}
-                  </span>
-                ))}{" "}
-                are health-contaminant standards. A product certified only to
-                Standard 42 (aesthetics) or 372 (lead-free materials) has{" "}
-                <strong>not</strong> been verified to reduce {c.name}, however the box
-                is worded.
-              </>
-            }
-            id="certifications-heading"
-          />
-
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {standardsShown.map((s) => {
-              const meta = CERTIFICATIONS[s];
-              const n = counts.get(s) ?? 0;
-              const badge = meta.is_obsolete
-                ? { text: "Retired standard", tone: "ink" as const }
-                : meta.is_health
-                  ? { text: "Counts — health standard", tone: "verdant" as const }
-                  : { text: "Does not count — not a health standard", tone: "ink" as const };
-
-              return (
-                <Card as="li" key={s} className="flex flex-col p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-title-2 text-ink-900 dark:text-white">
-                      {standardLabel(s)}
-                    </h3>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-2xl font-semibold tabular-nums text-ink-900 dark:text-white"
-                    >
-                      {n}
-                    </span>
-                  </div>
-
-                  <div className="mt-3">
-                    <Badge tone={badge.tone}>{badge.text}</Badge>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                    {meta.description}
-                  </p>
-
-                  <p className="mt-3 border-t border-hairline pt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                    {meta.is_obsolete ? (
-                      <>
-                        No current certification should rest on {standardLabel(s)}{" "}
-                        alone. {n > 0
-                          ? `${n} registry product${n === 1 ? "" : "s"} still reference${n === 1 ? "s" : ""} it for ${c.name}; treat that as a claim to re-verify under 53 or 58.`
-                          : `No registry product references it for ${c.name}.`}
-                      </>
-                    ) : meta.is_health ? (
-                      n > 0 ? (
-                        <>
-                          <strong>
-                            {n} filter{n === 1 ? "" : "s"} in our registry
-                          </strong>{" "}
-                          hold{n === 1 ? "s" : ""} an independently verified{" "}
-                          {standardLabel(s)} claim for {c.name}, listed below.
-                        </>
-                      ) : isNitrate && s === "53" ? (
-                        <>
-                          No filter in our registry holds a verified{" "}
-                          {standardLabel(s)} claim for {c.name}, and Standard 53
-                          covers carbon-based reduction, which does not remove{" "}
-                          {c.name}.{" "}
-                          <strong>
-                            Reverse osmosis certified to NSF/ANSI 58 is the treatment
-                            that applies here.
-                          </strong>
-                        </>
-                      ) : (
-                        <>
-                          No filter in our registry holds a verified{" "}
-                          {standardLabel(s)} claim for {c.name}. That means we hold no
-                          certification record — not that the standard could never
-                          cover it.
-                        </>
-                      )
-                    ) : n > 0 ? (
-                      <>
-                        <strong>
-                          {n} registry product{n === 1 ? "" : "s"} carr
-                          {n === 1 ? "ies" : "y"} an {standardLabel(s)} claim
-                          referencing {c.name}
-                        </strong>{" "}
-                        — and it still does not mean the product was verified to
-                        reduce {c.name} from your water. Read it as a{" "}
-                        {s === "372" ? "manufacturing-materials" : "taste-and-odour"}{" "}
-                        claim only.
-                      </>
-                    ) : (
-                      <>
-                        No registry product lists {c.name} under {standardLabel(s)}.
-                        It would not count as verification of {c.name} reduction in
-                        any case.
-                      </>
-                    )}
-                  </p>
-                </Card>
-              );
-            })}
-          </ul>
-
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-            Counts are of active products in the WaterQualityLens filter registry
-            holding a verified claim for contaminant code{" "}
-            <span className="font-mono">{c.code}</span> under that standard, as
-            recorded by the certifying body (NSF, WQA, or IAPMO). Certification is
-            granted per contaminant, not per product: a filter certified to Standard
-            53 for one contaminant is not thereby certified for {c.name}.
-          </p>
-        </Container>
-      </Section>
-
-      {/* Hardware — kept below the objective record ---------------------- */}
       <Section id="hardware" tone="sunken">
         <Container>
-          <div className="rounded-3xl border border-hairline bg-surface-base p-6 shadow-card sm:p-10">
-            <SectionHeading
-              eyebrow={hardwarePaid ? "Certified reduction · commercial placements" : "Certified reduction · manufacturer links"}
-              title={`Filters verified to reduce ${c.name}`}
-              lede={
-                <>
-                  These filters hold an independent NSF/ANSI <strong>health</strong>{" "}
-                  certification (Standard 53, 58, or 401) specifically for {c.name}.
-                  Certification against a health standard means an accredited lab
-                  verified the filter reduces this contaminant — a materials-only
-                  claim such as NSF 42 or 372 does not.
-                </>
-              }
-              id="hardware-heading"
-            />
-
-            {verified.some(({ filter }) => offerFor(filter)) && (
-              <AffiliateDisclosure paid={hardwarePaid} />
-            )}
-            {verified.length > 0 ? (
-              <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {verified.map(({ filter, standards, certifiers }) => {
-                  const offer = offerFor(filter);
-                  return (
-                  <Card as="li" key={filter.id} className="flex flex-col p-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="text-sm font-medium text-brand-700 dark:text-brand-200">
-                          {filter.brand}
-                        </div>
-                        <h3 className="text-title-2 text-ink-900 dark:text-white">
-                          {filter.model}
-                        </h3>
-                      </div>
-                      <Badge tone="verdant">Certification verified</Badge>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <Pill tone="ink">{filter.sku}</Pill>
-                      <span className="text-sm text-ink-600 dark:text-ink-300">
-                        {FORM_FACTOR_LABEL[filter.form_factor]}
-                      </span>
-                      <span className="font-mono text-sm font-semibold text-ink-900 dark:text-white">
-                        {usd(filter.price_usd)}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {standards.map((s) => (
-                        <Badge key={s} tone="verdant">
-                          {standardLabel(s)}
-                        </Badge>
-                      ))}
-                    </div>
-                    <p className="mt-2 flex-1 text-xs text-ink-500 dark:text-ink-400">
-                      Certified by {certifiers.join(", ")}
-                    </p>
-
-                    {offer ? (
-                      <div className="mt-5 pt-1">
-                        <Button
-                          href={offer.href}
-                          external
-                          rel={offer.rel}
-                          variant="secondary"
-                          fullWidth
-                          aria-label={offerAriaLabel(offer, filter.brand, filter.model)}
-                        >
-                          {offerLinkText(offer, filter.brand)}
-                        </Button>
-                      </div>
-                    ) : null}
-                  </Card>
-                  );
-                })}
-              </ul>
-            ) : (
-              <Card className="mt-8 p-6">
-                <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                  No filter in our registry currently holds an independent NSF/ANSI
-                  health certification specifically for {c.name}.{" "}
-                  {isNitrate
-                    ? "Reverse-osmosis systems certified to NSF/ANSI 58 are the appropriate treatment; see the registry for RO options."
-                    : "For contaminants without a certified point-of-use option, treatment at the utility level or a physical lab test is the appropriate next step."}
-                </p>
-                <div className="mt-4">
-                  <Button href="/registry" variant="secondary">
-                    Browse the Filter Certification Registry →
-                  </Button>
-                </div>
-              </Card>
-            )}
-
-            <p className="mt-8 max-w-3xl text-xs leading-relaxed text-ink-500 dark:text-ink-400">
-              {hardwarePaid
-                ? "Some hardware links are affiliate placements, disclosed before the links. "
-                : "Hardware links go directly to the manufacturers, with no affiliate tracking. "}
-              Products appear here solely because they hold an independently
-              verified NSF/ANSI health certification for {c.name}; commercial
-              arrangements never affect this list.
-            </p>
-          </div>
+          <h2 id="certifications" className="mb-5 text-title-1">{c.code === "PB90" ? "How to check a filter’s lead claim" : "How to check a filter claim"}</h2>
+          <FilterGuidance lead={c.code === "PB90"} />
+          <Link className="mt-6 inline-block font-semibold underline underline-offset-4" href="/registry">Browse the filter registry</Link>
         </Container>
       </Section>
     </>
