@@ -135,6 +135,15 @@ try {
   const { html: directory } = await getHtml("/pws");
   assert.match(directory, /2 water systems/);
   assert.match(directory, /Verified records unavailable/);
+  // A visitor arriving directly needs a supplier check before choosing a system.
+  const directoryMain = directory.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(directoryMain, "Directory guidance must be in the server-rendered main content");
+  assert.match(directoryMain, /mailing city and ZIP code can point to several water suppliers/i);
+  assert.match(directoryMain, /building manager/i);
+  assert.match(directoryMain, /public water system ID/i);
+  assert.match(directoryMain, /reporting year/i);
+  assert.ok(directoryMain.includes('href="https://www.epa.gov/ccr/ccr-information-consumers"'));
+  assert.ok(directoryMain.includes('href="https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html"'));
   assert.doesNotMatch(directory, /MI0002360|TX0610001|above the federal limit|reported contaminant/i);
   const { html: sitemap } = await getHtml("/sitemap.xml");
   assert.doesNotMatch(sitemap, /<loc>[^<]*\/pws\/[^<]+<\/loc>/);

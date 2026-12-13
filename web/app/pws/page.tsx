@@ -71,8 +71,16 @@ export default function PwsIndexPage() {
             <p className="mt-5 text-lede text-ink-600 dark:text-ink-300">
               Browse the listed public water systems and follow links to their official records.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-              Where EPA ZIP coverage is available, lookup can suggest a system. Confirm your supplier on your water bill.
+            <h2 className="mt-6 text-title-2">Which water report covers my home?</h2>
+            <p className="mt-3 text-base leading-relaxed text-ink-600 dark:text-ink-300">
+              Your mailing city and ZIP code can point to several water suppliers. Check the drinking water provider on your water bill. If you rent and a landlord pays the bill, ask the building manager for the supplier’s name and public water system ID.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-600 dark:text-ink-300">
+              Match the supplier and reporting year to the annual Consumer Confidence Report. If you still have more than one possible match, call the utility to confirm service.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+              <a className="underline underline-offset-4" href="https://www.epa.gov/ccr/ccr-information-consumers">Find a report through EPA</a>
+              <a className="underline underline-offset-4" href="https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html">CDC guidance for renters</a>
             </p>
           </div>
 
