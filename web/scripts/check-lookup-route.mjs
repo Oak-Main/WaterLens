@@ -209,7 +209,10 @@ try {
     headers: { "User-Agent": "Twitterbot/1.0" }, redirect: "manual",
   });
   assert.equal(legacy.status, 307);
-  assert.equal(new URL(legacy.headers.get("location"), origin).href, origin + "/results");
+  // NextURL canonicalizes a numeric loopback host to localhost in middleware.
+  // Require the same local server, a clean path, no query and no fragment.
+  const target = new URL(legacy.headers.get("location"), origin);
+  assert.ok([origin + "/results", "http://localhost:" + port + "/results"].includes(target.href), target.href);
   assert.equal((await fetch(origin + "/api/lookup?address=SyntheticStreet")).status, 422);
 
   function checkCandidateHtml(html, pwsid) {
