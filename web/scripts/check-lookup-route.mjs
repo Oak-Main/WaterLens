@@ -189,6 +189,15 @@ try {
     if (code === "3100") assert.doesNotMatch(html, /Health goal \(MCLG\)/i);
     checkFilterLinks(html, path);
   }
+  const detailLinks = new Set([...contaminantDirectory.matchAll(/href="(\/contaminants\/[A-Z0-9]+)"/g)].map(m => m[1]));
+  assert.ok(detailLinks.size >= 27);
+  for (const path of detailLinks) {
+    const { html } = await getHtml(path);
+    checkFilterLinks(html, path);
+    assert.doesNotMatch(html, /independently verified to reduce|&amp; Certified Filters|verified health claims|[?&]address=|[>"]Verified Partner/i);
+    assert.ok(html.includes('rel="canonical" href="' + canonicalOrigin + path + '"'), path);
+  }
+  console.log("PASS regulatory labels and unconfirmed filter claims on " + detailLinks.size + " detail routes");
   const { html: shortHtml, response: shortResponse } = await getHtml("/results");
   assert.match(shortHtml, /<title>[^<]*Water report/);
   assert.match(shortHtml, /Enter your ZIP code/);
@@ -311,7 +320,9 @@ try {
 
   // Exercise the actual form, including the request body and final hydrated document.
   if (process.env.CHROME_BIN) {
-    const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
+    const browser = await chromium.launch(process.env.CHROME_BIN === "google-chrome"
+      ? { channel: "chrome", headless: true }
+      : { executablePath: process.env.CHROME_BIN, headless: true });
     try {
       for (const [zip, pwsid] of reports) {
         const page = await browser.newPage({ viewport: { width: zip === "07102" ? 390 : 1440, height: 900 } });

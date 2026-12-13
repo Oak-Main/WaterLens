@@ -89,7 +89,7 @@ const SIGNALS: { icon: ReactNode; label: string; detail: string }[] = [
   {
     icon: <ScaleIcon />,
     label: "No fear-based ratings",
-    detail: "Federal MCLs · no proprietary scores",
+    detail: "Federal and state references",
   },
 ];
 

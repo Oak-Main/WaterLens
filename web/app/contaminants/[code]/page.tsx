@@ -8,7 +8,7 @@ import { Prose } from "@/components/institutional/Prose";
 import { FilterGuidance } from "@/components/FilterGuidance";
 import { CONTAMINANTS, CONTAMINANT_BY_CODE } from "@/lib/data";
 import { NITRATE_CODES, NITRATE_WARNING } from "@/lib/constants";
-import { reference, CA_DATES, EPA_CHROMIUM, EPA_STANDARDS, LEAD_AND_COPPER_RULE, usesActionLevel } from "@/lib/regulatory-reference";
+import { reference, CA_CHROMIUM, CA_SCHEDULE, CA_DATES, COLIFORM_RULE, EPA_CHROMIUM, EPA_STANDARDS, LEAD_AND_COPPER_RULE, usesActionLevel } from "@/lib/regulatory-reference";
 
 export const dynamicParams = false;
 
@@ -61,7 +61,7 @@ function RuleDetails({ code }: { code: string }) {
             </div>
           ))}
         </dl>
-        <p><a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html">California limit and health goal</a> · <a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/SWRCBDDW-21-003_hexavalent_chromium.html">California compliance dates</a> · <a href="https://www.epa.gov/sdwa/chromium-drinking-water">EPA total chromium standard</a></p>
+        <p><a href={CA_CHROMIUM}>California limit and health goal</a> · <a href={CA_SCHEDULE}>California compliance dates</a> · <a href={EPA_CHROMIUM}>EPA total chromium standard</a></p>
       </>;
     case "1020":
       return <p>The <a href={EPA_CHROMIUM}>federal limit of 100 µg/L</a> covers all forms of chromium combined. A total chromium result cannot tell you how much is <Link href="/contaminants/CR6">hexavalent chromium</Link>. Check the substance and units in your utility’s report before comparing values.</p>;
@@ -69,19 +69,19 @@ function RuleDetails({ code }: { code: string }) {
       return <>
         <p><strong>A positive total coliform result calls for follow-up.</strong> These bacteria help water providers check how well treatment and distribution systems are working. After a positive routine sample, providers generally have to collect repeat samples and test for E. coli. <a href="https://www.law.cornell.edu/cfr/text/40/141.859">Certain patterns of results or missed follow-up tests</a> require the provider to assess the system and correct any defects it finds.</p>
         <p>One positive result alone does not establish a federal violation. Check your supplier’s latest notice for any instructions that apply to your address.</p>
-        <p><a href="https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule">EPA Revised Total Coliform Rule</a></p>
+        <p><a href={COLIFORM_RULE}>EPA Revised Total Coliform Rule</a></p>
       </>;
     case "3014":
       return <>
         <p><strong>E. coli in drinking water can indicate fecal contamination.</strong> If your supplier or local health department issues a <a href="https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html">drinking water advisory</a>, follow its instructions right away. Check the notice for the affected area and current guidance.</p>
         <p>The <a href="https://www.law.cornell.edu/cfr/text/40/141.52">federal health goal</a> for E. coli is zero. A water system’s compliance depends on the pattern of routine and repeat test results and whether the provider completed required follow-up testing. Check the utility or regulator’s finding for the sampling period.</p>
-        <p><a href="https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule">EPA rule summary</a> · <a href="https://www.law.cornell.edu/cfr/text/40/141.63">Federal compliance criteria</a></p>
+        <p><a href={COLIFORM_RULE}>EPA rule summary</a> · <a href="https://www.law.cornell.edu/cfr/text/40/141.63">Federal compliance criteria</a></p>
       </>;
     case "PB90":
       return <>
         <p><strong>A utility report cannot tell you the lead level at your own faucet.</strong> The federal action level applies to the water system’s 90th-percentile tap monitoring result. Crossing it triggers additional requirements for the supplier. The federal health goal is zero. Plumbing in your building can affect your water, so ask your utility about testing your tap.</p>
-        <p>For reports governed by the current federal rule, the action level is 15 parts per billion (ppb). EPA lists 10 ppb beginning November 1, 2027. Check the rule that applies to the location and monitoring period in your report.</p>
-        <p><a href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations">EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a></p>
+        <p>For monitoring periods under the federal rule immediately before November 1, 2027, the lead action level is 15 parts per billion (ppb). EPA lists 10 ppb beginning November 1, 2027. Check the rule that applies to the location and monitoring period in your report.</p>
+        <p><a href={EPA_STANDARDS}>EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a></p>
       </>;
     case "CU90":
       return <p>The copper action level of 1.3 mg/L applies to the system’s 90th-percentile result. A sample from one faucet cannot establish the system’s compliance. Ask your utility about tap testing if you are concerned about your plumbing.</p>;

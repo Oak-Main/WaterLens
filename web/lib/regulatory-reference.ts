@@ -1,11 +1,11 @@
+import type { ContaminantDefinition } from "./types";
+import { formatUnit, formatValue } from "./format";
+
 export const LEAD_AND_COPPER_RULE = "https://www.epa.gov/dwreginfo/lead-and-copper-rule";
 
 export function usesActionLevel(code: string): boolean {
   return code === "PB90" || code === "CU90";
 }
-
-import type { ContaminantDefinition } from "./types";
-import { formatUnit, formatValue } from "./format";
 
 export const CA_CHROMIUM = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html";
 export const CA_SCHEDULE = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/SWRCBDDW-21-003_hexavalent_chromium.html";

@@ -29,6 +29,12 @@ export default function AddressSearch({
   const [focused, setFocused] = useState(false);
   const [pendingExample, setPendingExample] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    const reset = () => setPending(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
   const errorId = useId();
   const inputId = useId();
 
@@ -183,7 +189,7 @@ export default function AddressSearch({
       ) : null}
 
       <p className={`mt-3 text-sm ${dark ? "text-brand-100" : "text-ink-600 dark:text-ink-300"}`}>
-        Only your ZIP code is sent. A five-minute cookie lets you open your report privately.
+        Only your ZIP code is sent. A five-minute cookie keeps it out of your report link.
       </p>
 
       {variant === "hero" && (
