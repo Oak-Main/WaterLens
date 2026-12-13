@@ -144,8 +144,7 @@ export default function MethodologyPage() {
                       your state regulator, or your utility for monitoring and compliance records.
                       Check each record&rsquo;s system ID, sample date, testing agency, units,
                       and applicable regulatory threshold. Lead and copper use action levels
-                      for system-level 90th-percentile tap monitoring under the EPA Lead and
-                      Copper Rule.
+                      for system-level 90th-percentile tap monitoring under the <a href="https://www.epa.gov/dwreginfo/lead-and-copper-rule">EPA Lead and Copper Rule</a>.
                     </p>
                   </Prose>
 
