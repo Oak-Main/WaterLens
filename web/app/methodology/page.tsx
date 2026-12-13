@@ -139,7 +139,7 @@ export default function MethodologyPage() {
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                   <Prose>
-                    <p>
+                    <p id="official-water-records">
                       Consult the EPA Safe Drinking Water Information System (SDWIS),
                       your state regulator, or your utility for monitoring and compliance records.
                       Check each record&rsquo;s system ID, sample date, testing agency, units,
