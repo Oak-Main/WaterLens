@@ -79,9 +79,9 @@ function RuleDetails({ code }: { code: string }) {
       </>;
     case "PB90":
       return <>
-        <p><strong>A utility report cannot tell you the lead level at your own faucet.</strong> The federal action level applies to the water system’s 90th-percentile tap monitoring result. Crossing it triggers additional requirements for the supplier. The federal health goal is zero. Plumbing in your building can affect your water, so ask your utility about testing your tap.</p>
-        <p>For monitoring periods under the federal rule immediately before November 1, 2027, the lead action level is 15 parts per billion (ppb). EPA lists 10 ppb beginning November 1, 2027. Check the rule that applies to the location and monitoring period in your report.</p>
-        <p><a href={EPA_STANDARDS}>EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a></p>
+        <p><strong>A utility report cannot tell you the lead level at your own faucet.</strong> The federal action level applies to the water system’s 90th-percentile tap monitoring result—not a numeric federal MCL. Crossing it triggers additional requirements for the supplier. The federal health goal (MCLG) is 0 mg/L (zero). Plumbing in your building can affect your water, so ask your utility about testing your tap.</p>
+        <p>For monitoring periods under the federal rule immediately before November 1, 2027, the lead action level is 15 parts per billion (ppb). Under the EPA Lead and Copper Rule Improvements (LCRI), EPA lists 0.010 mg/L (10 ppb beginning November 1, 2027). Check the rule that applies to the location and monitoring period in your report.</p>
+        <p><a href="https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements">EPA Lead and Copper Rule Improvements (LCRI)</a> · <a href={EPA_STANDARDS}>EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a> · <Link href="/standards/nsf-42-vs-53-vs-58-vs-372">NSF/ANSI 42 vs. 53 vs. 58 vs. 372 lead filter guide</Link></p>
       </>;
     case "CU90":
       return <p>The copper action level of 1.3 mg/L applies to the system’s 90th-percentile result. A sample from one faucet cannot establish the system’s compliance. Ask your utility about tap testing if you are concerned about your plumbing.</p>;

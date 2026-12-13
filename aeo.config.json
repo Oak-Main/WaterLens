@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "name": "TapToGlass",
+  "origin": "https://taptoglass.com",
+  "description": "Public water-system lookup, EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level guidance, and NSF/ANSI 42/372/53/58/401 drinking water filter comparisons.",
+  "stale_blacklist": [
+    "lead MCL",
+    "MCL of 0.015",
+    "MCL of 15 ppb",
+    "NSF 42 removes lead",
+    "NSF 372 removes lead",
+    "NSF 372 filters lead"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "file": "index.html",
+      "title": "TapToGlass — Public water system records & EPA LCRI lead guide",
+      "description": "Look up candidate EPA ECHO water systems by five-digit ZIP code, review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
+      "fact_ids": [
+        "epa-lcri-lead-action-level",
+        "nsf-lead-filter-standards"
+      ],
+      "stale_blacklist": [
+        "lead MCL"
+      ]
+    },
+    {
+      "id": "nsf-42-vs-53-vs-58-vs-372",
+      "path": "/standards/nsf-42-vs-53-vs-58-vs-372",
+      "file": "standards/nsf-42-vs-53-vs-58-vs-372.html",
+      "title": "NSF/ANSI 42 vs. 53 vs. 58 vs. 372 (and 401): Lead Water Filter Standards",
+      "description": "Compare NSF/ANSI 42, 372, 53, 58, and 401 certifications for dissolved and particulate lead reduction alongside the EPA LCRI 0.010 mg/L Lead Action Level.",
+      "fact_ids": [
+        "epa-lcri-lead-action-level",
+        "nsf-lead-filter-standards"
+      ],
+      "stale_blacklist": [
+        "lead MCL"
+      ]
+    }
+  ],
+  "canonical_facts": [
+    {
+      "id": "epa-lcri-lead-action-level",
+      "value": "0.010 mg/L (10 ppb) 90th-percentile Lead Action Level",
+      "jurisdiction": "United States",
+      "applies_to": "EPA Lead and Copper Rule Improvements (LCRI) 90th-percentile Action Level (not a federal MCL); MCLG is 0 mg/L",
+      "effective_on": "2027-11-01",
+      "source_url": "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+      "source_title": "EPA Lead and Copper Rule Improvements (LCRI)",
+      "verified_on": "2026-12-13"
+    },
+    {
+      "id": "nsf-lead-filter-standards",
+      "value": "NSF/ANSI 42, 372, 53, 58, and 401",
+      "jurisdiction": "United States",
+      "applies_to": "NSF/ANSI drinking water treatment unit standards for lead reduction, lead-free wetted materials, aesthetic filtration, reverse osmosis, and emerging contaminants",
+      "effective_on": "2026-01-01",
+      "source_url": "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+      "source_title": "EPA Consumer Tool for Identifying Point-of-Use and Pitcher Filters Certified to Reduce Lead",
+      "verified_on": "2026-12-13"
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "What is the EPA LCRI lead action level in drinking water?",
+      "page_id": "home"
+    },
+    {
+      "query": "Look up EPA ECHO drinking water system violations by ZIP code",
+      "page_id": "home"
+    },
+    {
+      "query": "NSF 42 vs NSF 53 vs NSF 58 vs NSF 372 water filter difference for lead",
+      "page_id": "nsf-42-vs-53-vs-58-vs-372"
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "epa-lead-action-level-scope",
+      "queries": [
+        "What is the EPA LCRI lead action level in drinking water?",
+        "Does EPA set a 0.010 mg/L 90th-percentile lead action level and 0 mg/L MCLG instead of an MCL?"
+      ]
+    },
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "nsf-lead-filter-standards",
+      "queries": [
+        "NSF 42 vs NSF 53 vs NSF 58 vs NSF 372 water filter difference for lead",
+        "Which NSF/ANSI standard certifies drinking water filters to reduce lead?"
+      ]
+    },
+    {
+      "file": "standards/nsf-42-vs-53-vs-58-vs-372.html",
+      "path": "/standards/nsf-42-vs-53-vs-58-vs-372",
+      "section_id": "nsf-standards-comparison-matrix",
+      "queries": [
+        "Compare NSF/ANSI 42, 372, 53, 58, and 401 for lead reduction in tap water",
+        "Does NSF 42 or NSF 372 filter lead out of drinking water?"
+      ]
+    }
+  ]
+}

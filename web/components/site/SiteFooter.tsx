@@ -28,7 +28,7 @@ const groups = [
     links: [
       { href: "/methodology#sources", label: "EPA SDWIS / Envirofacts" },
       { href: "/pws", label: "Official utility records" },
-      { href: "/registry", label: "Filter standards" },
+      { href: "/standards/nsf-42-vs-53-vs-58-vs-372", label: "Filter standards" },
     ],
   },
 ];

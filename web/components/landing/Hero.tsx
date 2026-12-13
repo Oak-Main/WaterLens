@@ -12,6 +12,7 @@ export function Hero() {
   return (
     <section
       id="lookup"
+      data-aeo-interactive="true"
       aria-labelledby="hero-heading"
       className="bg-hero hero-aura relative overflow-hidden scroll-mt-16"
     >

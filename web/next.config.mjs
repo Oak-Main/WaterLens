@@ -53,6 +53,39 @@ const nextConfig = {
         ],
       },
       {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '<https://taptoglass.com/index.md>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+      {
+        source: "/standards/nsf-42-vs-53-vs-58-vs-372",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '<https://taptoglass.com/standards/nsf-42-vs-53-vs-58-vs-372.md>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+      {
+        source: "/llms.txt",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+      {
+        source: "/aeo/:path*.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+      {
         // Address-specific reports must never be indexed — belt and braces with
         // the per-page robots directive.
         source: "/results",

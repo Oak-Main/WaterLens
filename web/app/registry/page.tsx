@@ -1,5 +1,6 @@
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Card, Container, Eyebrow, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FilterGuidance } from "@/components/FilterGuidance";
@@ -66,6 +67,14 @@ export default function RegistryPage() {
                   </div>
                 ))}
               </dl>
+              <div className="mt-4 border-t border-hairline pt-4">
+                <Link
+                  href="/standards/nsf-42-vs-53-vs-58-vs-372"
+                  className="text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800 dark:text-brand-300"
+                >
+                  Read the full NSF/ANSI 42 vs. 53 vs. 58 vs. 372 lead filter comparison
+                </Link>
+              </div>
             </Card>
           </div>
         </Container>

@@ -45,16 +45,19 @@ export function Section({
   id,
   tone = "base",
   density = "default",
+  interactive = false,
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
   tone?: SectionTone;
   density?: SectionDensity;
+  interactive?: boolean;
 }) {
   return (
     <section
       id={id}
+      data-aeo-interactive={interactive ? "true" : undefined}
       className={cx(sectionToneMap[tone], sectionDensityMap[density], className)}
     >
       {children}
@@ -70,14 +73,14 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p
+    <div
       className={cx(
         "mb-3 text-eyebrow uppercase text-brand-600 dark:text-brand-300",
         className
       )}
     >
       {children}
-    </p>
+    </div>
   );
 }
 

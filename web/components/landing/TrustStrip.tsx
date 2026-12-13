@@ -95,7 +95,7 @@ const SIGNALS: { icon: ReactNode; label: string; detail: string }[] = [
 
 export function TrustStrip() {
   return (
-    <Section tone="base" density="tight" className="border-y border-hairline">
+    <Section id="data-standards" interactive tone="base" density="tight" className="border-y border-hairline">
       <Container>
         <Reveal>
           <ul

@@ -8,12 +8,24 @@ const EXAMPLES = [
   { label: "Austin, TX", address: "78701" },
 ];
 
+const WEBMCP_TOOL_NAME = "lookup_epa_echo_water_system_by_zip";
+const WEBMCP_TOOL_DESCRIPTION =
+  "Look up candidate US Public Water Systems (PWS) in the EPA ECHO registry by five-digit ZIP code. Returns structured JSON with candidate PWSIDs, multi-system warnings, and EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level reference context. Street addresses are stripped client-side and never transmitted.";
+const WEBMCP_ZIP_PARAM_DESCRIPTION =
+  "Five-digit US ZIP code (e.g., 48503 or 07102). Leave out street address; only the five-digit ZIP code is sent.";
+
+type WebMcpSubmitEvent = Event & {
+  agentInvoked?: boolean;
+  respondWith?: (response: Promise<unknown> | unknown) => void;
+};
+
 export default function AddressSearch({
   variant = "hero",
   align = "center",
   tone = "light",
   initialAddress = "",
   label = "Water system ZIP lookup",
+  webMcpTool,
 }: {
   variant?: "hero" | "compact";
   align?: "start" | "center";
@@ -22,7 +34,10 @@ export default function AddressSearch({
   initialAddress?: string;
   /** Unique when more than one search landmark appears on the same page. */
   label?: string;
+  /** Expose WebMCP declarative tool attributes on the primary form (strictly without toolautosubmit). */
+  webMcpTool?: boolean;
 }) {
+  const enableWebMcp = webMcpTool ?? variant === "hero";
 
   const [address, setAddress] = useState(initialAddress);
   const [error, setError] = useState<string | null>(null);
@@ -88,14 +103,85 @@ export default function AddressSearch({
     }
   }
 
+  async function lookupForAgent(rawInput: string) {
+    const zip = rawInput.trim().match(/(?:^|[\s,])(\d{5})(?:-\d{4})?$/)?.[1];
+    if (!zip) {
+      return {
+        tool: WEBMCP_TOOL_NAME,
+        status: "invalid_input",
+        error: "A five-digit US ZIP code is required. Street addresses are not transmitted.",
+      };
+    }
+    try {
+      const response = await fetch(`/api/lookup?address=${encodeURIComponent(zip)}`, {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+      });
+      if (!response.ok) {
+        return {
+          tool: WEBMCP_TOOL_NAME,
+          zip,
+          status: "error",
+          http_status: response.status,
+          error: "EPA ECHO ZIP lookup endpoint returned an error.",
+        };
+      }
+      const data = await response.json();
+      return {
+        tool: WEBMCP_TOOL_NAME,
+        zip,
+        resolution: data?.meta?.resolution ?? "NONE",
+        registry_status: data?.meta?.registry_status ?? "unavailable",
+        primary_candidate: data?.utility ?? null,
+        candidates: Array.isArray(data?.candidates) ? data.candidates : [],
+        multi_system_warning: Boolean(data?.multi_system_warning),
+        multi_system_count: data?.multi_system_count ?? null,
+        epa_lcri_reference: {
+          lead_action_level_mg_l: 0.01,
+          lead_action_level_ppb: 10,
+          lead_mclg_mg_l: 0,
+          basis: "90th-percentile tap monitoring Action Level (not a federal MCL)",
+          effective_date: "2027-11-01",
+          source_url:
+            "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        },
+        disclaimers: Array.isArray(data?.disclaimers) ? data.disclaimers : [],
+      };
+    } catch {
+      return {
+        tool: WEBMCP_TOOL_NAME,
+        zip,
+        status: "error",
+        error: "Unable to reach the TapToGlass EPA ECHO lookup endpoint.",
+      };
+    }
+  }
+
   const dark = tone === "dark";
 
   return (
     <div className={variant === "hero" ? "w-full max-w-2xl" : "w-full"}>
       <form
+        toolname={enableWebMcp ? WEBMCP_TOOL_NAME : undefined}
+        tooldescription={enableWebMcp ? WEBMCP_TOOL_DESCRIPTION : undefined}
         onSubmit={(e) => {
           e.preventDefault();
-          go(address);
+          const formZip = new FormData(e.currentTarget).get("zip");
+          const submittedValue =
+            typeof formZip === "string" && formZip.trim().length > 0
+              ? formZip
+              : address;
+          const nativeEvent = e.nativeEvent as WebMcpSubmitEvent;
+          if (
+            nativeEvent.agentInvoked &&
+            typeof nativeEvent.respondWith === "function"
+          ) {
+            nativeEvent.respondWith(lookupForAgent(submittedValue));
+            return;
+          }
+          go(submittedValue);
         }}
         className={`rounded-2xl border p-2 transition-[border-color,box-shadow] duration-200 focus-within:ring-2 focus-within:ring-brand-400/40 ${
           variant === "hero" ? "gradient-ring" : ""
@@ -129,6 +215,8 @@ export default function AddressSearch({
             </label>
             <input
               id={inputId}
+              name="zip"
+              toolparamdescription={enableWebMcp ? WEBMCP_ZIP_PARAM_DESCRIPTION : undefined}
               value={address}
               onChange={(e) => {
                 setAddress(e.target.value);
