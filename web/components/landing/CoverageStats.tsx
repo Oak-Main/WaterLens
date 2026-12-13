@@ -7,7 +7,7 @@ export function CoverageStats() {
   return (
     <>
       <WaveDivider className="text-brand-950" />
-      <Section id="coverage" tone="inverse" density="loose">
+      <Section id="coverage" interactive tone="inverse" density="loose">
         <Container>
           <h2 className="text-display-2 text-white">Read the evidence behind a claim</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">

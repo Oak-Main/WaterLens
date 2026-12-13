@@ -54,7 +54,7 @@ export function Differentiators() {
           <SectionHeading
             eyebrow="Why we’re different"
             title="An auditor’s standard, not an advocacy pitch"
-          lede="See how we explain the limits of ZIP coverage, link to official water records and help you check filter claims."
+            lede="TapToGlass separates official EPA regulatory references from proprietary fear-based grades, discloses EPA ZIP coverage limits upfront, and explains how to verify NSF/ANSI filter certifications by model and replacement cartridge rather than promoting broad brand links."
           />
         </Reveal>
 

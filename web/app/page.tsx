@@ -1,7 +1,9 @@
-import { SITE_NAME, SITE_TITLE } from "@/lib/site";
+import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Hero } from "@/components/landing/Hero";
 import { TrustStrip } from "@/components/landing/TrustStrip";
+import { CitableSummaryHeader } from "@/components/landing/CitableSummaryHeader";
+import { LcriAndNsfSections } from "@/components/landing/LcriAndNsfSections";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Differentiators } from "@/components/landing/Differentiators";
 import { CoverageStats } from "@/components/landing/CoverageStats";
@@ -11,53 +13,82 @@ import { ClosingCta } from "@/components/landing/ClosingCta";
 export const metadata: Metadata = {
   title: SITE_TITLE,
   description:
-    "Search EPA ZIP coverage, follow links to official water records, and learn how to check filter claims.",
+    "Search EPA ECHO ZIP coverage for candidate public water systems, review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description:
-      "Find a potential public water system, official water records, and guidance on filter claims.",
+      "Find candidate public water systems in EPA ECHO, verify EPA LCRI lead action level rules, and compare NSF/ANSI filter standards.",
     url: "/",
   },
 };
 
-const faqJsonLd = {
+const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: `How does ${SITE_NAME} find my water system?`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Where the EPA registry lists ZIP coverage, lookup can suggest a system. Check your water bill to confirm which system serves your address.",
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/#app`,
+      name: `${SITE_NAME} EPA ECHO Water System Lookup`,
+      url: `${SITE_URL}/`,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      dateModified: "2026-12-13",
+      description:
+        "Account-free five-digit ZIP lookup for candidate US Public Water Systems in the EPA ECHO registry, paired with EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level and NSF/ANSI 42/372/53/58/401 filter guidance.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
       },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
-      "@type": "Question",
-      name: "Where does the contaminant data come from?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "EPA SDWIS and local water utilities publish water quality records. Verified measurements and violation records are currently unavailable on Tap to Glass.",
-      },
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
     },
     {
-      "@type": "Question",
-      name: "What does the filter registry show?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The registry lists filter models and explains how to check the exact cartridge and reduction claim. Product certifications are under review.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: `Does ${SITE_NAME} make medical claims?`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. We link to public utility records and explain filter claims. We do not diagnose exposure, predict health outcomes, or provide medical advice.",
-      },
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is the EPA LCRI lead action level in drinking water?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under the EPA Lead and Copper Rule Improvements (LCRI), the federal 90th-percentile Lead Action Level drops from 0.015 mg/L (15 ppb) to 0.010 mg/L (10 ppb) effective November 1, 2027. EPA maintains a 0 mg/L Maximum Contaminant Level Goal (MCLG) and enforces an Action Level rather than a numeric federal MCL.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which NSF/ANSI standards certify lead reduction in drinking water filters?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Only filters explicitly certified for lead under NSF/ANSI 53 or NSF/ANSI 58 are verified to reduce lead. NSF/ANSI 42 covers aesthetic chlorine, taste, odor, and particulate classes; NSF/ANSI 372 verifies lead-free wetted hardware materials only; and NSF/ANSI 401 covers trace emerging compounds.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: `How does ${SITE_NAME} find my water system?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Where the EPA ECHO registry lists five-digit ZIP coverage, lookup returns candidate Public Water Systems without transmitting a street address. Check your water bill to confirm which system serves your address.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Does ${SITE_NAME} make medical claims?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. We link to public utility records and explain filter claims. We do not diagnose exposure, predict health outcomes, or provide medical advice.",
+          },
+        },
+      ],
     },
   ],
 };
@@ -67,29 +98,33 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
-      {/*
-        Tonal cadence — the sections below the hero deliberately alternate their
-        Section `tone` so the page never presents a flat run of identical bands:
+      <article id="taptoglass-water-records">
+        {/*
+          Tonal cadence — sections deliberately alternate tone so adjacent bands
+          maintain clear visual separation:
 
-          TrustStrip      base     (credibility rule under the hero)
-          HowItWorks      sunken
-          Differentiators base
-          CoverageStats   inverse  (dark data band, wave seam either side)
-          EducationTeaser sunken
-          ClosingCta      inverse  (dark closing band, wave seam above)
-
-        Reordering or re-toning these will collapse the rhythm — adjust the tones
-        together, not one section in isolation.
-      */}
-      <Hero />
-      <TrustStrip />
-      <HowItWorks />
-      <Differentiators />
-      <CoverageStats />
-      <EducationTeaser />
-      <ClosingCta />
+            Hero                  bg-hero
+            TrustStrip            base
+            CitableSummaryHeader  base (bordered editorial summary)
+            LcriAndNsfSections    sunken -> base
+            HowItWorks            sunken
+            Differentiators       base
+            CoverageStats         inverse
+            EducationTeaser       sunken
+            ClosingCta            inverse
+        */}
+        <Hero />
+        <TrustStrip />
+        <CitableSummaryHeader />
+        <LcriAndNsfSections />
+        <HowItWorks />
+        <Differentiators />
+        <CoverageStats />
+        <EducationTeaser />
+        <ClosingCta />
+      </article>
     </>
   );
 }

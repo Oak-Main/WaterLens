@@ -13,7 +13,7 @@ export function ClosingCta() {
 
       {/* tone="inverse" already carries `on-dark`, which re-colours the focus
           ring offset so it stays visible against the navy. */}
-      <Section id="get-started" tone="inverse" className="relative overflow-hidden">
+      <Section id="get-started" interactive tone="inverse" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-grid" aria-hidden="true" />
         <Container className="relative">
           <div className="mx-auto max-w-3xl">
@@ -32,6 +32,7 @@ export function ClosingCta() {
                   variant="compact"
                   tone="dark"
                   align="center"
+                  webMcpTool={false}
                   label="Water system ZIP lookup at the bottom of the page"
                 />
               </div>

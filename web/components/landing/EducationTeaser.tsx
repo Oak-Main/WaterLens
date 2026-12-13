@@ -67,8 +67,8 @@ export function EducationTeaser() {
         <Reveal>
           <SectionHeading
             eyebrow="The distinction that drives everything"
-          title="How to read a filter label"
-          lede="Start with the standard number. Then match your model, cartridge and contaminant to the certifier’s listing."
+            title="How to read a filter label"
+            lede="Filter labels combine aesthetic, material-safety, and health-effects standards that cover very different risks. Start with the NSF/ANSI standard number—42, 53, 58, 372, or 401—and confirm that your exact housing model and replacement cartridge carry an active contaminant reduction listing in the certifier’s public directory."
           />
         </Reveal>
 
@@ -104,7 +104,10 @@ export function EducationTeaser() {
 
         <Reveal delay={140}>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button href="/registry" variant="primary">
+            <Button href="/standards/nsf-42-vs-53-vs-58-vs-372" variant="primary">
+              Compare NSF 42, 53, 58 &amp; 372
+            </Button>
+            <Button href="/registry" variant="secondary">
               Explore the Filter Registry
             </Button>
             <Button href="/contaminants" variant="secondary">
