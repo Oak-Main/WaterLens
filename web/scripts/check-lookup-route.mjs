@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -207,6 +208,29 @@ try {
     assert.ok(html.includes('rel="canonical" href="' + canonicalOrigin + path + '"'), path);
   }
   console.log("PASS regulatory labels and unconfirmed filter claims on " + detailLinks.size + " detail routes");
+
+  // Old contaminant addresses: every one recorded in the September sitemap must reach its page in one
+  // permanent hop, and each page named must be about the same substance.
+  const oldSitemap = readFileSync(new URL("../../sitemap.xml", import.meta.url), "utf8");
+  const oldSlugs = [...oldSitemap.matchAll(/\/contaminants\/([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(oldSlugs.length, 27);
+  const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const reached = new Set();
+  for (const slug of oldSlugs) {
+    const path = "/contaminants/" + slug;
+    const response = await fetch(origin + path + "?source=qa", { redirect: "manual", signal: AbortSignal.timeout(10000) });
+    assert.equal(response.status, 301, path);
+    const target = new URL(response.headers.get("location"), origin);
+    assert.equal(target.search, "?source=qa", path + ": query changed");
+    assert.ok(detailLinks.has(target.pathname), path + " -> " + target.pathname + " is not a live page");
+    const { html } = await getHtml(target.pathname); // 200, so the uppercase page does not redirect to itself
+    const name = html.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1];
+    assert.equal(slugify(name ?? ""), slug, path + " -> " + target.pathname + " is about " + name);
+    reached.add(target.pathname);
+  }
+  assert.equal(reached.size, 27, "two old addresses share a page");
+  await getHtml("/contaminants/not-a-contaminant", 404);
+  console.log("PASS " + reached.size + " old contaminant addresses redirect once to the matching page");
   const { html: shortHtml, response: shortResponse } = await getHtml("/results");
   assert.match(shortHtml, /<title>[^<]*Water report/);
   assert.match(shortHtml, /Enter your ZIP code/);

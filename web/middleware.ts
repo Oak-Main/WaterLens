@@ -1,8 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
+import { LEGACY_CONTAMINANTS } from "@/lib/legacy-contaminants";
 
-// Strip legacy location parameters before rendering any HTML, Flight data or analytics.
+const CONTAMINANT_PREFIX = "/contaminants/";
+
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
+
+  // Send old contaminant addresses to the page that replaced them.
+  if (url.pathname.startsWith(CONTAMINANT_PREFIX)) {
+    const code = LEGACY_CONTAMINANTS.get(url.pathname.slice(CONTAMINANT_PREFIX.length));
+    if (!code) return NextResponse.next();
+    url.pathname = CONTAMINANT_PREFIX + code;
+    return NextResponse.redirect(url, 301);
+  }
+
+  // Strip legacy location parameters before rendering any HTML, Flight data or analytics.
   if (!url.searchParams.has("address") && !url.searchParams.has("dwelling_type")) {
     return NextResponse.next();
   }
@@ -15,4 +27,4 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/results"] };
+export const config = { matcher: ["/results", "/contaminants/:slug"] };
