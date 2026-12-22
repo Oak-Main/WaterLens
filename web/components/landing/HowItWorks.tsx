@@ -46,21 +46,21 @@ const STEPS: Step[] = [
     n: "01",
     title: "Enter your ZIP code",
     icon: <PinIcon />,
-    tag: "ZIP registry",
+    tag: "EPA service-area map",
     body: (
       <>
-        Where the EPA registry lists ZIP coverage, lookup can suggest a system. Confirm your supplier on your water bill.
+        We compare it with EPA’s map of service areas and list the possible systems. Confirm your supplier on your water bill.
       </>
     ),
   },
   {
     n: "02",
-    title: "Find official water quality records",
+    title: "Read the EPA records",
     icon: <ReportIcon />,
-    tag: "Official sources",
+    tag: "EPA data",
     body: (
       <>
-        Follow the links to the EPA and utility records for monitoring and compliance information.
+        See lead results, violations and PFAS survey results for each system, with dates and links to the source.
       </>
     ),
   },
@@ -85,8 +85,8 @@ export function HowItWorks() {
           <Reveal>
             <SectionHeading
               eyebrow="How it works"
-              title="From a ZIP code to official sources"
-              lede="TapToGlass queries the EPA ECHO Drinking Water System Search using only your five-digit ZIP code, returns candidate Public Water Systems for confirmation against your water bill, links directly to federal and state compliance records, and explains how to verify NSF/ANSI filter certifications at the exact model and replacement cartridge level."
+              title="From a ZIP code to EPA’s records"
+              lede="TapToGlass uses only your five-digit ZIP code to list possible community water systems for confirmation against your water bill, shows what EPA’s records list for each one, links to the federal source, and explains how to verify NSF/ANSI filter certifications at the exact model and replacement cartridge level."
             />
           </Reveal>
 

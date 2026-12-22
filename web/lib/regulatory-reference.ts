@@ -3,6 +3,23 @@ import { formatUnit, formatValue } from "./format";
 
 export const LEAD_AND_COPPER_RULE = "https://www.epa.gov/dwreginfo/lead-and-copper-rule";
 
+export const LCRI_RULE = "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements";
+/** Federal lead action levels in mg/L. The lower one starts November 1, 2027 (40 CFR 141.80). */
+export const LEAD_ACTION_LEVEL = 0.015;
+export const LEAD_ACTION_LEVEL_2027 = 0.01;
+
+export const PFAS_RULE = "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas";
+export const PFAS_RESCISSION_PROPOSAL = "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule";
+export const PFAS_EXTENSION_PROPOSAL = "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule";
+export const PFAS_SURVEY = "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule";
+export const PFAS_COMPLIANCE_DATE = "April 26, 2029";
+/** 2024 limits in ng/L (40 CFR 141.61), keyed by the names in EPA's survey. */
+export const PFAS_LIMITS: Record<string, number> = { PFOA: 4, PFOS: 4, PFHxS: 10, PFNA: 10, "HFPO-DA": 10 };
+/** Contaminant page codes for the same names. */
+export const PFAS_CODES: Record<string, string> = {
+  PFOA: "PFOA", PFOS: "PFOS", PFHxS: "PFHXS", PFNA: "PFNA", "HFPO-DA": "GENX", PFBS: "6590",
+};
+
 export function usesActionLevel(code: string): boolean {
   return code === "PB90" || code === "CU90";
 }
@@ -38,7 +55,7 @@ export function reference(c: ContaminantDefinition) {
       summary: "This limit covers a group of disinfection byproducts. Some individual compounds have their own health goals." };
     case "6590": return { ...base, label: "2024 EPA rule", value: "Mixture assessment",
       goalLabel: "Individual health goal", goal: "Not set in this rule",
-      summary: "EPA’s 2024 rule includes PFBS in a mixture calculation. Check the rule for the reporting period." };
+      summary: "PFBS has no limit of its own. EPA’s 2024 rule counts it in a mixture calculation, and EPA has proposed removing that part." };
     case "CR6": return { ...base, title: "California limit and public health goal",
       label: "California MCL", value: "10 µg/L", goalLabel: "California PHG", goal: "0.02 µg/L",
       summary: "California regulates hexavalent chromium separately. The federal limit applies to total chromium." };
@@ -51,10 +68,10 @@ export function reference(c: ContaminantDefinition) {
       value: "Based on routine and repeat testing", unit: "Presence or absence",
       summary: "E. coli in drinking water can indicate fecal contamination. Follow local advisories right away." };
     case "PB90":
-    case "CU90": return { ...base, title: "Action Level", label: "Action level — Lead and Copper Rule",
-      value: "Action level (90th percentile)",
+    case "CU90": return { ...base, title: "Action Level", label: "Action level (90th percentile)",
+      value: c.code === "PB90" ? "15 ppb, then 10 ppb from November 2027" : "1.3 mg/L",
       summary: "A utility report cannot tell you the " + c.name.toLowerCase() + " level at your own faucet." };
     default: return c.category === "PFAS" ? { ...base, label: "2024 EPA MCL", title: "EPA’s 2024 PFAS rule",
-      summary: "This reference shows the 2024 federal rule. Check the EPA rule and compliance dates for your monitoring period." } : base;
+      summary: `EPA set this limit in 2024. Water systems have until ${PFAS_COMPLIANCE_DATE} to meet it, and EPA has proposed changes.` } : base;
   }
 }

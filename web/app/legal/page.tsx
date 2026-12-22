@@ -18,7 +18,7 @@ import {
 export function generateMetadata(): Metadata {
   const title = "Legal & disclosures";
   const description =
-    "WaterQualityLens disclosures in plain language: our medical, plumbing-limitation, and mapping-confidence disclaimers, our FTC affiliate disclosure, and short Terms and Privacy summaries.";
+    "TapToGlass disclosures in plain language: our medical, plumbing-limitation, and mapping-confidence disclaimers, our FTC affiliate disclosure, and short Terms and Privacy summaries.";
   return {
     title,
     description,
@@ -220,7 +220,7 @@ export default function LegalPage() {
                 />
                 <Prose className="mt-6">
                   <p>
-                    WaterQualityLens links to public water records and explains how to check filter claims. It is provided <strong>as is</strong>, for
+                    TapToGlass links to public water records and explains how to check filter claims. It is provided <strong>as is</strong>, for
                     general information, and does not constitute professional,
                     legal, or medical advice.
                   </p>

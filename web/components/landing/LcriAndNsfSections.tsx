@@ -47,10 +47,10 @@ export function LcriAndNsfSections() {
           <div className="max-w-3xl">
             <Eyebrow>Federal regulatory framework</Eyebrow>
             <h2 className="text-title-1 text-ink-900 dark:text-white">
-              EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level and ECHO lookup scope
+              EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level and lookup scope
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-700 dark:text-ink-200">
-              The U.S. Environmental Protection Agency regulates lead in public drinking water through a 90th-percentile Lead Action Level under the Lead and Copper Rule Improvements (LCRI), not through a numeric federal Maximum Contaminant Level (MCL). Beginning November 1, 2027, the LCRI lowers the enforceable Lead Action Level to 0.010 mg/L (10 ppb), down from the prior 0.015 mg/L (15 ppb) threshold, while keeping a 0 mg/L Maximum Contaminant Level Goal (MCLG). When more than 10 percent of compliance tap samples exceed 0.010 mg/L, water utilities must initiate corrosion control, public education, and service-line replacement actions.
+              The U.S. Environmental Protection Agency regulates lead in public drinking water through a 90th-percentile Lead Action Level under the Lead and Copper Rule Improvements (LCRI), not through a numeric federal Maximum Contaminant Level (MCL). Beginning November 1, 2027, the LCRI lowers the enforceable Lead Action Level to 0.010 mg/L (10 ppb), down from the prior 0.015 mg/L (15 ppb) threshold, while keeping a 0 mg/L Maximum Contaminant Level Goal (MCLG). When a system’s 90th-percentile result is above the action level, the utility must take steps such as corrosion control and public education. The LCRI also requires systems to replace lead pipes within 10 years, whatever their results.
             </p>
           </div>
 
@@ -85,10 +85,10 @@ export function LcriAndNsfSections() {
             <Card className="p-6">
               <Badge tone="ink">Lookup scope</Badge>
               <h3 className="mt-3 text-title-2 text-ink-900 dark:text-white">
-                EPA ECHO &amp; SDWIS Boundaries
+                System records, not tap results
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                ZIP lookups list candidate PWSIDs from EPA ECHO. Confirm your supplier on your water bill, and use a certified tap test to check household plumbing. See{" "}
+                ZIP lookups list possible water systems and their EPA records. Confirm your supplier on your water bill, and use a certified tap test to check household plumbing. See{" "}
                 <Link
                   href="/contaminants/PB90"
                   className="font-medium text-brand-700 underline underline-offset-4 dark:text-brand-300"
@@ -153,7 +153,7 @@ export function LcriAndNsfSections() {
             <strong className="font-semibold text-ink-900 dark:text-white">
               Use TapToGlass.com if
             </strong>{" "}
-            you need a fast, account-free EPA ECHO ZIP lookup and a side-by-side breakdown of NSF/ANSI 42, 372, 53, 58, and 401 standards.{" "}
+            you need a fast, account-free lookup of EPA water system records by ZIP code and a side-by-side breakdown of NSF/ANSI 42, 372, 53, 58, and 401 standards.{" "}
             <strong className="font-semibold text-ink-900 dark:text-white">
               Use the{" "}
               <a

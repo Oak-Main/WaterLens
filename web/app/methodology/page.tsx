@@ -16,11 +16,14 @@ import {
   type TocItem,
 } from "@/components/institutional/TableOfContents";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { EPA_DATA } from "@/lib/epa-dataset";
+import { monthYear } from "@/lib/epa-labels";
+import { formatDate } from "@/lib/format";
 
 export function generateMetadata(): Metadata {
   const title = "Methodology";
   const description =
-    "How Tap to Glass uses the EPA ZIP registry, links to official water quality records, and explains filter claims.";
+    "How Tap to Glass matches ZIP codes to water systems, reads EPA’s lead, violation and PFAS records, and explains filter claims.";
   return {
     title,
     description,
@@ -49,8 +52,26 @@ const SOURCES: {
 }[] = [
   {
     name: "EPA Safe Drinking Water Information System (SDWIS)",
-    role: "Public system identities and ZIP associations via the EPA ECHO Drinking Water System Search. SDWIS also provides official compliance records.",
-    license: "US Government public domain",
+    role: "System names and IDs, violations, and lead and copper results, from EPA’s quarterly national download.",
+    license: "US government data",
+    tone: "brand",
+  },
+  {
+    name: "EPA Fifth Unregulated Contaminant Monitoring Rule (UCMR 5)",
+    role: "Results for 29 PFAS and lithium, sampled from 2023 to 2025. We also use the ZIP codes that systems reported serving.",
+    license: "US government data",
+    tone: "brand",
+  },
+  {
+    name: "EPA community water system service areas, version 3",
+    role: "Mapped service areas matched to 2020 census blocks. EPA modeled some boundaries and collected others.",
+    license: "Published by EPA",
+    tone: "brand",
+  },
+  {
+    name: "Census Bureau 2020 ZIP Code Tabulation Areas",
+    role: "Links each census block to a ZIP area, so we can count the residents each system covers there.",
+    license: "US government data",
     tone: "brand",
   },
   {
@@ -90,12 +111,12 @@ export default function MethodologyPage() {
               How the water system lookup works
             </h1>
             <p className="mt-6 max-w-2xl text-lede text-ink-600 dark:text-ink-300">
-              The lookup uses EPA ZIP records to identify possible water systems.
-              The directory links to official records. The filter registry explains how to check a reduction claim.
+              The lookup matches your ZIP code to EPA’s service-area map, then shows what EPA’s records list for each system.
+              The filter registry explains how to check a reduction claim.
             </p>
             <div className="mt-8 flex flex-wrap gap-2.5">
-              <Badge tone="brand">EPA ZIP registry</Badge>
-              <Badge tone="verdant">Official record links</Badge>
+              <Badge tone="brand">EPA service-area map</Badge>
+              <Badge tone="verdant">EPA system records</Badge>
               <Badge tone="ink">Filter certification reference</Badge>
             </div>
           </div>
@@ -118,12 +139,15 @@ export default function MethodologyPage() {
                   eyebrow={<StepLabel n="01">ZIP lookup</StepLabel>}
                   id="resolution-h"
                   title="Finding potential water systems"
-                  lede="The EPA ZIP registry provides potential water systems. Confirm your supplier on your water bill."
+                  lede="We compare your ZIP code with EPA’s map of service areas. Confirm your supplier on your water bill."
                 />
 
                 <Prose className="mt-6">
                   <p>
-                    Our form sends only a five-digit ZIP code. EPA registry coverage varies, and more than one supplier may serve a ZIP. We list possible systems so you can confirm the name and ID with your utility or water bill.
+                    Our form sends only a five-digit ZIP code. EPA’s map gives a service area for {EPA_DATA.counts.withBoundary.toLocaleString("en-US")} of {EPA_DATA.counts.systems.toLocaleString("en-US")} active community water systems. For each ZIP area, we count the 2020 census residents inside each system’s service area and list the largest first.
+                  </p>
+                  <p>
+                    The match is a starting point. EPA estimated some boundaries, and they can differ from the real ones. The Census Bureau’s ZIP areas are close to postal ZIP codes but not identical. Where the map has no match, we use the ZIP codes that systems reported to EPA’s PFAS survey. Some ZIP codes have no match at all.
                   </p>
                 </Prose>
               </section>
@@ -134,7 +158,7 @@ export default function MethodologyPage() {
                   eyebrow={<StepLabel n="02">Data sourcing</StepLabel>}
                   id="data-h"
                   title="Where the contaminant data comes from"
-                  lede="Tap to Glass provides utility identities and links to official water records. Verified measurements and violation records are currently unavailable here."
+                  lede={`Each system page shows EPA’s own records. The current files cover reports made to EPA through ${monthYear(EPA_DATA.sdwisThrough)}, and we downloaded them on ${formatDate(EPA_DATA.retrieved)}.`}
                 />
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -146,31 +170,53 @@ export default function MethodologyPage() {
                       and applicable regulatory threshold. Lead and copper use action levels
                       for system-level 90th-percentile tap monitoring under the <a href="https://www.epa.gov/dwreginfo/lead-and-copper-rule">EPA Lead and Copper Rule</a>.
                     </p>
+                    <h3>How to read the records</h3>
+                    <ul>
+                      <li><strong>Lead:</strong> we show the 90th percentile for each monitoring period since {monthYear(EPA_DATA.violationsFrom)}, up to eight periods. If EPA lists several results for a period, we show the highest.</li>
+                      <li><strong>Copper:</strong> since {monthYear(EPA_DATA.violationsFrom)}, EPA’s file lists only results above the action level. A system without a copper result may have tested below it.</li>
+                      <li><strong>Violations:</strong> we list health-based violations since {monthYear(EPA_DATA.violationsFrom)}, plus older ones still open. States report them to EPA, sometimes late.</li>
+                      <li><strong>PFAS:</strong> these are survey results, not compliance findings. We average each sampling location and count results below the reporting level as zero, as EPA does.</li>
+                      <li><strong>Unusual values:</strong> we flag lead above 500 ppb and copper above 13 mg/L as possible entry errors.</li>
+                    </ul>
+                    <p>A missing result doesn’t mean a contaminant is absent. We leave out private wells and systems that aren’t community water systems, such as those at some schools and workplaces.</p>
                   </Prose>
 
                   <div className="flex flex-col gap-4">
                     <Card className="p-6">
                       <h3 className="text-title-2 text-ink-900 dark:text-white">
-                        Registry lookup at a glance
+                        EPA files at a glance
                       </h3>
                       <dl className="mt-4 space-y-4">
                         <div className="flex items-baseline justify-between gap-4">
                           <dt className="text-sm text-ink-600 dark:text-ink-300">
-                            Primary source
+                            Reported through
                           </dt>
                           <dd className="text-right text-sm font-medium text-ink-900 dark:text-white">
-                            EPA SDWIS
+                            {formatDate(EPA_DATA.sdwisThrough)}
                           </dd>
                         </div>
                         <div className="flex items-baseline justify-between gap-4">
                           <dt className="text-sm text-ink-600 dark:text-ink-300">
-                            Access
+                            Systems with lead results
                           </dt>
                           <dd className="text-right text-sm font-medium text-ink-900 dark:text-white">
-                            EPA ECHO Drinking Water System Search
+                            {EPA_DATA.counts.withLead.toLocaleString("en-US")}
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-4">
+                          <dt className="text-sm text-ink-600 dark:text-ink-300">
+                            Systems with PFAS results
+                          </dt>
+                          <dd className="text-right text-sm font-medium text-ink-900 dark:text-white">
+                            {EPA_DATA.counts.withPfas.toLocaleString("en-US")}
                           </dd>
                         </div>
                       </dl>
+                      <ul className="mt-5 space-y-2 border-t border-hairline pt-4 text-sm">
+                        {EPA_DATA.sources.map(({ title, url }) => (
+                          <li key={url}><a href={url} className="font-medium underline underline-offset-4">{title}</a></li>
+                        ))}
+                      </ul>
                     </Card>
                     <Card className="p-6">
                       <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
@@ -234,7 +280,7 @@ export default function MethodologyPage() {
                 </ul>
 
                 <p className="mt-8 max-w-2xl text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-                  The lookup uses EPA ZIP associations. Consult the supplier or regulator for compliance findings and current public notices.
+                  EPA’s files can lag behind a supplier’s own notices. Check with the supplier or regulator for anything current.
                 </p>
               </section>
             </div>

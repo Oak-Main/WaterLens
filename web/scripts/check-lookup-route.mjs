@@ -4,6 +4,7 @@ import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright";
 
 function checkFilterLinks(html, path) {
@@ -36,6 +37,19 @@ function checkFilterLinks(html, path) {
 // Exercise the production server, including Next's slash normalization and
 // query handling. Run `npm run build` first; no external services are contacted.
 const webRoot = fileURLToPath(new URL("../", import.meta.url));
+
+// Read the committed EPA files here too, so each page is compared with its source record.
+const dataset = new URL("../data/epa/", import.meta.url);
+const readGzip = (name) => JSON.parse(gunzipSync(readFileSync(new URL(name, dataset))).toString("utf8"));
+const summary = JSON.parse(readFileSync(new URL("summary.json", dataset), "utf8"));
+const zipIndex = readGzip("zips.json.gz");
+function epaRecord(pwsid) {
+  let shard = 2166136261;
+  for (const character of pwsid) shard = Math.imul(shard ^ character.charCodeAt(0), 16777619) >>> 0;
+  return readGzip(`systems/${String(shard % 256).padStart(3, "0")}.json.gz`)[pwsid];
+}
+const ppb = (value) => `${Number((value * 1000).toPrecision(3)).toLocaleString("en-US")} ppb`;
+const plain = (html) => html.replace(/<!-- -->/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 const reservation = createServer().listen(0, "127.0.0.1");
 await once(reservation, "listening");
 const port = reservation.address().port;
@@ -95,7 +109,7 @@ try {
   assert.equal(missing.status, 404, "Unrelated unknown paths must remain 404");
   console.log("PASS unrelated unknown route remains 404");
 
-  const forbidden = /NJ-2026-004[45]|MI-2026-0012|Clear Springs Water District|July 1, 2026|2026-07-01|SDWIS_LCR|\bNo reported (?:contaminant|exceedance)|All reported values within federal limits/i;
+  const forbidden = /NJ-2026-004[45]|MI-2026-0012|Clear Springs Water District|July 1, 2026|SDWIS_LCR|\bNo reported (?:contaminant|exceedance)|All reported values within federal limits/i;
   const reports = new Map([
     ["07102", "NJ0714001"],
     ["48503", "MI0002310"],
@@ -114,28 +128,60 @@ try {
     return { html, response };
   }
 
+  // The records on a page must match the committed EPA files, whatever the system.
+  function checkRecords(source, pwsid) {
+    const html = plain(source);
+    const system = epaRecord(pwsid);
+    assert.ok(system, pwsid + " is missing from data/epa");
+    assert.ok(html.includes(pwsid), pwsid);
+    assert.ok(html.includes(system.population.toLocaleString("en-US")), pwsid + ": people served");
+    assert.ok(html.includes("sdwis.epa.gov/ords/sfdw_pub"), pwsid + ": EPA record link");
+    if (system.lead) assert.ok(html.includes(ppb(system.lead[0][2])), pwsid + ": latest lead result");
+    else assert.match(html, /no lead result for this system/);
+    if (!system.copper) assert.match(html, /no copper result for this system/);
+    if (system.health) assert.ok(html.includes(`>${system.health.total}<`), pwsid + ": violation count");
+    else assert.match(html, /list no health-based violations since/);
+    for (const [name, , detections, highest] of system.pfas?.rows ?? []) {
+      if (detections && name !== "lithium") assert.ok(html.includes(`${highest} ng/L`), pwsid + ": " + name);
+    }
+    if (system.pfas) assert.match(html, /These results are not compliance findings/);
+    else assert.match(html, /PFAS survey has no results for this system/);
+    const visible = html.replace(/<script\b[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(visible, /Verified (?:water quality )?records unavailable|undefined|NaN|\bnull\b/);
+    // EPA uses 1925 for pH and 1025 for fluoride; this site's fluoride page is /contaminants/1925.
+    for (const [, page, label] of html.matchAll(/href="\/contaminants\/([A-Z0-9]+)" class="underline underline-offset-4">([^<]+)</g)) {
+      if (page === "1925") assert.equal(label, "Fluoride");
+      if (label === "pH") assert.fail(pwsid + ": pH links to a contaminant page");
+    }
+  }
+
   for (const [pwsid, name, official] of [
     ["NJ0714001", "Newark Water Department", "water.newarknj.gov/waterquality"],
     ["MI0002310", "City of Flint", "michigan.gov/egle/"],
+    ["TX2270001", "Austin", "epa.gov/ccr"],
+    ["MS0250008", "Jackson", "epa.gov/ccr"],
+    ["MI0002360", "Village of Forestville", "epa.gov/ccr"],
   ]) {
     const path = "/pws/" + pwsid;
     const { html } = await getHtml(path);
     assert.ok(html.includes(name), path);
     assert.ok(html.includes(official), path);
-    assert.match(html, /Verified water quality records unavailable/);
+    checkRecords(html, pwsid);
     assert.match(html, /name="robots" content="noindex, follow"/);
     assert.ok(html.includes(`rel="canonical" href="${canonicalOrigin}${path}"`), path);
-    assert.doesNotMatch(html, /Above federal limit|Active violations|sampling-chart|Filters certified for these contaminants|Data as of/i, path);
+    assert.doesNotMatch(html, /Above federal limit|sampling-chart|Filters certified for these contaminants|Data as of/i, path);
   }
 
-  for (const pwsid of ["MI0002360", "TX0610001"]) {
+  // IDs are case-sensitive. Windows can't test that: its file system gives both spellings one cache file.
+  const lowerCase = process.platform === "win32" ? [] : ["nj0714001"];
+  for (const pwsid of ["XX0000000", "constructor", ...lowerCase]) {
     const { html } = await getHtml("/pws/" + pwsid, 404);
     assert.match(html, /name="robots" content="noindex/);
   }
+  console.log("PASS system pages match the EPA files");
 
   const { html: directory } = await getHtml("/pws");
-  assert.match(directory, /2 water systems/);
-  assert.match(directory, /Verified records unavailable/);
+  assert.ok(plain(directory).includes(`${summary.counts.systems.toLocaleString("en-US")} active community water systems`));
   // A visitor arriving directly needs a supplier check before choosing a system.
   const directoryMain = directory.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   assert.ok(directoryMain, "Directory guidance must be in the server-rendered main content");
@@ -152,15 +198,17 @@ try {
     ([entry]) => entry.includes(`<loc>${canonicalOrigin}/pws</loc>`),
   );
   assert.ok(directoryEntry);
-  assert.doesNotMatch(directoryEntry[0], /<lastmod>/i);
+  assert.ok(directoryEntry[0].includes(`<lastmod>${summary.retrieved}</lastmod>`));
+  // A build must not change these dates by itself.
+  for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
 
   const { html: home } = await getHtml("/");
-  assert.match(home, /Verified records unavailable/);
+  assert.ok(plain(home).includes(`${summary.counts.systems.toLocaleString("en-US")} water systems`));
   assert.match(home, /The lookup uses your ZIP code, which can have several suppliers/);
-  assert.doesNotMatch(home, /MI0002360|180% of MCL|27 µg\/L|data.*weekly refresh/i);
+  assert.doesNotMatch(home, /EPA ECHO|WaterQualityLens|MI0002360|180% of MCL|27 µg\/L|data.*weekly refresh/i);
   assert.doesNotMatch(home, /TEMM service boundaries|address-level tap water quality intelligence|location precision|grade each address match|address-mapping confidence|3-tier|ZIP 48503|illustrative service area|wql-mains|wql-ping/i);
   const { html: methodology } = await getHtml("/methodology");
-  assert.doesNotMatch(methodology, /Point-in-polygon resolution|TEMM service boundaries/i);
+  assert.doesNotMatch(methodology, /EPA ECHO|Point-in-polygon resolution|TEMM service boundaries/i);
 
   for (const code of ["PB90", "CU90"]) {
     const path = "/contaminants/" + code;
@@ -188,12 +236,18 @@ try {
     ["1020", ["Federal MCL", "100 µg/L", "all forms of chromium"]],
     ["3100", ["Treatment technique", "Check utility findings", "141.859"]],
     ["3014", ["Based on routine and repeat testing", "is zero", "141.63"]],
-    ["PB90", ["15 parts per billion", "10 ppb beginning November 1, 2027", "90th-percentile", "Class I particulate"]],
+    ["PB90", ["15 parts per billion", "10 ppb beginning November 1, 2027", "90th-percentile", "Class I particulate", summary.leadCopper.PB90.over15ppb.toLocaleString("en-US")]],
+    ["CU90", ["1.3 mg/L", summary.leadCopper.CU90.systems.toLocaleString("en-US")]],
+    ["1925", [">1025<", "4 mg/L", summary.violations["1025"].systems.toLocaleString("en-US")]],
+    ["PFOA", ["4 ng/L", "April 26, 2029", "April 26, 2031", summary.pfas.PFOA.aboveLimit.toLocaleString("en-US")]],
+    ["GENX", ["10 ng/L", "April 26, 2029", "proposed removing the federal limits"]],
   ]) {
     const path = "/contaminants/" + code;
     const { html } = await getHtml(path);
     for (const marker of markers) assert.ok(html.includes(marker), path + " missing " + marker);
-    assert.match(html, /Compliance status unavailable/);
+    assert.match(html, /Check your own system/);
+    assert.match(html, /Last updated: /);
+    assert.match(html, /"dateModified":"\d{4}-\d{2}-\d{2}"/);
     assert.doesNotMatch(html, /independently verified to reduce|&amp; Certified Filters|automatically exceeds/i);
     if (["3014", "3100"].includes(code)) assert.doesNotMatch(html, /Legal MCL|0 MPN/i);
     if (code === "3100") assert.doesNotMatch(html, /Health goal \(MCLG\)/i);
@@ -248,23 +302,26 @@ try {
   assert.ok([origin + "/results", "http://localhost:" + port + "/results"].includes(target.href), target.href);
   assert.equal((await fetch(origin + "/api/lookup?address=SyntheticStreet")).status, 422);
 
-  function checkCandidateHtml(html, pwsid) {
-    assert.ok(html.includes(pwsid));
-    assert.match(html, /Verified water quality records unavailable/);
-    assert.match(html, /ZIP registry candidate/);
-    assert.match(html, /EPA ECHO ZIP registry/);
+  function checkCandidateHtml(html, zip) {
+    const [[pwsid]] = zipIndex[zip];
+    checkRecords(html, pwsid);
+    assert.match(html, /Possible supplier for ZIP code/);
+    assert.match(html, /a ZIP code can’t confirm who supplies your address/);
+    for (const [id] of zipIndex[zip].length > 1 ? zipIndex[zip] : []) assert.ok(html.includes(`href="/pws/${id}"`), id);
     assert.doesNotMatch(html, forbidden);
-    assert.doesNotMatch(html, /Utility data as of|Open health violations|% confidence|filters certified for your|supplying water system/i);
+    assert.doesNotMatch(html, /EPA ECHO|% confidence|filters certified for your|supplying water system/i);
   }
 
-  function checkUnavailablePayload(report) {
-    for (const field of ["detected_contaminants", "history", "active_violations", "recommended_filters"]) {
-      assert.deepEqual(report[field], [], field);
-    }
-    assert.equal(report.service_boundary, null);
-    assert.equal(report.data_freshness.sdwis_fetched_at, null);
-    assert.equal(report.match.confidence, 0);
-    assert.match(report.disclaimers[0], /Verified measurements and violation records are unavailable/);
+  function checkPayload(report, zip) {
+    const expected = zipIndex[zip] ?? [];
+    assert.deepEqual(report.candidates.map((c) => [c.pwsid, c.residents_in_zip]), expected);
+    assert.equal(report.utility?.pwsid ?? null, expected[0]?.[0] ?? null);
+    assert.deepEqual(report.records, expected.length ? epaRecord(expected[0][0]) : null);
+    assert.equal(report.meta.resolution, expected.length ? "ZIP_REGISTRY" : "NONE");
+    assert.equal(report.multi_system_warning, expected.length > 1);
+    assert.equal(report.data_freshness.sdwis_reported_through, summary.sdwisThrough);
+    assert.equal(report.sources.length, summary.sources.length);
+    assert.match(report.disclaimers[0], /cannot confirm service/);
     assert.doesNotMatch(JSON.stringify(report), forbidden);
   }
 
@@ -285,8 +342,7 @@ try {
 
   for (const [address, pwsid] of reports) {
     const { html } = await getReport(address);
-    checkCandidateHtml(html, pwsid);
-    if (address === "07102") assert.match(html, /NJ0000001/);
+    checkCandidateHtml(html, address);
     for (const method of ["GET", "POST"]) {
       const response = method === "GET"
         ? await fetch(origin + "/api/lookup?" + new URLSearchParams({ address }))
@@ -298,40 +354,24 @@ try {
       assert.equal(response.status, 200);
       const report = await response.json();
       assert.equal(report.utility.pwsid, pwsid);
-      assert.equal(report.meta.resolution, "ZIP_REGISTRY");
       assert.equal(report.meta.registry_status, "candidates");
-      assert.equal(report.multi_system_warning, pwsid === "NJ0714001");
-      assert.equal(report.multi_system_count, pwsid === "NJ0714001" ? 2 : 1);
-      checkUnavailablePayload(report);
+      assert.equal(report.multi_system_count, zipIndex[address].length);
+      checkPayload(report, address);
     }
   }
 
-  const pagedResponse = await fetch(origin + "/api/lookup?address=00005");
-  assert.equal(pagedResponse.status, 200);
-  const pagedReport = await pagedResponse.json();
-  assert.equal(pagedReport.utility?.pwsid, "NJ0000006", "the larger valid candidate is on page two");
-  assert.equal(pagedReport.meta.registry_status, "candidates");
-  assert.equal(pagedReport.multi_system_count, 2);
-  assert.equal(pagedReport.multi_system_warning, true);
-  checkUnavailablePayload(pagedReport);
-  const { html: pagedHtml } = await getReport("00005");
-  checkCandidateHtml(pagedHtml, "NJ0000006");
-  assert.match(pagedHtml, /The ZIP registry returned multiple potential systems/);
-
-  // Empty, mismatched, capped and failed provider responses never present a
-  // confirmed address match, violation count, or clean-water verdict.
-  for (const [address, pwsid, status, count] of [
-    ["QA FIXTURE 00003", null, "no_candidates", 0],
-    ["QA FIXTURE 00001", null, "unverified", null],
-    ["QA FIXTURE 00002", null, "unverified", null],
-    ["QA FIXTURE 00004", null, "unverified", null],
-    ["QA FIXTURE 00006", null, "unavailable", null],
-    ["QA FIXTURE 00007", null, "unverified", null],
-    ["QA FIXTURE 00008", null, "unverified", null],
-    ["QA FIXTURE 78701", null, "unavailable", null],
-    ["NEWARK QA WITH NO ZIP", null, "not_queried", null],
-    ["07102 QA STREET WITHOUT ZIP", null, "not_queried", null],
-    ["48503 QA STREET 07102-1234", "NJ0714001", "candidates", 2],
+  // No match, no ZIP and the ZIP codes with the most suppliers. 85001 has only PO boxes, so its match
+  // comes from the ZIP codes that systems reported to EPA.
+  const busiest = Object.keys(zipIndex).find((zip) => zipIndex[zip].length === 12);
+  for (const [address, status] of [
+    ["QA FIXTURE 00003", "no_candidates"],
+    ["QA FIXTURE 78701", "candidates"],
+    ["QA FIXTURE 85001", "candidates"],
+    ["QA FIXTURE 39201", "candidates"],
+    ["QA FIXTURE " + busiest, "candidates"],
+    ["NEWARK QA WITH NO ZIP", "not_queried"],
+    ["07102 QA STREET WITHOUT ZIP", "not_queried"],
+    ["48503 QA STREET 07102-1234", "candidates"],
   ]) {
     const response = await fetch(origin + "/api/lookup", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address }),
@@ -339,18 +379,18 @@ try {
     assert.match(response.headers.get("cache-control") ?? "", /no-store/);
     assert.equal(response.status, 200);
     const report = await response.json();
-    assert.equal(report.match.pwsid, pwsid);
-    assert.equal(report.meta.registry_status, status);
-    assert.equal(report.multi_system_count, count);
-    checkUnavailablePayload(report);
-    assert.doesNotMatch(JSON.stringify(report), /QA FIXTURE|QA STREET/);
     const zip = address.match(/(?:^|[\s,])(\d{5})(?:-\d{4})?$/)?.[1];
+    assert.equal(report.meta.registry_status, status, address);
+    assert.equal(report.multi_system_count, zip ? (zipIndex[zip] ?? []).length : null);
+    checkPayload(report, zip);
+    assert.doesNotMatch(JSON.stringify(report), /QA FIXTURE|QA STREET/);
     if (!zip) { assert.equal(status, "not_queried"); continue; }
     const { html } = await getReport(zip);
-    if (pwsid) checkCandidateHtml(html, pwsid);
-    else assert.match(html, /We couldn(?:'|&#x27;)t confirm your water system/);
-    if (status === "unverified") assert.match(html, /EPA ZIP coverage for this lookup is unverified/);
-    if (status === "unavailable") assert.match(html, /EPA ZIP coverage is temporarily unavailable/);
+    if (status === "candidates") checkCandidateHtml(html, zip);
+    else {
+      assert.match(html, /We couldn(?:'|&#x27;)t confirm your water system/);
+      assert.match(html, /link no active community water system to this ZIP code/);
+    }
   }
   console.log("PASS public records, directory, reference thresholds, sitemap, and offline lookups");
 
@@ -360,7 +400,7 @@ try {
       ? { channel: "chrome", headless: true }
       : { executablePath: process.env.CHROME_BIN, headless: true });
     try {
-      for (const [zip, pwsid] of reports) {
+      for (const [zip] of reports) {
         const page = await browser.newPage({ viewport: { width: zip === "07102" ? 390 : 1440, height: 900 } });
         const seen = [];
         const posts = [];
@@ -375,7 +415,7 @@ try {
         await input.fill("123 SyntheticStreet, QA " + zip);
         await input.press("Enter");
         await page.waitForURL(origin + "/results", { waitUntil: "networkidle", timeout: 15000 });
-        checkCandidateHtml(await page.content(), pwsid);
+        checkCandidateHtml(await page.content(), zip);
         assert.deepEqual(posts, [JSON.stringify({ zip })]);
         assert.doesNotMatch(JSON.stringify(seen) + await page.title() + output, /SyntheticStreet, QA|123(?:%20|\+| )SyntheticStreet/i);
         assert.doesNotMatch(await page.title(), /\d{5}/);
@@ -394,5 +434,5 @@ try {
     server.kill();
     await stopped;
   }
-  assert.doesNotMatch(output, /Unexpected offline ECHO request:/, output);
+  assert.doesNotMatch(output, /Unexpected external request:|EPA dataset could not be read/, output);
 }

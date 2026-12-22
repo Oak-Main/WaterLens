@@ -45,7 +45,7 @@ export default function GlobalError({
               color: "#2b3038",
             }}
           >
-            WaterQualityLens is temporarily unavailable
+            TapToGlass is temporarily unavailable
           </h1>
           <p style={{ marginTop: "1rem", lineHeight: 1.65, color: "#515d6c" }}>
             An unexpected fault stopped the page from loading. This is a problem

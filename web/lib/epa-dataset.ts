@@ -1,0 +1,96 @@
+import "server-only";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+import summary from "@/data/epa/summary.json";
+
+// Reads the files that scripts/build_epa_dataset.py writes to data/epa. The
+// tuples below follow the column order in that script. Definitions and limits
+// are in data/epa/README.md.
+
+/** begin, end, result in mg/L, below the reporting limit, flagged for checking */
+export type LeadCopperPeriod = [string | null, string, number, boolean, boolean];
+
+/** begin, end, category, violation code, contaminant code, result, unit, federal limit, status, resolved on */
+export type HealthViolation = [
+  string, string | null, string, string, string, number | null, string | null, string | null,
+  "R" | "A" | "D" | "U", string | null,
+];
+
+/** name, samples, detections, highest result, highest location average, reporting limit, average above the 2024 limit */
+export type PfasRow = [string, number, number, number, number | null, number, boolean | null];
+
+export interface SystemRecord {
+  id: string;
+  name: string;
+  state?: string;
+  counties?: string[];
+  population: number;
+  connections: number;
+  source?: string;
+  owner?: string;
+  /** Systems that EPA lists as selling water to this one. */
+  sellers?: [string, string][];
+  /** How EPA got the service-area boundary. Missing when EPA maps no boundary. */
+  boundary?: "modeled" | "sourced";
+  lead?: LeadCopperPeriod[];
+  copper?: LeadCopperPeriod[];
+  health?: { total: number; open: number; items: HealthViolation[] };
+  other?: { total: number; open: number };
+  pfas?: { from: string; to: string; rows: PfasRow[] };
+}
+
+export const EPA_DATA = summary;
+
+const DIRECTORY = path.join(process.cwd(), "data", "epa");
+const SHARDS = 256;
+const MAX_CACHED_SHARDS = 32;
+
+async function readGzip<T>(name: string): Promise<T> {
+  return JSON.parse(gunzipSync(await readFile(path.join(DIRECTORY, name))).toString("utf8"));
+}
+
+/** FNV-1a, 32 bit. The build script has the same function. */
+function shardOf(pwsid: string): string {
+  let value = 2166136261;
+  for (let i = 0; i < pwsid.length; i++) {
+    value = Math.imul(value ^ pwsid.charCodeAt(i), 16777619) >>> 0;
+  }
+  return String(value % SHARDS).padStart(3, "0");
+}
+
+const shards = new Map<string, Promise<Record<string, SystemRecord>>>();
+
+export async function findSystem(pwsid: string): Promise<SystemRecord | null> {
+  if (!/^[A-Z0-9]{9}$/.test(pwsid)) return null;
+  const name = shardOf(pwsid);
+  let shard = shards.get(name);
+  if (!shard) {
+    if (shards.size >= MAX_CACHED_SHARDS) shards.delete(shards.keys().next().value!);
+    shard = readGzip<Record<string, SystemRecord>>(`systems/${name}.json.gz`);
+    shards.set(name, shard);
+    shard.catch(() => shards.delete(name)); // let the next request try again
+  }
+  const systems = await shard;
+  return Object.hasOwn(systems, pwsid) ? systems[pwsid] : null;
+}
+
+let zipIndex: Promise<Record<string, [string, number | null][]>> | null = null;
+
+/**
+ * Active community water systems for a ZIP code, largest share of residents first.
+ * `residents` is null when EPA maps no service area there and the match comes
+ * from the ZIP codes that systems reported for EPA's UCMR 5 survey.
+ */
+export async function systemsForZip(zip: string): Promise<{ system: SystemRecord; residents: number | null }[]> {
+  zipIndex ??= readGzip<Record<string, [string, number | null][]>>("zips.json.gz").catch((error) => {
+    zipIndex = null;
+    throw error;
+  });
+  const index = await zipIndex;
+  const pairs = Object.hasOwn(index, zip) ? index[zip] : [];
+  const found = await Promise.all(
+    pairs.map(async ([pwsid, residents]) => ({ system: await findSystem(pwsid), residents }))
+  );
+  return found.filter((item): item is { system: SystemRecord; residents: number | null } => item.system !== null);
+}

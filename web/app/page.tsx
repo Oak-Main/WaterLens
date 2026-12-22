@@ -13,14 +13,14 @@ import { ClosingCta } from "@/components/landing/ClosingCta";
 export const metadata: Metadata = {
   title: SITE_TITLE,
   description:
-    "Search EPA ECHO ZIP coverage for candidate public water systems, review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
+    "Search by ZIP code for the water systems near you and their EPA lead, violation and PFAS records. Review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description:
-      "Find candidate public water systems in EPA ECHO, verify EPA LCRI lead action level rules, and compare NSF/ANSI filter standards.",
+      "Find the water systems near you and their EPA lead, violation and PFAS records, and compare NSF/ANSI filter standards.",
     url: "/",
   },
 };
@@ -31,14 +31,14 @@ const homeJsonLd = {
     {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/#app`,
-      name: `${SITE_NAME} EPA ECHO Water System Lookup`,
+      name: `${SITE_NAME} Water System Lookup`,
       url: `${SITE_URL}/`,
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       isAccessibleForFree: true,
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-22",
       description:
-        "Account-free five-digit ZIP lookup for candidate US Public Water Systems in the EPA ECHO registry, paired with EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level and NSF/ANSI 42/372/53/58/401 filter guidance.",
+        "Account-free five-digit ZIP lookup for US community water systems and their EPA lead, violation and PFAS survey records, paired with EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level and NSF/ANSI 42/372/53/58/401 filter guidance.",
       offers: {
         "@type": "Offer",
         price: "0",
@@ -77,7 +77,7 @@ const homeJsonLd = {
           name: `How does ${SITE_NAME} find my water system?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Where the EPA ECHO registry lists five-digit ZIP coverage, lookup returns candidate Public Water Systems without transmitting a street address. Check your water bill to confirm which system serves your address.",
+            text: "The lookup compares your five-digit ZIP code with EPA’s map of community water system service areas and lists the possible systems. It never asks for a street address. Check your water bill to confirm which system serves you.",
           },
         },
         {

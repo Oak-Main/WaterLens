@@ -1,29 +1,29 @@
 import type { MetadataRoute } from "next";
+import { REFERENCE_CHECKED } from "@/lib/contaminant-facts";
 import { CONTAMINANTS } from "@/lib/data";
+import { EPA_DATA } from "@/lib/epa-dataset";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
+  // Use the date a page's content last changed, never the build time. Update it with the page.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/standards/nsf-42-vs-53-vs-58-vs-372`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/registry`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/contaminants`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    // The directory links out to official records without a verified update date.
-    { url: `${SITE_URL}/pws`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/methodology`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE_URL}/legal`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: SITE_URL, lastModified: "2026-12-22", changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/standards/nsf-42-vs-53-vs-58-vs-372`, lastModified: "2026-12-13", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/registry`, lastModified: "2026-12-13", changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/contaminants`, lastModified: REFERENCE_CHECKED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/pws`, lastModified: EPA_DATA.retrieved, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/methodology`, lastModified: EPA_DATA.retrieved, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/about`, lastModified: "2026-12-13", changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/legal`, lastModified: "2026-12-13", changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const contaminantRoutes: MetadataRoute.Sitemap = CONTAMINANTS.map((c) => ({
     url: `${SITE_URL}/contaminants/${c.code}`,
-    lastModified: now,
+    lastModified: REFERENCE_CHECKED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  // Water-system reference pages are noindex until verified records are available.
+  // Water system pages are noindex, so they stay out of the sitemap.
   return [...staticRoutes, ...contaminantRoutes];
 }

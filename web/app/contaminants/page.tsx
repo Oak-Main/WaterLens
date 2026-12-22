@@ -8,6 +8,7 @@ import {
   type TocItem,
 } from "@/components/institutional/TableOfContents";
 import type { ContaminantDefinition } from "@/lib/types";
+import { epaCode } from "@/lib/contaminant-facts";
 import { CONTAMINANTS } from "@/lib/data";
 import { reference } from "@/lib/regulatory-reference";
 
@@ -140,7 +141,7 @@ export default function ContaminantsIndexPage() {
                             <h3 className="text-title-2 text-ink-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-200">
                               {c.name}
                             </h3>
-                            <Pill tone="ink">{c.code}</Pill>
+                            <Pill tone="ink">{epaCode(c.code)}</Pill>
                           </div>
                           <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                             {reference(c).summary}

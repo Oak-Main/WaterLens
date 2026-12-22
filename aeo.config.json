@@ -18,7 +18,7 @@
       "path": "/",
       "file": "index.html",
       "title": "TapToGlass — Public water system records & EPA LCRI lead guide",
-      "description": "Look up candidate EPA ECHO water systems by five-digit ZIP code, review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
+      "description": "Look up water systems and their EPA lead, violation and PFAS records by five-digit ZIP code, review the EPA LCRI 0.010 mg/L (10 ppb) Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 filter standards.",
       "fact_ids": [
         "epa-lcri-lead-action-level",
         "nsf-lead-filter-standards"
@@ -51,7 +51,7 @@
       "effective_on": "2027-11-01",
       "source_url": "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
       "source_title": "EPA Lead and Copper Rule Improvements (LCRI)",
-      "verified_on": "2026-12-13"
+      "verified_on": "2026-12-22"
     },
     {
       "id": "nsf-lead-filter-standards",
@@ -70,7 +70,7 @@
       "page_id": "home"
     },
     {
-      "query": "Look up EPA ECHO drinking water system violations by ZIP code",
+      "query": "Look up EPA drinking water system violations by ZIP code",
       "page_id": "home"
     },
     {

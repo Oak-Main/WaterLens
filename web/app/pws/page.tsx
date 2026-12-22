@@ -12,12 +12,14 @@ import {
   SectionHeading,
 } from "@/components/ui";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { EPA_DATA } from "@/lib/epa-dataset";
+import { formatDate } from "@/lib/format";
 import { PUBLIC_WATER_SYSTEMS } from "@/lib/public-water-systems";
 import { DISCLAIMER_PLUMBING } from "@/lib/constants";
 
 const TITLE = "Water Systems Directory";
 const DESCRIPTION =
-  "Find public water system identifiers and links to official water quality records.";
+  "Find a community water system and see its lead results, violations and PFAS survey results from EPA’s records.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -47,10 +49,10 @@ function SystemCard({ entry }: { entry: (typeof PUBLIC_WATER_SYSTEMS)[number] })
           {entry.state}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
-          <Badge tone="ink">Verified records unavailable</Badge>
+          <Badge tone="ink">EPA records</Badge>
         </div>
         <span className="mt-4 text-sm font-semibold text-brand-700 dark:text-brand-200">
-          View official sources
+          View records
           <span aria-hidden="true"> →</span>
         </span>
       </Link>
@@ -69,7 +71,7 @@ export default function PwsIndexPage() {
             <Eyebrow>Directory</Eyebrow>
             <h1 className="text-display-2">Water systems</h1>
             <p className="mt-5 text-lede text-ink-600 dark:text-ink-300">
-              Browse the listed public water systems and follow links to their official records.
+              See what EPA’s records list for {EPA_DATA.counts.systems.toLocaleString("en-US")} active community water systems. Search by ZIP code, or open a system’s page if you know its ID.
             </p>
             <h2 className="mt-6 text-title-2">Which water report covers my home?</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-600 dark:text-ink-300">
@@ -99,9 +101,9 @@ export default function PwsIndexPage() {
         <Container>
           <SectionHeading
             id="systems-heading"
-            eyebrow="System references"
-            title={`${PUBLIC_WATER_SYSTEMS.length} water systems`}
-            lede="Verified measurements and violation records are currently unavailable on Tap to Glass."
+            eyebrow="Examples"
+            title="Two systems to start with"
+            lede={`Lead and copper, violations and PFAS survey results, from EPA files we downloaded on ${formatDate(EPA_DATA.retrieved)}.`}
           />
 
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -121,7 +123,7 @@ export default function PwsIndexPage() {
             </p>
             <div className="mt-4">
               <Button href="/methodology" variant="ghost" size="sm">
-                How we source and grade this data
+                How we source this data
                 <span aria-hidden="true">→</span>
               </Button>
             </div>

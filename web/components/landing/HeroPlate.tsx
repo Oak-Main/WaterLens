@@ -1,3 +1,5 @@
+import { EPA_DATA } from "@/lib/epa-dataset";
+
 /** Nested contour rings — one shared noise profile, offset outward. */
 const CONTOURS: Array<{ d: string; o: number }> = [
   { d: "M379.1,300.0C379.4,306.6 378.6,313.9 375.9,320.1C373.1,326.2 368.0,332.3 362.5,336.9C357.0,341.5 349.9,345.0 342.8,347.8C335.7,350.5 327.8,352.9 320.0,353.3C312.2,353.7 303.4,352.8 296.0,350.3C288.6,347.9 281.2,343.6 275.4,338.7C269.7,333.8 264.7,327.4 261.7,321.0C258.7,314.5 257.4,307.0 257.2,300.0C257.1,293.0 258.0,285.3 260.9,278.8C263.8,272.2 268.7,265.3 274.6,260.6C280.4,255.8 288.6,252.5 296.2,250.0C303.7,247.5 312.0,245.8 320.0,245.6C328.0,245.4 337.2,246.2 344.3,249.1C351.4,251.9 357.9,257.6 362.8,262.9C367.7,268.1 371.0,274.5 373.7,280.7C376.5,286.9 378.7,293.4 379.1,300.0Z", o: 0.06 },
@@ -87,16 +89,16 @@ export function HeroPlate() {
         <CornerTicks />
       </svg>
 
-      {/* Public report availability shown alongside the illustration. */}
+      {/* What the lookup covers, shown alongside the illustration. */}
       <div className="pointer-events-none absolute -bottom-4 left-0 w-[15.5rem] rounded-xl border border-ink-200 bg-white/90 p-3 shadow-lift backdrop-blur sm:-left-4 dark:border-white/15 dark:bg-brand-950/85">
         <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-500 dark:text-brand-200/70">
-          Water report
+          EPA records
         </p>
         <p className="mt-1 flex items-baseline justify-between gap-2 text-sm font-semibold text-ink-900 dark:text-white">
-          Verified records unavailable
+          {EPA_DATA.counts.systems.toLocaleString("en-US")} water systems
         </p>
         <p className="mt-2 border-t border-ink-100 pt-2 text-[0.625rem] text-ink-500 dark:border-white/10 dark:text-brand-200/70">
-          See EPA and utility records
+          Lead, violations and PFAS survey results
         </p>
       </div>
     </div>

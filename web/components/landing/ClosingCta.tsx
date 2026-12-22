@@ -22,7 +22,7 @@ export function ClosingCta() {
                 tone="inverse"
                 align="center"
                 title="Find official water records"
-                lede="Search by five-digit ZIP code. You can also find official records through the water systems directory."
+                lede="Search by five-digit ZIP code to see possible suppliers and their EPA records."
               />
             </Reveal>
 
@@ -38,7 +38,7 @@ export function ClosingCta() {
               </div>
 
               <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-relaxed text-brand-200">
-                WaterQualityLens links to public water-system records and explains filter claims. It does not diagnose exposure,
+                TapToGlass links to public water-system records and explains filter claims. It does not diagnose exposure,
                 predict health outcomes, or provide medical advice.
               </p>
             </Reveal>

@@ -1,34 +1,45 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import Link from "next/link";
 import AddressSearch from "@/components/AddressSearch";
-import { Container, Section } from "@/components/ui";
-import { ConfidenceBanner } from "@/components/results/ConfidenceBanner";
-import { ContaminantMatrix } from "@/components/results/ContaminantMatrix";
+import { SystemFacts, SystemRecords } from "@/components/records/SystemRecords";
 import { Disclaimers } from "@/components/results/Disclaimers";
 import { EmptyState } from "@/components/results/EmptyState";
-import { FilterCarousel } from "@/components/results/FilterCarousel";
-import { NitrateNotice } from "@/components/results/NitrateNotice";
 import { ReportActions } from "@/components/results/ReportActions";
-import { ReportNav } from "@/components/results/ReportNav";
-import { ServiceAreaMap } from "@/components/results/ServiceAreaMap";
-import { UtilityHeader } from "@/components/results/UtilityHeader";
-import { VerdictBanner } from "@/components/results/VerdictBanner";
-import { ViolationsList } from "@/components/results/ViolationsList";
-import { MatchTier } from "@/lib/constants";
-import { formatDate } from "@/lib/format";
-import { runLookup } from "@/lib/lookup";
-import { cookies } from "next/headers";
-import { epaWaterSystemUrl } from "@/lib/public-water-systems";
+import { Card, Container, Section } from "@/components/ui";
+import { runLookup, type ZipCandidate } from "@/lib/lookup";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Water report",
-  description: "Check possible suppliers and find official water records.",
+  description: "Check possible suppliers and their EPA drinking water records.",
   robots: { index: false, follow: false },
 };
 
+const LISTED = 8;
+
+function Candidates({ items }: { items: ZipCandidate[] }) {
+  return (
+    <ul className="divide-y divide-hairline">
+      {items.map((system) => (
+        <li key={system.pwsid} className="py-3">
+          <Link href={`/pws/${system.pwsid}`} className="font-medium underline underline-offset-4">
+            {system.name} · {system.pwsid}
+          </Link>
+          <span className="mt-0.5 block text-sm text-ink-600 dark:text-ink-300">
+            {system.residents_in_zip == null
+              ? "The system reported serving this ZIP code."
+              : `Mapped service area covers about ${system.residents_in_zip.toLocaleString("en-US")} residents here.`}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function ResultsPage() {
-  const address = (await cookies()).get("water-zip")?.value ?? "";
-  if (!/^\d{5}$/.test(address)) {
+  const zip = (await cookies()).get("water-zip")?.value ?? "";
+  if (!/^\d{5}$/.test(zip)) {
     return (
       <Section tone="sunken" density="loose">
         <Container>
@@ -38,7 +49,7 @@ export default async function ResultsPage() {
             </p>
             <h1 className="mt-3 text-display-2">Enter your ZIP code to find possible suppliers</h1>
             <p className="mx-auto mt-4 max-w-xl text-lede text-ink-600 dark:text-ink-300">
-              Lookup can suggest a system where the EPA ZIP registry has coverage. The water systems directory links to official records.
+              See which water systems serve the area and what EPA’s records list for them.
             </p>
           </div>
           <div className="mx-auto mt-8 max-w-2xl">
@@ -49,132 +60,80 @@ export default async function ResultsPage() {
     );
   }
 
-  const result = await runLookup(address);
-  const matched = result.utility != null && result.match.tier !== MatchTier.NONE;
-  const hasExceedances = result.detected_contaminants.length > 0;
-  const noSamples = result.meta.resolution === "ZIP_REGISTRY";
-  const displayAddress = result.query.normalized_address ?? result.query.address;
+  const { candidates, records, utility, disclaimers, meta } = await runLookup(zip);
 
-  if (!matched || !result.utility) {
+  if (!utility || !records) {
     return (
       <Section tone="sunken">
         <Container>
           <div className="mb-8 border-b border-hairline pb-8">
-            <p className="text-eyebrow uppercase text-ink-500 dark:text-ink-400">Report for</p>
-            <h1 className="mt-1 truncate text-title-1">{displayAddress}</h1>
+            <p className="text-eyebrow uppercase text-ink-500 dark:text-ink-400">Report for ZIP code</p>
+            <h1 className="mt-1 text-title-1">{zip}</h1>
             <div className="mt-5 max-w-xl" data-print-hide>
-              <AddressSearch
-                variant="compact"
-                initialAddress={result.query.address}
-              />
+              <AddressSearch variant="compact" initialAddress={zip} />
             </div>
           </div>
           <div className="space-y-10">
-            <EmptyState variant="no-match" registryStatus={result.meta.registry_status} />
-            <Disclaimers disclaimers={result.disclaimers} />
+            <EmptyState variant="no-match" registryStatus={meta.registry_status} />
+            <Disclaimers disclaimers={disclaimers} />
           </div>
         </Container>
       </Section>
     );
   }
 
+  const several = candidates.length > 1;
+  const residents = utility.residents_in_zip;
+  const basis = residents == null
+    ? "EPA maps no service area here, but this system reported serving the ZIP code in an EPA survey."
+    : several
+      ? `EPA’s map places ${candidates.length} systems in this area. This one covers the most residents, about ${residents.toLocaleString("en-US")}.`
+      : "This is the only community water system that EPA’s map places in this area.";
+
   return (
-    <div className="bg-surface-sunken">
-      {/* The answer, first. */}
-      <Container className="pt-6 sm:pt-8">
-        <VerdictBanner result={result} address={displayAddress} />
-      </Container>
-
-      <ReportNav
-        utilityName={result.utility.name}
-        pwsid={result.utility.pwsid}
-        exceedances={result.detected_contaminants.length}
-        violations={result.active_violations.length}
-        filters={result.recommended_filters.length}
-      />
-
-      <Section density="tight">
-        <Container>
-          <div
-            className="mb-8 flex flex-col gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end sm:justify-between"
-            data-print-hide
-          >
-            <div className="min-w-0">
-              <p className="text-eyebrow uppercase text-ink-500 dark:text-ink-400">Report for</p>
-              <p className="mt-1 truncate text-base font-medium text-ink-800 dark:text-ink-100">
-                {displayAddress}
-              </p>
-              <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
-                Generated {formatDate(result.data_freshness.generated_at)} · engine{" "}
-                {result.meta.engine_version}
-              </p>
-            </div>
-            <ReportActions />
+    <Section tone="sunken" density="tight">
+      <Container>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 max-w-3xl">
+            <p className="text-eyebrow uppercase text-brand-600 dark:text-brand-300">
+              Possible supplier for ZIP code {zip}
+            </p>
+            <h1 className="mt-2 text-display-2 text-ink-900 dark:text-white">{utility.name}</h1>
+            <p className="mt-4 text-base leading-relaxed text-ink-700 dark:text-ink-200">
+              {basis} Check the name and system ID on your water bill, because a ZIP code can’t confirm who supplies your address.
+              {utility.boundary === "modeled" ? " EPA estimated this system’s boundary, so the match is less certain." : ""}
+            </p>
           </div>
+          <ReportActions />
+        </div>
 
-          <div className="space-y-10">
-            {result.candidates && result.candidates.length > 1 && (
-              <section className="rounded-2xl border border-hairline bg-surface-raised p-6">
-                <h2 className="text-title-2">Possible suppliers in this ZIP code</h2>
-                <p className="my-3">Check the name and system ID on your water bill or contact your utility. The first listing does not confirm service.</p>
-                <ul className="divide-y divide-hairline">
-                  {result.candidates.map(system => (
-                    <li key={system.pwsid} className="py-3">
-                      <a href={epaWaterSystemUrl(system.pwsid)} className="font-medium underline underline-offset-4">{system.name} · {system.pwsid}</a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
-              <div className="space-y-6">
-                <UtilityHeader utility={result.utility} freshness={result.data_freshness} />
-                <ConfidenceBanner
-                  match={result.match}
-                  multiSystemWarning={result.multi_system_warning}
-                />
-              </div>
-              {result.service_boundary ? (
-                <ServiceAreaMap
-                  boundary={result.service_boundary}
-                  point={result.coordinate}
-                  utilityName={result.utility.name}
-                />
+        <div className="mt-8 space-y-6">
+          {several ? (
+            <Card className="p-6 sm:p-8">
+              <h2 className="text-title-2">Possible suppliers in this ZIP code</h2>
+              <p className="my-3 text-sm leading-relaxed text-ink-700 dark:text-ink-200">
+                If your bill names a different system, open its records here.
+              </p>
+              <Candidates items={candidates.slice(0, LISTED)} />
+              {candidates.length > LISTED ? (
+                <details className="border-t border-hairline pt-3">
+                  <summary className="cursor-pointer py-2 text-sm font-semibold">
+                    Show {candidates.length - LISTED} more
+                  </summary>
+                  <Candidates items={candidates.slice(LISTED)} />
+                </details>
               ) : null}
-            </div>
+            </Card>
+          ) : null}
 
-            {hasExceedances ? (
-              <>
-                <NitrateNotice warning={result.nitrate_warning} />
-                <ContaminantMatrix
-                  detections={result.detected_contaminants}
-                  history={result.history}
-                  violations={result.active_violations}
-                  generatedAt={result.data_freshness.generated_at}
-                />
-              </>
-            ) : (
-              <EmptyState
-                variant={noSamples ? "no-samples" : "clean"}
-                utilityName={result.utility.name}
-                pwsid={result.utility.pwsid}
-              />
-            )}
-
-            {!noSamples ? <ViolationsList violations={result.active_violations} /> : null}
-
-            {/* Commercial hardware always follows the objective data (§13). */}
-            {!noSamples ? (
-              <FilterCarousel
-                filters={result.recommended_filters}
-                dwelling={result.query.dwelling_type}
-              />
-            ) : null}
-
-            <Disclaimers disclaimers={result.disclaimers} />
-          </div>
-        </Container>
-      </Section>
-    </div>
+          <Card className="p-6 sm:p-8">
+            <h2 className="mb-5 text-title-2">EPA records for {utility.name}</h2>
+            <SystemFacts system={records} />
+          </Card>
+          <SystemRecords system={records} />
+          <Disclaimers disclaimers={disclaimers} />
+        </div>
+      </Container>
+    </Section>
   );
 }

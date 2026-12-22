@@ -377,7 +377,7 @@ export default function NsfStandardsComparisonPage() {
                   <strong className="font-semibold text-ink-900 dark:text-white">
                     Use TapToGlass.com if
                   </strong>{" "}
-                  you want an instant, zero-account EPA ECHO ZIP lookup to identify candidate water suppliers, understand the EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 scopes in one place.
+                  you want an instant, zero-account ZIP lookup to identify candidate water suppliers and their EPA records, understand the EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level, and compare NSF/ANSI 42, 372, 53, 58, and 401 scopes in one place.
                 </li>
                 <li>
                   <strong className="font-semibold text-ink-900 dark:text-white">
@@ -402,7 +402,7 @@ export default function NsfStandardsComparisonPage() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/#lookup" variant="primary">
-                  Look up your ZIP in EPA ECHO
+                  Look up your ZIP code
                 </Button>
                 <Button
                   href="https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"

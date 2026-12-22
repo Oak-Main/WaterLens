@@ -47,9 +47,9 @@ export type EmptyVariant = "clean" | "no-samples" | "no-match";
 
 type RegistryStatus = LookupResult["meta"]["registry_status"];
 const coverageNotes: Partial<Record<RegistryStatus, string>> = {
-  no_candidates: "EPA ECHO returned no active community water systems for this ZIP.",
+  no_candidates: "EPA’s files link no active community water system to this ZIP code. That can happen with PO box ZIP codes and in areas that use private wells.",
   unverified: "EPA ZIP coverage for this lookup is unverified.",
-  unavailable: "EPA ZIP coverage is temporarily unavailable.",
+  unavailable: "We couldn’t load the EPA records just now.",
 };
 
 export function EmptyState({
