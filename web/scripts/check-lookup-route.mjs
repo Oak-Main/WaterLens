@@ -146,7 +146,7 @@ try {
     }
     if (system.pfas) assert.match(html, /These results are not compliance findings/);
     else assert.match(html, /PFAS survey has no results for this system/);
-    const visible = html.replace(/<script\b[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+    const visible = html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ");
     assert.doesNotMatch(visible, /Verified (?:water quality )?records unavailable|undefined|NaN|\bnull\b/);
     // EPA uses 1925 for pH and 1025 for fluoride; this site's fluoride page is /contaminants/1925.
     for (const [, page, label] of html.matchAll(/href="\/contaminants\/([A-Z0-9]+)" class="underline underline-offset-4">([^<]+)</g)) {
