@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    // `host` is a non-standard (Yandex) robots directive that Google ignores;
+    // it is dropped so robots.txt carries only standard fields.
   };
 }
