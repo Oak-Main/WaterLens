@@ -1,6 +1,8 @@
 import { Container, Section } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import type { ReactNode } from "react";
+import { EPA_DATA } from "@/lib/epa-dataset";
+import { monthYear } from "@/lib/epa-labels";
 
 function DatabaseIcon() {
   return (
@@ -73,13 +75,13 @@ function ScaleIcon() {
 const SIGNALS: { icon: ReactNode; label: string; detail: string }[] = [
   {
     icon: <DatabaseIcon />,
-    label: "EPA system registry",
-    detail: "EPA ECHO Drinking Water System Search",
+    label: "EPA system records",
+    detail: `Reported to EPA through ${monthYear(EPA_DATA.sdwisThrough)}`,
   },
   {
     icon: <BoundaryIcon />,
     label: "ZIP-based utility candidates",
-    detail: "EPA ECHO ZIP associations · confirm on your water bill",
+    detail: "EPA service-area map · confirm on your water bill",
   },
   {
     icon: <BadgeCheckIcon />,

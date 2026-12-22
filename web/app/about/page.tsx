@@ -12,7 +12,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 export function generateMetadata(): Metadata {
   const title = "About";
   const description =
-    "WaterQualityLens exists to close the trust gap between municipal water data and the people who drink it — an objective, vendor-agnostic auditor, not an alarmist advocacy group or a hardware vendor.";
+    "TapToGlass exists to close the trust gap between municipal water data and the people who drink it — an objective, vendor-agnostic auditor, not an alarmist advocacy group or a hardware vendor.";
   return {
     title,
     description,
@@ -110,7 +110,7 @@ export default function AboutPage() {
                     levels, sampling regimes, and certification standards.
                   </p>
                   <p>
-                    WaterQualityLens explains how to read your utility report, where to look for local notices and how to check a filter’s claims. We flag missing records so you can see what still needs confirmation.
+                    TapToGlass explains how to read your utility report, where to look for local notices and how to check a filter’s claims. We flag missing records so you can see what still needs confirmation.
                   </p>
                 </Prose>
               </section>

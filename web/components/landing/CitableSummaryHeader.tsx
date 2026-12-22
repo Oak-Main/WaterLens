@@ -1,4 +1,5 @@
 import { Badge, Card, Container } from "@/components/ui";
+import { EPA_DATA } from "@/lib/epa-dataset";
 
 const KEY_FACTS = [
   {
@@ -8,10 +9,10 @@ const KEY_FACTS = [
     href: "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
   },
   {
-    label: "EPA ECHO / SDWIS Lookup Scope",
-    text: "EPA ECHO links five-digit ZIP codes to candidate Public Water Systems, while SDWIS stores utility-level compliance monitoring rather than individual kitchen-tap samples.",
-    sourceLabel: "EPA ECHO Drinking Water System Search",
-    href: "https://echo.epa.gov/facilities/facility-search/water-system",
+    label: "EPA Records in the Lookup",
+    text: `The lookup covers ${EPA_DATA.counts.systems.toLocaleString("en-US")} active community water systems. EPA’s records describe each system as a whole, not the water at an individual kitchen tap.`,
+    sourceLabel: "EPA drinking water data downloads",
+    href: "https://echo.epa.gov/tools/data-downloads",
   },
   {
     label: "Certified Lead Filter Criteria",
@@ -35,20 +36,20 @@ export function CitableSummaryHeader() {
           <Badge tone="brand">Reference summary</Badge>
           <span>
             Last updated:{" "}
-            <time dateTime="2026-12-13" className="font-mono font-semibold text-ink-900 dark:text-white">
-              2026-12-13
+            <time dateTime="2026-12-22" className="font-mono font-semibold text-ink-900 dark:text-white">
+              2026-12-22
             </time>
           </span>
           <span aria-hidden="true" className="text-ink-300 dark:text-ink-600">
             ·
           </span>
           <span>
-            Verified EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level terminology and NSF/ANSI 42/372/53/58/401 matrix.
+            Added EPA lead, violation and PFAS survey records for every active community water system.
           </span>
         </div>
 
         <p className="aeo-bluf mt-4 max-w-4xl text-base leading-relaxed text-ink-800 dark:text-ink-100">
-          TapToGlass matches five-digit US ZIP codes to candidate Public Water Systems in the EPA ECHO registry and documents federal lead thresholds and NSF/ANSI filter certifications with zero accounts or personal data capture. Under the EPA Lead and Copper Rule Improvements (LCRI), public water systems face a 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level beginning November 1, 2027, alongside a 0 mg/L Maximum Contaminant Level Goal (MCLG) rather than a numeric federal MCL. Households evaluating lead filters should verify NSF/ANSI 53 or 58 certification for their exact model and cartridge.
+          TapToGlass matches five-digit US ZIP codes to community water systems and shows EPA’s lead, violation and PFAS survey records for each one, with zero accounts or personal data capture. Under the EPA Lead and Copper Rule Improvements (LCRI), public water systems face a 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level beginning November 1, 2027, alongside a 0 mg/L Maximum Contaminant Level Goal (MCLG) rather than a numeric federal MCL. Households evaluating lead filters should verify NSF/ANSI 53 or 58 certification for their exact model and cartridge.
         </p>
 
         <aside

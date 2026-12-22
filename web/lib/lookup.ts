@@ -1,67 +1,95 @@
 import "server-only";
-import {
-  DISCLAIMER_AFFILIATE,
-  DISCLAIMER_MEDICAL,
-  DISCLAIMER_PLUMBING,
-  ENGINE_VERSION,
-  MatchTier,
-} from "./constants";
-import { fetchZipCandidates } from "./epa-echo";
+import { DISCLAIMER_MEDICAL, DISCLAIMER_PLUMBING, ENGINE_VERSION } from "./constants";
+import { EPA_DATA, systemsForZip, type SystemRecord } from "./epa-dataset";
+import { displayName } from "./epa-labels";
+import { SITE_URL } from "./site";
+import type { DwellingType, WaterSystem } from "./types";
 
-import type { DwellingType, LookupResult } from "./types";
+export interface ZipCandidate extends WaterSystem {
+  /** 2020 residents of the ZIP area inside EPA's mapped service area. Null when EPA maps none. */
+  residents_in_zip: number | null;
+  /** "modeled" means EPA estimated the boundary. Null when EPA maps no boundary. */
+  boundary: "modeled" | "sourced" | null;
+  record_url: string;
+}
 
-export async function runLookup(
-  address: string,
-  dwelling: DwellingType = "UNKNOWN"
-): Promise<LookupResult> {
-  // Never submit a street address to a third-party geocoder.
+export interface ZipLookup {
+  query: { address: string; dwelling_type: DwellingType };
+  /** The candidate with the most mapped residents. A ZIP match does not confirm service. */
+  utility: ZipCandidate | null;
+  candidates: ZipCandidate[];
+  /** EPA's records for `utility`: lead and copper, violations and PFAS survey results. */
+  records: SystemRecord | null;
+  multi_system_warning: boolean;
+  multi_system_count: number | null;
+  data_freshness: {
+    /** EPA's quarterly snapshot covers records reported to EPA through this date. */
+    sdwis_reported_through: string;
+    retrieved_at: string;
+    violations_from: string;
+    generated_at: string;
+  };
+  sources: { title: string; url: string }[];
+  disclaimers: string[];
+  meta: {
+    engine_version: string;
+    resolution: "ZIP_REGISTRY" | "NONE";
+    registry_status: "candidates" | "no_candidates" | "unavailable" | "not_queried";
+  };
+}
+
+export async function runLookup(address: string, dwelling: DwellingType = "UNKNOWN"): Promise<ZipLookup> {
+  // Only the ZIP code is used. A street address is never stored or passed on.
   const zip = address.match(/(?:^|[\s,])(\d{5})(?:-\d{4})?\s*$/)?.[1];
-  const registry = zip ? await fetchZipCandidates(zip) : null;
-  const candidates = registry?.systems ?? [];
+  let status: ZipLookup["meta"]["registry_status"] = "not_queried";
+  let found: Awaited<ReturnType<typeof systemsForZip>> = [];
+  if (zip) {
+    try {
+      found = await systemsForZip(zip);
+      status = found.length ? "candidates" : "no_candidates";
+    } catch (error) {
+      console.error("EPA dataset could not be read", error);
+      status = "unavailable";
+    }
+  }
 
-  // A registry ZIP association suggests candidates. It cannot confirm service.
-  const utility = candidates[0] ?? null;
-  const candidateCount = registry?.status === "candidates" || registry?.status === "no_candidates"
-    ? candidates.length
-    : null;
+  const candidates = found.map(({ system, residents }): ZipCandidate => ({
+    pwsid: system.id,
+    name: displayName(system.name),
+    state: system.state ?? null,
+    county: system.counties?.[0] ?? null,
+    population_served: system.population,
+    pws_type: "Community water system",
+    primary_source: system.source ?? null,
+    residents_in_zip: residents,
+    boundary: system.boundary ?? null,
+    record_url: `${SITE_URL}/pws/${system.id}`,
+  }));
 
   return {
-    query: {
-      address: zip ?? "",
-      normalized_address: null,
-      dwelling_type: dwelling,
-    },
-    coordinate: null,
-    match: {
-      pwsid: utility?.pwsid ?? null,
-      tier: utility ? MatchTier.MATCHED : MatchTier.NONE,
-      confidence: 0,
-      tierLabel: utility ? "ZIP registry candidate" : "Unmatched",
-      requiresLabTestWarning: true,
-    },
-    utility,
+    query: { address: zip ?? "", dwelling_type: dwelling },
+    utility: candidates[0] ?? null,
     candidates,
-    // The public report has no verified samples or complete violation window.
-    detected_contaminants: [],
-    history: [],
-    service_boundary: null,
-    active_violations: [],
-    recommended_filters: [],
-    nitrate_warning: null,
+    records: found[0]?.system ?? null,
     multi_system_warning: candidates.length > 1,
-    multi_system_count: candidateCount,
-    data_freshness: { sdwis_fetched_at: null, generated_at: new Date().toISOString() },
+    multi_system_count: status === "candidates" || status === "no_candidates" ? candidates.length : null,
+    data_freshness: {
+      sdwis_reported_through: EPA_DATA.sdwisThrough,
+      retrieved_at: EPA_DATA.retrieved,
+      violations_from: EPA_DATA.violationsFrom,
+      generated_at: new Date().toISOString(),
+    },
+    sources: EPA_DATA.sources.map(({ title, url }) => ({ title, url })),
     disclaimers: [
-      "Verified measurements and violation records are unavailable in this lookup.",
+      "A ZIP match suggests a supplier and cannot confirm service. Check the name and system ID on the water bill.",
+      "A missing record does not mean a contaminant is absent.",
       DISCLAIMER_MEDICAL,
       DISCLAIMER_PLUMBING,
-      DISCLAIMER_AFFILIATE,
     ],
     meta: {
-      cache_hit: false,
       engine_version: ENGINE_VERSION,
-      resolution: utility ? "ZIP_REGISTRY" : "NONE",
-      registry_status: registry?.status ?? "not_queried",
+      resolution: candidates.length ? "ZIP_REGISTRY" : "NONE",
+      registry_status: status,
     },
   };
 }

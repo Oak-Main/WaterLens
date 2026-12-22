@@ -3,7 +3,7 @@ import { Container, Eyebrow } from "@/components/ui";
 import { HeroPlate } from "./HeroPlate";
 
 const TRUST_CHIPS = [
-  "EPA ZIP registry",
+  "EPA records",
   "Filter claim guide",
   "No account · no paywall",
 ];
@@ -36,7 +36,7 @@ export function Hero() {
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-600 sm:mt-6 sm:text-lede dark:text-ink-300">
-                The lookup uses your ZIP code, which can have several suppliers. EPA registry coverage varies. Check your water bill to confirm who serves your address.
+                The lookup uses your ZIP code, which can have several suppliers. See what EPA’s records list for each one, and check your water bill to confirm who serves your address.
               </p>
 
               <div className="glow-brand mt-6 sm:mt-8">

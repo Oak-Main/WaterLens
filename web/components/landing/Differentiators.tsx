@@ -26,12 +26,12 @@ type Row = {
 const ROWS: Row[] = [
   {
     dimension: "Supplier lookup",
-    ours: "Potential systems from EPA ZIP associations, with coverage limits disclosed",
+    ours: "Every system EPA maps in your ZIP code, with the limits of the match explained",
     others: "ZIP codes can span several utilities",
   },
   {
     dimension: "How limits are set",
-    ours: "EPA regulatory references and links to official water records",
+    ours: "Federal and state limits, shown next to EPA’s own records",
     others: "Proprietary thresholds well below any regulatory standard",
   },
   {
@@ -54,7 +54,7 @@ export function Differentiators() {
           <SectionHeading
             eyebrow="Why we’re different"
             title="An auditor’s standard, not an advocacy pitch"
-            lede="TapToGlass separates official EPA regulatory references from proprietary fear-based grades, discloses EPA ZIP coverage limits upfront, and explains how to verify NSF/ANSI filter certifications by model and replacement cartridge rather than promoting broad brand links."
+            lede="TapToGlass separates official EPA regulatory references from proprietary fear-based grades, explains the limits of a ZIP code match upfront, and explains how to verify NSF/ANSI filter certifications by model and replacement cartridge rather than promoting broad brand links."
           />
         </Reveal>
 
@@ -63,7 +63,7 @@ export function Differentiators() {
           <div className="mt-10 hidden overflow-hidden rounded-2xl bg-surface-raised shadow-card ring-1 ring-ink-900/[0.055] md:block dark:ring-white/10">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">
-                WaterQualityLens compared with common water-quality tools
+                TapToGlass compared with common water-quality tools
               </caption>
               <thead>
                 <tr className="border-b border-hairline bg-surface-sunken">
@@ -74,7 +74,7 @@ export function Differentiators() {
                     Dimension
                   </th>
                   <th scope="col" className="w-2/5 px-6 py-4">
-                    <Badge tone="verdant">WaterQualityLens</Badge>
+                    <Badge tone="verdant">TapToGlass</Badge>
                   </th>
                   <th
                     scope="col"
@@ -131,7 +131,7 @@ export function Differentiators() {
                     <CheckIcon />
                   </span>
                   <span>
-                    <span className="sr-only">WaterQualityLens: </span>
+                    <span className="sr-only">TapToGlass: </span>
                     {row.ours}
                   </span>
                 </div>

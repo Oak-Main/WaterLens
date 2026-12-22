@@ -90,9 +90,9 @@ D ⊆ ⋃_{c ∈ C_f} N_c
 {
   "query": { "address": "...", "normalized_address": "...", "dwelling_type": "SINGLE_FAMILY" },
   "coordinate": { "lat": 43.0125, "lon": -83.6875 },
-  "match": { "pwsid": "MI0002360", "tier": "TIER_1_EXPLICIT", "confidence": 1.0,
+  "match": { "pwsid": "ZZ0000001", "tier": "TIER_1_EXPLICIT", "confidence": 1.0,
              "tierLabel": "Explicit Boundary", "requiresLabTestWarning": false },
-  "utility": { "pwsid": "MI0002360", "name": "City of Flint", "state": "MI", ... },
+  "utility": { "pwsid": "ZZ0000001", "name": "Demo System A (invented)", "state": "MI", ... },
   "detected_contaminants": [ { "code": "PB90", "name": "Lead", "value": 27, "unit": "ug/L",
                               "mcl": 15, "exceeds_health_goal": true, "sample_date": "2026-05-15", ... } ],
   "active_violations": [ ... ],
@@ -123,7 +123,9 @@ D ⊆ ⋃_{c ∈ C_f} N_c
   additional regulated contaminants (nitrite, barium, cadmium, mercury,
   coliform, E. coli, PFBS), their verified filter claims, and the
   `zip_pwsid_map` cache for the ZIP-registry fallback.
-- **`seeds/demo.sql`** — local demo data incl. Flint MI & Newark NJ (§16).
+- **`0005_match_verified_reference_data.sql`** — limits, goals and claims brought in line
+  with the website's verified values. `test/reference-parity.test.ts` checks both copies.
+- **`seeds/demo.sql`** — invented demo systems placed over Flint MI & Newark NJ (§16).
 
 Contaminant `mcl` / `health_goal` / detection `value` all share a **canonical
 unit** per contaminant so exceedance math is apples-to-apples.
@@ -148,7 +150,7 @@ wrangler queues create waterlens-alerts-dlq
 
 # 2. Apply schema + curated reference data, then (optionally) demo data
 npm run db:migrate:local
-npm run db:seed:local        # Flint/Newark/Clear-Springs demo systems
+npm run db:seed:local        # three invented demo systems
 
 # 3. Secrets (see .dev.vars.example)
 cp .dev.vars.example .dev.vars   # for local dev
@@ -191,7 +193,8 @@ npm --prefix web run test:a11y
 ```
 
 `test:a11y` starts the built Next.js app on an ephemeral local port and runs
-axe-core on the six D1-audited routes at 390 px and 1440 px in both light and
+axe-core on the main pages, two water system pages and three ZIP reports, at
+390 px and 1440 px in both light and
 dark themes. Set `A11Y_BASE_URL` to audit an already-running server, `CHROME_BIN`
 to select a Chrome executable, or `A11Y_OUTPUT_DIR` to save complete JSON results.
 
@@ -206,6 +209,8 @@ deployment before changing the root or command overrides.
 
 ### Data sources & licensing (§10)
 
+- **Website:** lead, copper, violation and PFAS records come from EPA files committed under
+  `web/data/epa`. Its README lists the sources, definitions, limits and refresh steps.
 - **SDWIS** contaminant/violation data via the EPA **Envirofacts** API — public
   domain; cached weekly into D1 rather than queried live per request (§18).
 - **Spatial boundaries** from the July 2024 EPA release + SimpleLab **TEMM**

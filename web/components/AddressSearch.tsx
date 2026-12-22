@@ -8,9 +8,9 @@ const EXAMPLES = [
   { label: "Austin, TX", address: "78701" },
 ];
 
-const WEBMCP_TOOL_NAME = "lookup_epa_echo_water_system_by_zip";
+const WEBMCP_TOOL_NAME = "lookup_epa_water_system_by_zip";
 const WEBMCP_TOOL_DESCRIPTION =
-  "Look up candidate US Public Water Systems (PWS) in the EPA ECHO registry by five-digit ZIP code. Returns structured JSON with candidate PWSIDs, multi-system warnings, and EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level reference context. Street addresses are stripped client-side and never transmitted.";
+  "Look up candidate US community water systems by five-digit ZIP code. Returns structured JSON with candidate PWSIDs, multi-system warnings, EPA records for the first candidate (lead and copper, violations, PFAS survey results), and EPA LCRI 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level reference context. Street addresses are stripped client-side and never transmitted.";
 const WEBMCP_ZIP_PARAM_DESCRIPTION =
   "Five-digit US ZIP code (e.g., 48503 or 07102). Leave out street address; only the five-digit ZIP code is sent.";
 
@@ -125,7 +125,7 @@ export default function AddressSearch({
           zip,
           status: "error",
           http_status: response.status,
-          error: "EPA ECHO ZIP lookup endpoint returned an error.",
+          error: "The ZIP lookup returned an error.",
         };
       }
       const data = await response.json();
@@ -136,6 +136,9 @@ export default function AddressSearch({
         registry_status: data?.meta?.registry_status ?? "unavailable",
         primary_candidate: data?.utility ?? null,
         candidates: Array.isArray(data?.candidates) ? data.candidates : [],
+        primary_candidate_records: data?.records ?? null,
+        data_freshness: data?.data_freshness ?? null,
+        sources: Array.isArray(data?.sources) ? data.sources : [],
         multi_system_warning: Boolean(data?.multi_system_warning),
         multi_system_count: data?.multi_system_count ?? null,
         epa_lcri_reference: {
@@ -154,7 +157,7 @@ export default function AddressSearch({
         tool: WEBMCP_TOOL_NAME,
         zip,
         status: "error",
-        error: "Unable to reach the TapToGlass EPA ECHO lookup endpoint.",
+        error: "Unable to reach the TapToGlass lookup.",
       };
     }
   }

@@ -21,6 +21,12 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // lib/epa-dataset.ts opens these files at run time, so the build can't find them by itself.
+  outputFileTracingIncludes: {
+    "/results": ["./data/epa/**/*.gz"],
+    "/api/lookup": ["./data/epa/**/*.gz"],
+    "/pws/*": ["./data/epa/**/*.gz"],
+  },
   async redirects() {
     // Keep older /check links usable; the address form lives on the homepage.
     return [
@@ -57,7 +63,7 @@ const nextConfig = {
         headers: [
           {
             key: "Link",
-            value: '<https://taptoglass.com/index.md>; rel="alternate"; type="text/markdown"',
+            value: '<https://www.taptoglass.com/index.md>; rel="alternate"; type="text/markdown"',
           },
         ],
       },
@@ -67,7 +73,7 @@ const nextConfig = {
           {
             key: "Link",
             value:
-              '<https://taptoglass.com/standards/nsf-42-vs-53-vs-58-vs-372.md>; rel="alternate"; type="text/markdown"',
+              '<https://www.taptoglass.com/standards/nsf-42-vs-53-vs-58-vs-372.md>; rel="alternate"; type="text/markdown"',
           },
         ],
       },

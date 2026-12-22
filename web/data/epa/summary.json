@@ -1,0 +1,444 @@
+{
+ "retrieved": "2026-12-22",
+ "sdwisQuarter": "2026Q3",
+ "sdwisThrough": "2026-09-30",
+ "violationsFrom": "2021-10-01",
+ "counts": {
+  "systems": 49342,
+  "zips": 32011,
+  "mappedZips": 29479,
+  "zctas": 33791,
+  "inactiveBoundaries": 604,
+  "reportedZips": 2532,
+  "withLead": 44291,
+  "withPfas": 9952,
+  "withHealthViolations": 10665,
+  "withBoundary": 44031
+ },
+ "leadCopper": {
+  "PB90": {
+   "systems": 44286,
+   "over10ppb": 1068,
+   "over15ppb": 419,
+   "flagged": 5
+  },
+  "CU90": {
+   "systems": 975,
+   "over1300ppb": 975,
+   "flagged": 14
+  }
+ },
+ "violations": {
+  "1005": {
+   "systems": 426,
+   "violations": 3002
+  },
+  "1009": {
+   "systems": 17,
+   "violations": 22
+  },
+  "1010": {
+   "systems": 4,
+   "violations": 5
+  },
+  "1011": {
+   "systems": 4,
+   "violations": 7
+  },
+  "1020": {
+   "systems": 1,
+   "violations": 10
+  },
+  "1024": {
+   "systems": 1,
+   "violations": 2
+  },
+  "1025": {
+   "systems": 69,
+   "violations": 698
+  },
+  "1038": {
+   "systems": 77,
+   "violations": 397
+  },
+  "1040": {
+   "systems": 305,
+   "violations": 1706
+  },
+  "1041": {
+   "systems": 12,
+   "violations": 16
+  },
+  "1045": {
+   "systems": 15,
+   "violations": 106
+  },
+  "1074": {
+   "systems": 6,
+   "violations": 11
+  },
+  "1075": {
+   "systems": 4,
+   "violations": 16
+  },
+  "1085": {
+   "systems": 4,
+   "violations": 10
+  },
+  "1094": {
+   "systems": 4,
+   "violations": 37
+  },
+  "2010": {
+   "systems": 1,
+   "violations": 1
+  },
+  "2039": {
+   "systems": 12,
+   "violations": 26
+  },
+  "2050": {
+   "systems": 1,
+   "violations": 1
+  },
+  "2380": {
+   "systems": 2,
+   "violations": 7
+  },
+  "2456": {
+   "systems": 747,
+   "violations": 3474
+  },
+  "2946": {
+   "systems": 4,
+   "violations": 7
+  },
+  "2950": {
+   "systems": 1520,
+   "violations": 8815
+  },
+  "2964": {
+   "systems": 1,
+   "violations": 3
+  },
+  "2976": {
+   "systems": 2,
+   "violations": 3
+  },
+  "2977": {
+   "systems": 2,
+   "violations": 38
+  },
+  "2980": {
+   "systems": 1,
+   "violations": 2
+  },
+  "2982": {
+   "systems": 5,
+   "violations": 11
+  },
+  "2984": {
+   "systems": 4,
+   "violations": 4
+  },
+  "2987": {
+   "systems": 4,
+   "violations": 8
+  },
+  "2990": {
+   "systems": 3,
+   "violations": 12
+  },
+  "2992": {
+   "systems": 1,
+   "violations": 1
+  },
+  "4000": {
+   "systems": 159,
+   "violations": 1032
+  },
+  "4006": {
+   "systems": 103,
+   "violations": 844
+  },
+  "4010": {
+   "systems": 204,
+   "violations": 1493
+  },
+  "ECOLI": {
+   "systems": 558,
+   "violations": 629
+  }
+ },
+ "pfas": {
+  "11Cl-PF3OUdS": {
+   "systems": 10307,
+   "detected": 0
+  },
+  "4:2 FTS": {
+   "systems": 10307,
+   "detected": 3
+  },
+  "6:2 FTS": {
+   "systems": 10307,
+   "detected": 183
+  },
+  "8:2 FTS": {
+   "systems": 10307,
+   "detected": 10
+  },
+  "9Cl-PF3ONS": {
+   "systems": 10307,
+   "detected": 1
+  },
+  "ADONA": {
+   "systems": 10307,
+   "detected": 3
+  },
+  "HFPO-DA": {
+   "systems": 10307,
+   "detected": 48,
+   "averaged": 10129,
+   "aboveLimit": 8
+  },
+  "NEtFOSAA": {
+   "systems": 10309,
+   "detected": 1
+  },
+  "NFDHA": {
+   "systems": 10307,
+   "detected": 4
+  },
+  "NMeFOSAA": {
+   "systems": 10309,
+   "detected": 1
+  },
+  "PFBA": {
+   "systems": 10307,
+   "detected": 1935
+  },
+  "PFBS": {
+   "systems": 10307,
+   "detected": 1707
+  },
+  "PFDA": {
+   "systems": 10307,
+   "detected": 17
+  },
+  "PFDoA": {
+   "systems": 10307,
+   "detected": 4
+  },
+  "PFEESA": {
+   "systems": 10307,
+   "detected": 0
+  },
+  "PFHpA": {
+   "systems": 10307,
+   "detected": 555
+  },
+  "PFHpS": {
+   "systems": 10307,
+   "detected": 5
+  },
+  "PFHxA": {
+   "systems": 10307,
+   "detected": 1807
+  },
+  "PFHxS": {
+   "systems": 10307,
+   "detected": 1037,
+   "averaged": 10125,
+   "aboveLimit": 66
+  },
+  "PFMBA": {
+   "systems": 10307,
+   "detected": 1
+  },
+  "PFMPA": {
+   "systems": 10307,
+   "detected": 2
+  },
+  "PFNA": {
+   "systems": 10307,
+   "detected": 83,
+   "averaged": 10128,
+   "aboveLimit": 9
+  },
+  "PFOA": {
+   "systems": 10307,
+   "detected": 1305,
+   "averaged": 10128,
+   "aboveLimit": 779
+  },
+  "PFOS": {
+   "systems": 10307,
+   "detected": 1352,
+   "averaged": 10127,
+   "aboveLimit": 875
+  },
+  "PFPeA": {
+   "systems": 10307,
+   "detected": 2066
+  },
+  "PFPeS": {
+   "systems": 10307,
+   "detected": 50
+  },
+  "PFTA": {
+   "systems": 10309,
+   "detected": 0
+  },
+  "PFTrDA": {
+   "systems": 10309,
+   "detected": 0
+  },
+  "PFUnA": {
+   "systems": 10307,
+   "detected": 6
+  },
+  "lithium": {
+   "systems": 10313,
+   "detected": 3773
+  }
+ },
+ "pfasAboveLimitBySize": {
+  "PFHxS": {
+   "L": 40,
+   "S": 26
+  },
+  "PFNA": {
+   "L": 3,
+   "S": 6
+  },
+  "PFOS": {
+   "L": 523,
+   "S": 352
+  },
+  "PFOA": {
+   "L": 472,
+   "S": 307
+  },
+  "HFPO-DA": {
+   "L": 3,
+   "S": 5
+  }
+ },
+ "contaminantNames": {
+  "0200": "Surface Water Treatment Rule",
+  "0300": "Interim Enhanced Surface Water Treatment Rule",
+  "0400": "Stage 1 Disinfectants and Disinfection Byproducts Rule",
+  "0700": "Groundwater Rule",
+  "0800": "Long Term 2 Enhanced Surface Water Treatment Rule",
+  "0999": "Chlorine",
+  "1005": "Arsenic",
+  "1006": "Chloramine",
+  "1008": "Chlorine dioxide",
+  "1009": "Chlorite",
+  "1010": "Barium",
+  "1011": "Bromate",
+  "1020": "Chromium",
+  "1022": "COPPER, FREE",
+  "1074": "Antimony, Total",
+  "1075": "Beryllium, Total",
+  "1085": "Thallium, Total",
+  "1094": "Asbestos",
+  "2010": "BHC-GAMMA",
+  "2039": "Di(2-ethylhexyl) phthalate",
+  "2050": "Atrazine",
+  "1024": "CYANIDE",
+  "1025": "Fluoride",
+  "1038": "Nitrate-Nitrite",
+  "1040": "Nitrate",
+  "1041": "Nitrite",
+  "1045": "Selenium",
+  "2257": "Epichlorohydrin",
+  "2380": "cis-1,2-Dichloroethylene",
+  "5200": "LEAD AND COPPER RULE REVISIONS",
+  "2950": "TTHM",
+  "2964": "DICHLOROMETHANE",
+  "2976": "Vinyl chloride",
+  "2977": "1,1-Dichloroethylene",
+  "2980": "1,2-Dichloroethane",
+  "2982": "Carbon tetrachloride",
+  "2984": "Trichloroethylene",
+  "2987": "Tetrachloroethylene",
+  "2990": "Benzene",
+  "2992": "Ethylbenzene",
+  "2456": "Total Haloacetic Acids (HAA5)",
+  "2920": "CARBON, TOTAL",
+  "2946": "ETHYLENE DIBROMIDE",
+  "4000": "Gross Alpha, Excl. Radon and U",
+  "4006": "Combined Uranium",
+  "4010": "Combined Radium (-226 and -228)",
+  "5000": "Lead and Copper Rule",
+  "8000": "Revised Total Coliform Rule"
+ },
+ "violationNames": {
+  "01": "Maximum Contaminant Level Violation, Single Sample",
+  "02": "Maximum Contaminant Level Violation, Average",
+  "07": "Treatment Techniques",
+  "11": "Non-Acute MRDL",
+  "12": "Treatment Technique No Certif. Operator",
+  "13": "Acute Maximum Residual Disinfectant Level",
+  "33": "Failure Submit Treatment Requirement Rpt",
+  "37": "Treatment Tech. No Prior State Approval",
+  "41": "Treatment Technique (SWTR and GWR)",
+  "42": "Failure to Filter (SWTR)",
+  "43": "Single Turbidity Exceed (Enhanced SWTR)",
+  "44": "Monthly Turbidity Exceed (Enhanced SWTR)",
+  "45": "Failure To Address Deficiency",
+  "46": "Treatment Technique Precursor Removal",
+  "47": "Treatment Technique Uncovered Reservoir",
+  "48": "Failure To Address Contamination",
+  "57": "OCCT/SOWT Study/Recommendation",
+  "58": "OCCT/SOWT Treatment Installation/Demonstration",
+  "59": "WQP Entry Point/Tap Treatment Technique Non-Compliance",
+  "63": "MPL Non-Compliance",
+  "64": "Lead Service Line Replacement (LSLR)",
+  "65": "Public Education",
+  "2E": "LSL Inventory",
+  "1A": "Maximum Contaminant Level Violation, E. coli (RTCR)",
+  "2A": "Treatment Technique, Level 1 Assessment (RTCR)",
+  "2B": "Treatment Technique, Level 2 Assessment (RTCR)",
+  "2C": "Treatment Technique, Corrective/Expedited Actions (RTCR)",
+  "2D": "Treatment Technique Startup Procedures (RTCR)"
+ },
+ "sources": [
+  {
+   "id": "sdwa",
+   "title": "EPA SDWIS Federal, quarterly download",
+   "url": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+   "bytes": 558010511,
+   "sha256": "4d92d5f46b423742d5fd608257dc63ef666a832d9211199c28434cd8f41dccb0"
+  },
+  {
+   "id": "ucmr5",
+   "title": "EPA UCMR 5 occurrence data",
+   "url": "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip",
+   "bytes": 13531598,
+   "sha256": "313c88a247ab41c7e0c5da9487241a96f1cb03418c79db50261d6e4e74158f2a"
+  },
+  {
+   "id": "blocks",
+   "title": "EPA community water system service areas, census block table 3.0",
+   "url": "https://media.githubusercontent.com/media/USEPA/ORD_SAB_Model/HEAD/Version_History/3_0/Census_Tables/Blocks_V_3_0.csv",
+   "bytes": 403531593,
+   "sha256": "81f69dd8b5ddc57814f0396405ddfe54c2856bccd58b6eec9bbd1d8cef3e9b42"
+  },
+  {
+   "id": "zcta",
+   "title": "Census Bureau 2020 ZCTA to block relationship file",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt",
+   "bytes": 1057697144,
+   "sha256": "7f077624d252fc1cc5a2d1100be07cfe038ffc152bfe193561d068b4def6bbbf"
+  },
+  {
+   "id": "boundary",
+   "title": "EPA community water system service areas, boundary source labels",
+   "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0",
+   "bytes": 2587035,
+   "sha256": "385b2cde5ea7467d04dc37be847da165a12f438046154c3fbb70fd944c185be5"
+  }
+ ]
+}

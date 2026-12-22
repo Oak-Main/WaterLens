@@ -12,12 +12,12 @@ describe("buildEfUrl", () => {
       "https://data.epa.gov/efservice",
       "SDWA_VIOLATIONS_ENFORCEMENT",
       "PWSID",
-      "MI0002360",
+      "MI0002310",
       "rows",
       "0:100"
     );
     expect(url).toBe(
-      "https://data.epa.gov/efservice/SDWA_VIOLATIONS_ENFORCEMENT/PWSID/MI0002360/rows/0:100/JSON"
+      "https://data.epa.gov/efservice/SDWA_VIOLATIONS_ENFORCEMENT/PWSID/MI0002310/rows/0:100/JSON"
     );
   });
 

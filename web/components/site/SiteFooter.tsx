@@ -49,9 +49,9 @@ export function SiteFooter() {
           </div>
           {groups.map((g) => (
             <div key={g.title}>
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
+              <h2 className="text-sm font-semibold text-ink-900 dark:text-white">
                 {g.title}
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {g.links.map((l) => (
                   <li key={l.label}>

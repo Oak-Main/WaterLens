@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -8,7 +8,12 @@ import { Prose } from "@/components/institutional/Prose";
 import { FilterGuidance } from "@/components/FilterGuidance";
 import { CONTAMINANTS, CONTAMINANT_BY_CODE } from "@/lib/data";
 import { NITRATE_CODES, NITRATE_WARNING } from "@/lib/constants";
-import { reference, CA_CHROMIUM, CA_SCHEDULE, CA_DATES, COLIFORM_RULE, EPA_CHROMIUM, EPA_STANDARDS, LEAD_AND_COPPER_RULE, usesActionLevel } from "@/lib/regulatory-reference";
+import { CCR_LANGUAGE, COMMON_SOURCES, epaCode, nationalFigure, REFERENCE_CHECKED } from "@/lib/contaminant-facts";
+import { formatDate } from "@/lib/format";
+import {
+  reference, CA_CHROMIUM, CA_SCHEDULE, CA_DATES, COLIFORM_RULE, EPA_CHROMIUM, EPA_STANDARDS, LEAD_AND_COPPER_RULE,
+  PFAS_COMPLIANCE_DATE, PFAS_EXTENSION_PROPOSAL, PFAS_RESCISSION_PROPOSAL, PFAS_RULE, usesActionLevel,
+} from "@/lib/regulatory-reference";
 
 export const dynamicParams = false;
 
@@ -45,7 +50,14 @@ export async function generateMetadata(
 
 function RuleDetails({ code }: { code: string }) {
   if (CONTAMINANT_BY_CODE.get(code)?.category === "PFAS") {
-    return <p>See <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas">EPA’s PFAS drinking water rule and updates</a>. Check which substances, dates and sampling requirements apply to your report. A mixture index and an individual concentration use different scales.</p>;
+    const kept = code === "PFOA" || code === "PFOS";
+    return <>
+      <p><strong>The 2024 rule is still in the federal regulations.</strong> Water systems have until {PFAS_COMPLIANCE_DATE} to meet it, so a result above a 2024 limit today isn’t a violation of that limit.</p>
+      {kept
+        ? <p>On May 20, 2026, EPA proposed letting water systems ask for two more years, until April 26, 2031, to meet the PFOA and PFOS limits. The limits themselves would stay the same. <a href={PFAS_EXTENSION_PROPOSAL}>EPA’s proposal</a> was not final when we last checked.</p>
+        : <p>On May 20, 2026, EPA proposed removing the federal limits for PFHxS, PFNA and GenX, along with the mixture rule that covers those three and PFBS. <a href={PFAS_RESCISSION_PROPOSAL}>EPA’s proposal</a> was not final when we last checked. Your state may set its own limit.</p>}
+      <p>PFAS results are usually in parts per trillion, written as ng/L. Compliance will use a running yearly average, so one high sample does not decide it. <a href={PFAS_RULE}>EPA’s PFAS rule and updates</a></p>
+    </>;
   }
   switch (code) {
     case "CR6":
@@ -84,7 +96,7 @@ function RuleDetails({ code }: { code: string }) {
         <p><a href="https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements">EPA Lead and Copper Rule Improvements (LCRI)</a> · <a href={EPA_STANDARDS}>EPA drinking water regulations, note 7</a> · <a href="https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water">EPA guidance on lead in drinking water</a> · <Link href="/standards/nsf-42-vs-53-vs-58-vs-372">NSF/ANSI 42 vs. 53 vs. 58 vs. 372 lead filter guide</Link></p>
       </>;
     case "CU90":
-      return <p>The copper action level of 1.3 mg/L applies to the system’s 90th-percentile result. A sample from one faucet cannot establish the system’s compliance. Ask your utility about tap testing if you are concerned about your plumbing.</p>;
+      return <p>The copper action level of 1.3 mg/L applies to the system’s 90th-percentile result. It stays the same when the new lead rules start on November 1, 2027. A sample from one faucet cannot establish the system’s compliance. Ask your utility about tap testing if you are concerned about your plumbing.</p>;
     default:
       return <>
         <p>Check the substance, units, dates and sampling method in your utility’s annual report. A maximum contaminant level (MCL) sets a regulatory limit. A maximum contaminant level goal (MCLG) is a public health target. A single measurement may not represent the compliance period.</p>
@@ -99,8 +111,24 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
   const c = CONTAMINANT_BY_CODE.get(params.code.toUpperCase());
   if (!c) notFound();
   const info = reference(c);
+  const from = COMMON_SOURCES[c.code];
+  const national = nationalFigure(c.code);
+  const url = `${SITE_URL}/contaminants/${c.code}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: `${c.name} in Drinking Water`,
+    description: info.summary,
+    dateModified: REFERENCE_CHECKED,
+    about: { "@type": "Thing", name: c.name },
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    citation: [EPA_STANDARDS, CCR_LANGUAGE],
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Section tone="sunken" density="tight" className="pb-10">
         <Container>
           <Breadcrumbs
@@ -114,12 +142,15 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
           <div className="mt-6 max-w-3xl animate-fade-up">
             <div className="flex items-center gap-3">
               <Eyebrow>{c.category}</Eyebrow>
-              <Pill tone="ink">{c.code}</Pill>
+              <Pill tone="ink">{epaCode(c.code)}</Pill>
             </div>
             <h1 className="text-display-2 text-ink-900 dark:text-white">
               {c.name}
             </h1>
             <p className="mt-4 text-lede text-ink-600 dark:text-ink-300">{info.summary}</p>
+            <p className="mt-3 text-sm text-ink-600 dark:text-ink-300">
+              Last updated: <time dateTime={REFERENCE_CHECKED} className="font-mono">{REFERENCE_CHECKED}</time>
+            </p>
           </div>
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
             {[[info.label, info.value], [info.goalLabel, info.goal]].map(([label, value]) => (
@@ -131,7 +162,35 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
           </dl>
         </Container>
       </Section>
-      <Section id="regulation">
+      {from || national ? (
+        <Section id="in-drinking-water" density="tight">
+          <Container>
+            <div className="grid gap-6 md:grid-cols-2">
+              {from ? (
+                <Card className="p-6">
+                  <h2 className="text-title-2">How it gets into water</h2>
+                  <p className="mt-3 leading-relaxed text-ink-700 dark:text-ink-200">{from}</p>
+                  {info.summary !== c.health_effects && c.health_effects ? (
+                    <p className="mt-3 leading-relaxed text-ink-700 dark:text-ink-200">{c.health_effects}</p>
+                  ) : null}
+                  <a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4" href={CCR_LANGUAGE}>Federal wording for water reports</a>
+                </Card>
+              ) : null}
+              {national ? (
+                <Card className="p-6">
+                  <h2 className="text-title-2">Across the United States</h2>
+                  <p className="mt-3 leading-relaxed text-ink-700 dark:text-ink-200">
+                    <strong className="mr-1 text-title-1 tabular-nums text-ink-900 dark:text-white">{national.value}</strong>{" "}
+                    {national.text}
+                  </p>
+                  <a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4" href={national.href}>{national.source}</a>
+                </Card>
+              ) : null}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+      <Section id="regulation" tone={from || national ? "sunken" : "base"}>
         <Container>
           <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
             <div>
@@ -143,15 +202,18 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
             </div>
             <aside>
               <Card className="p-6">
-                <h2 className="text-title-2">Compliance status unavailable</h2>
-                <p className="my-4 text-ink-600 dark:text-ink-300">This reference has no verified compliance finding for your system. Check your supplier’s notices and report for the relevant period.</p>
-                <a className="font-semibold underline underline-offset-4" href="https://www.epa.gov/ccr">Find your Consumer Confidence Report</a>
+                <h2 className="text-title-2">Check your own system</h2>
+                <p className="my-4 text-ink-600 dark:text-ink-300">This page covers the rule, not your water. Enter your ZIP code to see what EPA’s records list for the systems near you, then check your supplier’s report.</p>
+                <p className="space-y-2">
+                  <Link className="block font-semibold underline underline-offset-4" href="/#lookup">Look up a ZIP code</Link>
+                  <a className="block font-semibold underline underline-offset-4" href="https://www.epa.gov/ccr">Find your Consumer Confidence Report</a>
+                </p>
               </Card>
             </aside>
           </div>
         </Container>
       </Section>
-      <Section id="hardware" tone="sunken">
+      <Section id="hardware" tone={from || national ? "base" : "sunken"}>
         <Container>
           <h2 id="certifications" className="mb-5 text-title-1">{c.code === "PB90" ? "How to check a filter’s lead claim" : "How to check a filter claim"}</h2>
           <FilterGuidance lead={c.code === "PB90"} />

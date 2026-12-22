@@ -1,0 +1,53 @@
+# EPA drinking water files
+
+These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/api/lookup`.
+`scripts/build_epa_dataset.py` writes all of them except this one. Don't edit them by hand.
+
+| File | Contents |
+| --- | --- |
+| `summary.json` | Dates, national counts, code names, and the URL, size and SHA-256 of each download |
+| `zips.json.gz` | `{zip: [[system ID, residents], …]}`, most residents first |
+| `systems/000…255.json.gz` | One record per active community water system, split by a hash of the ID |
+
+`lib/epa-dataset.ts` reads the files and documents each column.
+
+## Sources
+
+| Source | Used for |
+| --- | --- |
+| [EPA SDWIS quarterly download](https://echo.epa.gov/tools/data-downloads/sdwa-download-summary) | System names, violations, lead and copper |
+| [EPA UCMR 5](https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule) | PFAS and lithium survey, and the ZIP codes systems reported |
+| [EPA service areas, version 3](https://www.epa.gov/ground-water-and-drinking-water/public-water-system-service-areas) | Which systems cover each census block |
+| [Census 2020 ZCTA to block file](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) | Which ZIP area each block is in |
+
+## Rules the pages rely on
+
+- **Systems:** active community water systems only. Contact names, emails, phone numbers and addresses are never copied.
+- **ZIP matches:** residents are 2020 census counts for blocks inside a system's service area. `null` means EPA maps no
+  area there and the match comes from UCMR 5. ZIP areas only approximate postal ZIP codes, and EPA modeled some
+  boundaries, so a match can't confirm service.
+- **Lead and copper:** 90th percentiles in mg/L for periods ending in the last five years, up to eight. If a period has
+  several results, the highest is kept. Dates are monitoring periods, not sample dates.
+- **Copper gap:** every copper result in the window is above 1.3 mg/L. A missing result is not a finding.
+- **Flags:** lead above 0.5 mg/L and copper above 13 mg/L are marked as possible entry errors, and still shown.
+- **Violations:** health-based violations that began in the window, plus older ones still open. The newest 25 are listed;
+  the totals count all of them. EPA defines the statuses on the SDWIS page above.
+- **PFAS:** ng/L; lithium is in µg/L. Results below the reporting level count as zero in an average, as EPA does.
+  Averages are compared with the 2024 limits after rounding half up to the limit's significant digits.
+  The counts in `summary.json` match Table 4 of EPA's July 2026 data summary (EPA 815-S-26-007) for all five PFAS.
+  Survey results are not compliance findings.
+
+## Refresh
+
+EPA replaces the SDWIS download each quarter. From `web`, with Python 3.12:
+
+```
+python -I scripts/build_epa_dataset.py --src <empty folder> --download
+```
+
+Then:
+
+1. Compare the printed counts with the previous `summary.json`. Look into any large change before you commit it.
+2. Check that no copper result at or below 1.3 mg/L has appeared. If one has, change the copper wording.
+3. After November 1, 2027, update the lead action level in `lib/regulatory-reference.ts`.
+4. Run `npm run build` and `npm run test:lookup-route`.

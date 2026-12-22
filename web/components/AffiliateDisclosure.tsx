@@ -11,8 +11,8 @@ export function AffiliateDisclosure({ paid }: { paid: boolean }) {
       className="affiliate-disclosure mt-4 text-sm leading-relaxed text-ink-700 dark:text-ink-200"
     >
       {paid
-        ? "WaterQualityLens may earn a commission if you buy a filter through these links."
-        : "These links go directly to the manufacturers. WaterQualityLens earns no commission from them."}
+        ? "TapToGlass may earn a commission if you buy a filter through these links."
+        : "These links go directly to the manufacturers. TapToGlass earns no commission from them."}
     </p>
   );
 }
