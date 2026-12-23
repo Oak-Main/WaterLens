@@ -41,6 +41,18 @@ REPORT_KM = 30             # how far a self-reported ZIP area may be from the sy
 REPORT_KM_ONLY = 125       # the same, in the system's state, where EPA maps no system in the ZIP code
 COPPER_REVIEW = 13.0      # mg/L; ten times the action level
 
+# ZIP codes with no mapped system that the rules above get wrong, checked by hand. They replace the reported match.
+CHECKED_ZIPS = {
+    # Norwood, MN is part of Norwood Young America: https://www.cityofnya.com/document-center/page/drinking-water-reports
+    "55554": ["MN1100019"],
+    # Raleigh, ND is in Grant County: https://swwater.com/wp-content/uploads/ND-Rural-&-Regional-Water-System-Guide.pdf
+    "58564": ["ND4501434"],
+    # Diaz, AR has its own system, which buys Newport's water: https://health.arkansas.gov/Eng/WS.aspx?ID=269
+    "72043": ["AR0000269", "AR0000264"],
+    # Hoolehua, HI: https://dhhl.hawaii.gov/po/molokai/hoolehua-water-system-improvements-project/
+    "96729": ["HI0000230"],
+}
+
 SAB_LAYER = "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0"
 SOURCES = {
     "sdwa": ("sdwa.zip", "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
@@ -424,6 +436,17 @@ def add_reported_zips(zips, reported, systems):
     return added
 
 
+def add_checked_zips(zips, reported, systems):
+    """Apply CHECKED_ZIPS. A third item, True, marks a system that did not report the ZIP code to EPA itself."""
+    for code, found in CHECKED_ZIPS.items():
+        if any(people is not None for _, people in zips.get(code, ())):
+            raise SystemExit(f"EPA now maps a system in {code}. Remove it from CHECKED_ZIPS.")
+        missing = [p for p in found if p not in systems]
+        if missing:
+            raise SystemExit(f"{missing} in CHECKED_ZIPS for {code} are no longer active. Check the ZIP code again.")
+        zips[code] = [[p, None] if p in reported.get(code, ()) else [p, None, True] for p in found]
+
+
 def write_gz(path, value):
     data = json.dumps(value, separators=(",", ":"), ensure_ascii=False, sort_keys=True).encode("utf-8")
     path.write_bytes(gzip.compress(data, 9, mtime=0))
@@ -486,10 +509,12 @@ def main():
     for records in (lead_records, violation_records, pfas_records):
         for pwsid, fields in records.items():
             systems[pwsid].update(fields)
+    all_reported = reported
     reported, far = near_reports(reported, zips, read_points(files["points"]), systems)
     coverage.update(far)
     coverage.update(rank_zips(zips, reported, systems))
     coverage["reportedZips"] = add_reported_zips(zips, reported, systems)
+    add_checked_zips(zips, all_reported, systems)
     for row in json.loads(files["boundary"].read_text(encoding="utf-8")):
         if row["PWSID"] in systems:
             systems[row["PWSID"]]["boundary"] = "modeled" if row["Symbology_Field"] == "Modeled" else "sourced"
