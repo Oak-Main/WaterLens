@@ -161,6 +161,8 @@ try {
     ["TX2270001", "Austin", "epa.gov/ccr"],
     ["MS0250008", "Jackson", "epa.gov/ccr"],
     ["MI0002360", "Village of Forestville", "epa.gov/ccr"],
+    ["CA1910067", "Los Angeles-City, Dept. of Water", "epa.gov/ccr"],
+    ["WY5680122", "USAF F.E. Warren AFB", "epa.gov/ccr"],
   ]) {
     const path = "/pws/" + pwsid;
     const { html } = await getHtml(path);

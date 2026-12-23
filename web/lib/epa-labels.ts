@@ -69,10 +69,11 @@ const LOWER = new Set(["and", "at", "for", "in", "of", "on", "the"]);
 // Shortened words without a vowel. Other words without one are read as initials.
 const SHORTENED = new Set([
   "ST", "MT", "FT", "RD", "DR", "LN", "PK", "MTN", "HTS", "SPGS", "TWP", "CTR", "HWY", "BLVD", "WTR", "LTD", "JCT",
-  "PLT", "BLDG", "SCH",
+  "PLT", "BLDG", "SCH", "BD", "LK", "MFG", "PT", "RT", "SVC", "WKS",
 ]);
 const UPPER = new Set([
-  "ACUED", "AFB", "AWWA", "COA", "CSA", "CSD", "DWID", "EPCOR", "HOA", "II", "III", "IV", "LLC", "LLP", "MDWCA",
+  "ACUED", "AFB", "AWWA", "COA", "CSA", "CSD", "DWID", "EPCOR", "HOA", "II", "III", "IV", "LLC", "LLP", "MCAS",
+  "MCI", "MCMA", "MCTI", "MCWA", "MDWCA",
   "MHC", "MHP", "MUA", "MUD", "MWA", "MWC", "NAS", "NE", "NW", "POA", "PSD", "PUD", "PWA", "PWD", "PWS", "PWSD",
   "RV", "RWA", "RWD", "RWS", "SE", "SUD", "SW", "US", "USA", "USAF", "USMC", "UT", "WA", "WC", "WCID", "WD", "WID",
   "WS", "WSA", "WSC", "WSD", "WTP", "WUA",
@@ -82,9 +83,12 @@ const UPPER = new Set([
 export function displayName(stored: string): string {
   if (stored !== stored.toUpperCase()) return stored;
   const name = stored.replace(/^([^,]+?),? ((?:CHARTER )?(?:CITY|TOWN|VILLAGE|BOROUGH|TOWNSHIP|COUNTY) OF)$/, "$2 $1");
-  return name.replace(/[A-Z0-9.'&]+/g, (word, offset: number) => {
-    if (UPPER.has(word) || /[0-9.&]/.test(word) || (!/[AEIOUY]/.test(word) && !SHORTENED.has(word))) return word;
+  // A period ends a word, so "DEPT." and "ST." read as words and "F.E." stays as initials.
+  return name.replace(/[A-Z0-9'&]+/g, (word, offset: number) => {
+    if (/^\d+(?:ST|ND|RD|TH)$/.test(word)) return word.toLowerCase();
+    if (UPPER.has(word) || /[0-9&]/.test(word) || (!/[AEIOUY]/.test(word) && !SHORTENED.has(word))) return word;
     if (offset > 0 && LOWER.has(word.toLowerCase())) return word.toLowerCase();
+    if (/^(?:O'[A-Z]{3,}|MC[A-Z]{3,})$/.test(word)) return word[0] + word[1].toLowerCase() + word[2] + word.slice(3).toLowerCase();
     return word[0] + word.slice(1).toLowerCase();
   });
 }
