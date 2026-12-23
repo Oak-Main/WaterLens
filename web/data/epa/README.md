@@ -38,6 +38,9 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
   maps nothing in the ZIP code. There, a mapped ZIP code with the same first three digits also
   counts. A PO box ZIP code uses the location of the closest number, and a system with no mapped
   area must be in the right state.
+- **ZIP codes checked by hand:** `CHECKED_ZIPS` in the build script fixes four ZIP codes those rules get wrong, with a
+  source for each. A third item, `true`, marks a system that didn't report the ZIP code to EPA. The build stops if EPA
+  starts mapping one of these ZIP codes or a system closes, so recheck the entry then.
 - **Lead and copper:** 90th percentiles in mg/L for periods ending in the last five years, up to eight. If a period has
   several results, the highest is kept. Dates are monitoring periods, not sample dates.
 - **Copper gap:** every copper result in the window is above 1.3 mg/L. A missing result is not a finding.

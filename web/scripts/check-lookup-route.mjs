@@ -124,10 +124,16 @@ try {
     ["74601", "OK1021202"],
     // Systems reported this ZIP code to EPA that its map does not show there.
     ["80401", "CO0130040"],
+    // Checked by hand: neither system reported its ZIP code to EPA.
+    ["72043", "AR0000269"],
+    ["96729", "HI0000230"],
   ]);
   assert.ok(epaRecord("OK3003602").overmapped);
   assert.ok(zipIndex["74604"].some(([id, residents]) => id === "OK1021202" && residents === null), "74604 lists its city supplier");
   assert.ok(zipIndex["80401"].some(([, residents]) => residents === null), "80401 lists self-reported suppliers");
+  assert.deepEqual(["55554", "58564", "72043", "96729"].map((zip) => zipIndex[zip]), [
+    [["MN1100019", null]], [["ND4501434", null]], [["AR0000269", null, true], ["AR0000264", null]], [["HI0000230", null, true]],
+  ], "ZIP codes checked by hand");
   assert.ok(!Object.entries(zipIndex).some(([zip, items]) => !zip.startsWith("96") && items.some(([id]) => id.startsWith("HI"))), "a Hawaii system is listed outside Hawaii");
 
   async function getHtml(path, expectedStatus = 200, cookie = "") {
@@ -380,6 +386,7 @@ try {
     checkRecords(html, pwsid);
     assert.match(html, /Possible supplier for ZIP code/);
     assert.match(html, /a ZIP code can’t confirm who supplies your address/);
+    assert.equal(html.includes("We matched it using information published by the supplier or its state."), zipIndex[zip][0][2] === true);
     for (const [id] of zipIndex[zip].length > 1 ? zipIndex[zip] : []) assert.ok(html.includes(`href="/pws/${id}"`), id);
     assert.doesNotMatch(html, forbidden);
     assert.doesNotMatch(html, /EPA ECHO|% confidence|filters certified for your|supplying water system/i);
@@ -387,7 +394,7 @@ try {
 
   function checkPayload(report, zip) {
     const expected = zipIndex[zip] ?? [];
-    assert.deepEqual(report.candidates.map((c) => [c.pwsid, c.residents_in_zip]), expected);
+    assert.deepEqual(report.candidates.map((c) => [c.pwsid, c.residents_in_zip, ...(c.matched_by_hand ? [true] : [])]), expected);
     assert.equal(report.utility?.pwsid ?? null, expected[0]?.[0] ?? null);
     assert.deepEqual(report.records, expected.length ? epaRecord(expected[0][0]) : null);
     assert.equal(report.meta.resolution, expected.length ? "ZIP_REGISTRY" : "NONE");

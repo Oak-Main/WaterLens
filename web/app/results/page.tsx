@@ -27,7 +27,9 @@ function Candidates({ items }: { items: ZipCandidate[] }) {
             {system.name} · {system.pwsid}
           </Link>
           <span className="mt-0.5 block text-sm text-ink-600 dark:text-ink-300">
-            {system.residents_in_zip == null
+            {system.matched_by_hand
+              ? "Information published by the supplier or its state shows it serves this community. EPA’s files don’t link it to this ZIP code."
+              : system.residents_in_zip == null
               ? "This system told EPA it serves this ZIP code, but EPA’s map doesn’t show it here."
               : system.overmapped
                 ? `EPA’s map gives this system far more residents than the ${(system.population_served ?? 0).toLocaleString("en-US")} it serves, so its area is probably drawn too large.`
@@ -94,6 +96,8 @@ export default async function ResultsPage() {
     ? `${several ? `EPA’s records link ${candidates.length} systems to this area. ` : ""}EPA’s map gives this one far more residents than the ${(utility.population_served ?? 0).toLocaleString("en-US")} it serves, so another system or a private well may supply your address.`
     : mapped.overmapped
     ? `EPA’s records link ${candidates.length} systems to this area. EPA’s map puts ${mapped.name} first, but gives it far more residents than it serves. This one is our best match, but check the others below.`
+    : utility.matched_by_hand
+    ? "EPA’s files don’t link this system to the ZIP code. We matched it using information published by the supplier or its state."
     : residents == null
     ? "EPA maps no service area here, but this system reported serving the ZIP code in an EPA survey."
     : several

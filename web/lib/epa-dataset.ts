@@ -98,23 +98,25 @@ export function allSystems(): Promise<DirectoryRow[]> {
   return directory;
 }
 
-let zipIndex: Promise<Record<string, [string, number | null][]>> | null = null;
+type ZipMatch = [pwsid: string, residents: number | null, checked?: true];
+let zipIndex: Promise<Record<string, ZipMatch[]>> | null = null;
 
 /**
  * Active community water systems for a ZIP code, most likely supplier first: by
  * mapped residents, scaled down for systems marked `overmapped`.
  * `residents` is null when EPA does not map the system there and the match comes
- * from the ZIP codes that systems reported for EPA's UCMR 5 survey.
+ * from the ZIP codes that systems reported for EPA's UCMR 5 survey, or, when
+ * `checked` is true, from the supplier's or state's own published information.
  */
-export async function systemsForZip(zip: string): Promise<{ system: SystemRecord; residents: number | null }[]> {
-  zipIndex ??= readGzip<Record<string, [string, number | null][]>>("zips.json.gz").catch((error) => {
+export async function systemsForZip(zip: string): Promise<{ system: SystemRecord; residents: number | null; checked: boolean }[]> {
+  zipIndex ??= readGzip<Record<string, ZipMatch[]>>("zips.json.gz").catch((error) => {
     zipIndex = null;
     throw error;
   });
   const index = await zipIndex;
   const pairs = Object.hasOwn(index, zip) ? index[zip] : [];
   const found = await Promise.all(
-    pairs.map(async ([pwsid, residents]) => ({ system: await findSystem(pwsid), residents }))
+    pairs.map(async ([pwsid, residents, checked]) => ({ system: await findSystem(pwsid), residents, checked: checked ?? false }))
   );
-  return found.filter((item): item is { system: SystemRecord; residents: number | null } => item.system !== null);
+  return found.filter((item): item is { system: SystemRecord; residents: number | null; checked: boolean } => item.system !== null);
 }

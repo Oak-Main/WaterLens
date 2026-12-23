@@ -8,6 +8,8 @@ import type { DwellingType, WaterSystem } from "./types";
 export interface ZipCandidate extends WaterSystem {
   /** 2020 residents of the ZIP area inside EPA's mapped service area. Null when EPA does not map the system there. */
   residents_in_zip: number | null;
+  /** EPA's files don't link the system to this ZIP code. The supplier's or state's own information does. */
+  matched_by_hand: boolean;
   /** "modeled" means EPA estimated the boundary. Null when EPA maps no boundary. */
   boundary: "modeled" | "sourced" | null;
   /** EPA's map gives this system far more residents than it serves, so its area is probably too large. */
@@ -55,7 +57,7 @@ export async function runLookup(address: string, dwelling: DwellingType = "UNKNO
     }
   }
 
-  const candidates = found.map(({ system, residents }): ZipCandidate => ({
+  const candidates = found.map(({ system, residents, checked }): ZipCandidate => ({
     pwsid: system.id,
     name: displayName(system.name),
     state: system.state ?? null,
@@ -64,6 +66,7 @@ export async function runLookup(address: string, dwelling: DwellingType = "UNKNO
     pws_type: "Community water system",
     primary_source: system.source ?? null,
     residents_in_zip: residents,
+    matched_by_hand: checked,
     boundary: system.boundary ?? null,
     overmapped: system.overmapped ?? false,
     record_url: `${SITE_URL}/pws/${system.id}`,
