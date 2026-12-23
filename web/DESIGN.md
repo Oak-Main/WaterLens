@@ -74,7 +74,7 @@ every `dark:` utility stayed inert.
   parallax gimmicks.
 - **Iconography:** thin line icons only, inline SVG (no icon font, no CDN).
 - **Graphics:** self-contained inline SVG or CSS only. No remote images, no
-  chart libraries. `HeroPlate`, `Sparkline` and
+  chart libraries. `HeroPlate` and
   `WaveDivider` are the established vocabulary.
 
 ## Accessibility contract (WCAG 2.2 AA)
