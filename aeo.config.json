@@ -42,6 +42,20 @@
       ]
     }
   ],
+  "mirror_only_pages": [
+    {
+      "id": "methodology",
+      "path": "/methodology",
+      "file": "methodology.html",
+      "title": "How the water system lookup works"
+    },
+    {
+      "id": "pws",
+      "path": "/pws",
+      "file": "pws.html",
+      "title": "Water systems"
+    }
+  ],
   "canonical_facts": [
     {
       "id": "epa-lcri-lead-action-level",
