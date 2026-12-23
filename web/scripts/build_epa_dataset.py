@@ -34,6 +34,8 @@ LCR_PERIODS = 8           # lead or copper periods kept per system
 MAX_VIOLATIONS = 25       # health-based violations listed per system
 LEAD_REVIEW = 0.5         # mg/L; results above this are flagged for checking
 LEAD_SPIKE = (0.1, 20)     # mg/L, and times the next highest period; lib/epa-labels.ts has the same rule
+OVERMAPPED_ZIP = 2         # mapped residents in one ZIP area, as a multiple of the people a system serves
+OVERMAPPED_TOTAL = 5       # the same, for all its ZIP areas together
 COPPER_REVIEW = 13.0      # mg/L; ten times the action level
 
 SAB_LAYER = "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0"
@@ -318,6 +320,40 @@ def read_zip_map(blocks, zcta, ids):
     return result, {"mappedZips": len(result), "zctas": len(set(zone.values())), "inactiveBoundaries": len(inactive)}
 
 
+def rank_zips(zips, reported, systems):
+    """Rank each ZIP code's systems by likely residents, not by EPA's map alone.
+
+    Some mapped areas hold far more residents than the system serves: a rural district drawn over the
+    city it surrounds, or a wholesaler drawn over its customers. Those systems are marked `overmapped`,
+    and their residents are scaled down to the population served, for ranking only. Where the map's
+    largest system is one of them, systems that reported the ZIP code to EPA but are not mapped there
+    are added after the first match.
+    """
+    total, largest = collections.Counter(), collections.Counter()
+    for items in zips.values():
+        for pwsid, people in items:
+            total[pwsid] += people
+            largest[pwsid] = max(largest[pwsid], people)
+    over = {p for p in total if largest[p] > OVERMAPPED_ZIP * systems[p]["population"]
+            or total[p] > OVERMAPPED_TOTAL * systems[p]["population"]}
+    for pwsid in over:
+        systems[pwsid]["overmapped"] = True
+
+    def likely(item):
+        pwsid, people = item
+        return people * systems[pwsid]["population"] / total[pwsid] if pwsid in over else people
+    changed = 0
+    for code, items in zips.items():
+        first = items[0][0]
+        items.sort(key=likely, reverse=True)  # stable, so ties keep the map's order
+        changed += items[0][0] != first
+        if first in over:
+            listed = {p for p, _ in items}
+            extra = [p for p in reported.get(code, ()) if p in systems and p not in listed]
+            items[1:1] = [[p, None] for p in sorted(extra, key=lambda p: (-systems[p]["population"], p))]
+    return {"overmapped": len(over), "rerankedZips": changed}
+
+
 def add_reported_zips(zips, reported, systems):
     """ZIP codes with no mapped area (PO boxes, for example) use the ZIP list EPA collected for UCMR 5."""
     added = 0
@@ -391,6 +427,7 @@ def main():
     for records in (lead_records, violation_records, pfas_records):
         for pwsid, fields in records.items():
             systems[pwsid].update(fields)
+    coverage.update(rank_zips(zips, reported, systems))
     coverage["reportedZips"] = add_reported_zips(zips, reported, systems)
     for row in json.loads(files["boundary"].read_text(encoding="utf-8")):
         if row["PWSID"] in systems:

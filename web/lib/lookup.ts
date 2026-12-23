@@ -6,16 +6,18 @@ import { SITE_URL } from "./site";
 import type { DwellingType, WaterSystem } from "./types";
 
 export interface ZipCandidate extends WaterSystem {
-  /** 2020 residents of the ZIP area inside EPA's mapped service area. Null when EPA maps none. */
+  /** 2020 residents of the ZIP area inside EPA's mapped service area. Null when EPA does not map the system there. */
   residents_in_zip: number | null;
   /** "modeled" means EPA estimated the boundary. Null when EPA maps no boundary. */
   boundary: "modeled" | "sourced" | null;
+  /** EPA's map gives this system far more residents than it serves, so its area is probably too large. */
+  overmapped: boolean;
   record_url: string;
 }
 
 export interface ZipLookup {
   query: { address: string; dwelling_type: DwellingType };
-  /** The candidate with the most mapped residents. A ZIP match does not confirm service. */
+  /** The most likely candidate; see `systemsForZip`. A ZIP match does not confirm service. */
   utility: ZipCandidate | null;
   candidates: ZipCandidate[];
   /** EPA's records for `utility`: lead and copper, violations and PFAS survey results. */
@@ -63,6 +65,7 @@ export async function runLookup(address: string, dwelling: DwellingType = "UNKNO
     primary_source: system.source ?? null,
     residents_in_zip: residents,
     boundary: system.boundary ?? null,
+    overmapped: system.overmapped ?? false,
     record_url: `${SITE_URL}/pws/${system.id}`,
   }));
 

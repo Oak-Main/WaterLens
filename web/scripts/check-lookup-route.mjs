@@ -120,7 +120,11 @@ try {
   const reports = new Map([
     ["07102", "NJ0714001"],
     ["48503", "MI0002310"],
+    // EPA's map draws a 1,000-person rural district over most of this city.
+    ["74601", "OK1021202"],
   ]);
+  assert.ok(epaRecord("OK3003602").overmapped);
+  assert.ok(zipIndex["74604"].some(([id, residents]) => id === "OK1021202" && residents === null), "74604 lists its city supplier");
 
   async function getHtml(path, expectedStatus = 200, cookie = "") {
     const response = await fetch(origin + path, {

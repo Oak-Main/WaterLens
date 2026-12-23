@@ -144,7 +144,7 @@ export default function MethodologyPage() {
 
                 <Prose className="mt-6">
                   <p>
-                    Our form sends only a five-digit ZIP code. EPA’s map gives a service area for {EPA_DATA.counts.withBoundary.toLocaleString("en-US")} of {EPA_DATA.counts.systems.toLocaleString("en-US")} active community water systems. For each ZIP area, we count the 2020 census residents inside each system’s service area and list the largest first.
+                    Our form sends only a five-digit ZIP code. EPA’s map gives a service area for {EPA_DATA.counts.withBoundary.toLocaleString("en-US")} of {EPA_DATA.counts.systems.toLocaleString("en-US")} active community water systems. For each ZIP area, we count the 2020 census residents inside each system’s service area and list the largest first. Some areas on the map hold far more residents than the system serves. We rank those systems by the number of people they serve instead, say so in the results, and add any systems that told EPA they serve the ZIP code.
                   </p>
                   <p>
                     The match is a starting point. EPA estimated some boundaries, and they can differ from the real ones. The Census Bureau’s ZIP areas are close to postal ZIP codes but not identical. Where the map has no match, we use the ZIP codes that systems reported to EPA’s PFAS survey. Some ZIP codes have no match at all.

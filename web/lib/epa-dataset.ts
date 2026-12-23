@@ -33,6 +33,8 @@ export interface SystemRecord {
   sellers?: [string, string][];
   /** How EPA got the service-area boundary. Missing when EPA maps no boundary. */
   boundary?: "modeled" | "sourced";
+  /** EPA's map gives this system far more residents than it serves, so its area is probably too large. */
+  overmapped?: true;
   lead?: LeadCopperPeriod[];
   copper?: LeadCopperPeriod[];
   health?: { total: number; open: number; items: HealthViolation[] };
@@ -99,8 +101,9 @@ export function allSystems(): Promise<DirectoryRow[]> {
 let zipIndex: Promise<Record<string, [string, number | null][]>> | null = null;
 
 /**
- * Active community water systems for a ZIP code, largest share of residents first.
- * `residents` is null when EPA maps no service area there and the match comes
+ * Active community water systems for a ZIP code, most likely supplier first: by
+ * mapped residents, scaled down for systems marked `overmapped`.
+ * `residents` is null when EPA does not map the system there and the match comes
  * from the ZIP codes that systems reported for EPA's UCMR 5 survey.
  */
 export async function systemsForZip(zip: string): Promise<{ system: SystemRecord; residents: number | null }[]> {
