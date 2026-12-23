@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -94,7 +93,8 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
     article = soup.find("article") or soup.find("main") or soup.body or soup
     full_text = normalize_ws(article.get_text(" ", strip=True))
     m_updated = LAST_UPDATED_PATTERN.search(full_text)
-    last_updated = m_updated.group(1) if m_updated else date.today().isoformat()
+    # A page without a visible stamp gets no date: the build date is not a content date.
+    last_updated = m_updated.group(1) if m_updated else None
 
     article_id = article.get("id") if hasattr(article, "get") else None
     article_id = article_id or slug_from_route(route)
@@ -170,9 +170,10 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
         f'canonical_url: "{canonical_url}"',
         f'route: "{route}"',
         f'article_id: "{article_id}"',
-        f'last_updated: "{last_updated}"',
-        f'content_sha256: "{passage_sha256}"',
     ]
+    if last_updated:
+        frontmatter.append(f'last_updated: "{last_updated}"')
+    frontmatter.append(f'content_sha256: "{passage_sha256}"')
     if safe_desc:
         frontmatter.append(f'description: "{safe_desc}"')
     frontmatter.append("---")
@@ -193,6 +194,9 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
 def discover_html_files(dist_dir: Path, config: dict) -> list[tuple[Path, str, str]]:
     """Return list of (html_path, route, fallback_title)."""
     pages = config.get("pages")
+    # mirror_only_pages get a Markdown copy without the article template that the linter requires of pages.
+    if isinstance(pages, list) and pages:
+        pages = pages + config.get("mirror_only_pages", [])
     results: list[tuple[Path, str, str]] = []
     if isinstance(pages, list) and pages:
         for page in pages:
@@ -217,6 +221,8 @@ def discover_html_files(dist_dir: Path, config: dict) -> list[tuple[Path, str, s
                 if cand.is_file():
                     results.append((cand.resolve(), route, title))
                     break
+            else:
+                raise ValueError(f"No built HTML for configured page {route}")
         if results:
             return results
 
