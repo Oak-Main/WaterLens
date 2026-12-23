@@ -57,7 +57,7 @@ function SkeletonPanel({
   );
 }
 
-/** Mirrors one ContaminantMatrix card: title row, scale, provenance grid. */
+/** One placeholder card: title row, scale, provenance grid. */
 function SkeletonContaminantCard() {
   return (
     <SkeletonPanel>
