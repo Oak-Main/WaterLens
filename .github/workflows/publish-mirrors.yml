@@ -1,0 +1,99 @@
+name: Publish Markdown mirrors
+
+# master-aeo-edge-worker sits in front of taptoglass.com and answers /*.md and
+# /llms.txt from the shared Cloudflare KV namespace AEO_MD_KV. Vercel deploys every
+# push to main but never writes that namespace, so the Markdown stayed on old text
+# after each release. This workflow waits for the Vercel production deploy, publishes
+# this commit's mirrors and fails if a live copy still differs.
+#
+# Needs the repository secret AEO_KV_API_TOKEN: a Cloudflare API token with
+# Account > Workers KV Storage > Edit and nothing else.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+# One run at a time, so an older commit can never overwrite a newer one.
+concurrency:
+  group: publish-mirrors
+  cancel-in-progress: false
+
+env:
+  # Shared by about 70 hostnames. Only taptoglass.com/ keys may be written.
+  AEO_MD_KV_ID: acdfe3e449874e9482758b647bac0559
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the KV token is set
+        env:
+          TOKEN: ${{ secrets.AEO_KV_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Repository secret AEO_KV_API_TOKEN is not set, so the Markdown mirrors were not published. The site itself still deploys."
+            exit 1
+          fi
+
+      - name: Build the site
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Compile Markdown mirrors
+        run: |
+          python -m pip install --quiet beautifulsoup4 httpx
+          python scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir web/.next/server/app
+          mv web/.next/server/app/_aeo_kv/kv_upload.json "$RUNNER_TEMP/kv_upload.json"
+          node scripts/md-mirrors-kv.mjs check taptoglass.com "$RUNNER_TEMP/kv_upload.json"
+
+      - name: Wait for Vercel to deploy this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 90); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=Production&per_page=1" --jq '.[0].id // empty') || id=""
+            state=pending
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" \
+                --jq '[.[].state] | if index("success") then "success" elif index("failure") or index("error") then "failure" else "pending" end') || state=pending
+            fi
+            case "$state" in
+              success) echo "Vercel deployed $GITHUB_SHA"; exit 0 ;;
+              failure) echo "::error::The Vercel production deploy failed. The mirrors were not published."; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Vercel did not finish a production deploy within 30 minutes. The mirrors were not published."
+          exit 1
+
+      - name: Publish Markdown mirrors to KV
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AEO_KV_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 820e7cee61fccc60d14c8e20bc686942
+        working-directory: ${{ runner.temp }}
+        run: npx --yes wrangler@4.158.0 kv bulk put kv_upload.json --namespace-id "$AEO_MD_KV_ID" --remote
+
+      - name: Verify live Markdown matches this commit
+        run: node scripts/md-mirrors-kv.mjs verify taptoglass.com "$RUNNER_TEMP/kv_upload.json"
