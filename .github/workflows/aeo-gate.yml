@@ -47,6 +47,7 @@ jobs:
 
       - name: Compile CITABLE Markdown Mirrors & kv_upload.json
         run: |
+          python scripts/test_compile_md_mirrors.py
           python scripts/compile_md_mirrors.py \
             --config aeo.config.json \
             --dist-dir web/.next/server/app
