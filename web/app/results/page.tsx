@@ -28,7 +28,7 @@ function Candidates({ items }: { items: ZipCandidate[] }) {
           </Link>
           <span className="mt-0.5 block text-sm text-ink-600 dark:text-ink-300">
             {system.residents_in_zip == null
-              ? "The system reported serving this ZIP code."
+              ? "This system told EPA it serves this ZIP code, but EPA’s map doesn’t show it here."
               : system.overmapped
                 ? `EPA’s map gives this system far more residents than the ${(system.population_served ?? 0).toLocaleString("en-US")} it serves, so its area is probably drawn too large.`
                 : `Mapped service area covers about ${system.residents_in_zip.toLocaleString("en-US")} residents here.`}
@@ -88,6 +88,8 @@ export default async function ResultsPage() {
   const residents = utility.residents_in_zip;
   // The system EPA's map puts first here. If its area is too large, the map can't settle the match.
   const mapped = candidates.reduce((a, b) => ((b.residents_in_zip ?? -1) > (a.residents_in_zip ?? -1) ? b : a));
+  // Some systems told EPA they serve this ZIP code, but its map does not show them here.
+  const unmapped = candidates.some((system) => system.residents_in_zip == null);
   const basis = utility.overmapped
     ? `${several ? `EPA’s records link ${candidates.length} systems to this area. ` : ""}EPA’s map gives this one far more residents than the ${(utility.population_served ?? 0).toLocaleString("en-US")} it serves, so another system or a private well may supply your address.`
     : mapped.overmapped
@@ -95,7 +97,7 @@ export default async function ResultsPage() {
     : residents == null
     ? "EPA maps no service area here, but this system reported serving the ZIP code in an EPA survey."
     : several
-      ? `EPA’s map places ${candidates.length} systems in this area. This one covers the most residents, about ${residents.toLocaleString("en-US")}.`
+      ? `${unmapped ? `EPA’s records link ${candidates.length} systems to this area` : `EPA’s map places ${candidates.length} systems in this area`}. This one covers the most residents, about ${residents.toLocaleString("en-US")}.`
       : "This is the only community water system that EPA’s map places in this area.";
 
   return (

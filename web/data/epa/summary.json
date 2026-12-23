@@ -5,13 +5,15 @@
  "violationsFrom": "2021-10-01",
  "counts": {
   "systems": 49342,
-  "zips": 32011,
+  "zips": 31980,
   "mappedZips": 29479,
   "zctas": 33791,
   "inactiveBoundaries": 604,
+  "farReports": 1082,
   "overmapped": 3797,
   "rerankedZips": 429,
-  "reportedZips": 2532,
+  "zipsWithUnmapped": 3496,
+  "reportedZips": 2501,
   "withLead": 44291,
   "withPfas": 9952,
   "withHealthViolations": 10665,
@@ -434,6 +436,13 @@
    "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt",
    "bytes": 1057697144,
    "sha256": "7f077624d252fc1cc5a2d1100be07cfe038ffc152bfe193561d068b4def6bbbf"
+  },
+  {
+   "id": "points",
+   "title": "Census Bureau 2020 ZCTA gazetteer",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_zcta_national.zip",
+   "bytes": 998037,
+   "sha256": "335402fb16b41303a3760f8956d2af005bbd6919b8dc6f4a96048af0005957a6"
   },
   {
    "id": "boundary",

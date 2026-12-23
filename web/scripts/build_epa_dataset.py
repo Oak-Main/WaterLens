@@ -12,6 +12,7 @@ Facility contacts, emails, phone numbers and mailing addresses in EPA's files
 are never copied. See data/epa/README.md for definitions and limits.
 """
 import argparse
+import bisect
 import collections
 from concurrent.futures import ProcessPoolExecutor
 import csv
@@ -36,6 +37,8 @@ LEAD_REVIEW = 0.5         # mg/L; results above this are flagged for checking
 LEAD_SPIKE = (0.1, 20)     # mg/L, and times the next highest period; lib/epa-labels.ts has the same rule
 OVERMAPPED_ZIP = 2         # mapped residents in one ZIP area, as a multiple of the people a system serves
 OVERMAPPED_TOTAL = 5       # the same, for all its ZIP areas together
+REPORT_KM = 30             # how far a self-reported ZIP area may be from the system's mapped ZIP areas
+REPORT_KM_ONLY = 125       # the same, in the system's state, where EPA maps no system in the ZIP code
 COPPER_REVIEW = 13.0      # mg/L; ten times the action level
 
 SAB_LAYER = "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0"
@@ -48,6 +51,8 @@ SOURCES = {
                "EPA community water system service areas, census block table 3.0"),
     "zcta": ("zcta_block.txt", "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt",
              "Census Bureau 2020 ZCTA to block relationship file"),
+    "points": ("zcta_points.zip", "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_zcta_national.zip",
+               "Census Bureau 2020 ZCTA gazetteer"),
     "boundary": ("boundary.json", SAB_LAYER, "EPA community water system service areas, boundary source labels"),
 }
 # EPA's April 2024 PFAS limits in ng/L (40 CFR 141.61(c)(2)) and the significant digits EPA compares at.
@@ -320,14 +325,67 @@ def read_zip_map(blocks, zcta, ids):
     return result, {"mappedZips": len(result), "zctas": len(set(zone.values())), "inactiveBoundaries": len(inactive)}
 
 
+def read_points(path):
+    """{ZIP area: (latitude, longitude)} in radians."""
+    archive = zipfile.ZipFile(path)
+    lines = archive.read(archive.namelist()[0]).decode("utf-8").splitlines()[1:]
+    return {p[0].strip(): (math.radians(float(p[5])), math.radians(float(p[6]))) for p in (line.split("\t") for line in lines) if len(p) > 6}
+
+
+def km_between(a, b):
+    h = math.sin((a[0] - b[0]) / 2) ** 2 + math.cos(a[0]) * math.cos(b[0]) * math.sin((a[1] - b[1]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def near_reports(reported, zips, points, systems):
+    """Keep the ZIP codes that systems reported for UCMR 5 only where they could be served.
+
+    Some lists hold customers' mailing addresses: a Hawaii system reported Manhattan. A system mapped
+    elsewhere must be mapped nearby. Where EPA maps nothing, a mapped ZIP code with the same first three
+    digits also counts. A ZIP code without a point, such as a PO box, uses the point of the closest number.
+    A system with no map must be in a state mapped in that three-digit ZIP area.
+    """
+    mapped, states = collections.defaultdict(list), collections.defaultdict(set)
+    for code, items in zips.items():
+        for pwsid, _ in items:
+            mapped[pwsid].append(code)
+            if systems[pwsid].get("state"):
+                states[code[:3]].add(systems[pwsid]["state"])
+
+    numbered = sorted(points, key=int)
+    every = set().union(*states.values())
+
+    def point(code):
+        at = bisect.bisect_left(numbered, int(code), key=int)
+        return points[min(numbered[max(at - 1, 0):at + 1], key=lambda other: abs(int(other) - int(code)))]
+
+    def near(code, pwsid):
+        if len(code) != 5 or not code.isdigit():
+            return False
+        state, known = systems[pwsid].get("state"), states.get(code[:3])
+        # Some territories have no mapped systems, so there is nothing to compare with.
+        in_state = not state or not known or state in known or state not in every
+        if pwsid not in mapped:
+            return in_state
+        only = code not in zips and in_state
+        if only and any(other[:3] == code[:3] for other in mapped[pwsid]):
+            return True  # Census points for PO boxes and very large ZIP areas can be far off
+        limit, here = REPORT_KM_ONLY if only else REPORT_KM, points.get(code) or point(code)
+        return any(other in points and km_between(here, points[other]) <= limit for other in mapped[pwsid])
+    kept = {code: {p for p in found if p in systems and near(code, p)} for code, found in reported.items()}
+    dropped = sum(sum(p in systems for p in found) - len(kept[code]) for code, found in reported.items())
+    return kept, {"farReports": dropped}
+
+
 def rank_zips(zips, reported, systems):
     """Rank each ZIP code's systems by likely residents, not by EPA's map alone.
 
     Some mapped areas hold far more residents than the system serves: a rural district drawn over the
     city it surrounds, or a wholesaler drawn over its customers. Those systems are marked `overmapped`,
-    and their residents are scaled down to the population served, for ranking only. Where the map's
-    largest system is one of them, systems that reported the ZIP code to EPA but are not mapped there
-    are added after the first match.
+    and their residents are scaled down to the population served, for ranking only.
+
+    Systems that reported the ZIP code to EPA but are not mapped there are added after the mapped ones,
+    or right after the first match where the map's largest system is `overmapped`.
     """
     total, largest = collections.Counter(), collections.Counter()
     for items in zips.values():
@@ -342,16 +400,17 @@ def rank_zips(zips, reported, systems):
     def likely(item):
         pwsid, people = item
         return people * systems[pwsid]["population"] / total[pwsid] if pwsid in over else people
-    changed = 0
+    changed = added = 0
     for code, items in zips.items():
         first = items[0][0]
         items.sort(key=likely, reverse=True)  # stable, so ties keep the map's order
         changed += items[0][0] != first
-        if first in over:
-            listed = {p for p, _ in items}
-            extra = [p for p in reported.get(code, ()) if p in systems and p not in listed]
-            items[1:1] = [[p, None] for p in sorted(extra, key=lambda p: (-systems[p]["population"], p))]
-    return {"overmapped": len(over), "rerankedZips": changed}
+        listed = {p for p, _ in items}
+        extra = [p for p in reported.get(code, ()) if p in systems and p not in listed]
+        at = 1 if first in over else len(items)
+        items[at:at] = [[p, None] for p in sorted(extra, key=lambda p: (-systems[p]["population"], p))]
+        added += bool(extra)
+    return {"overmapped": len(over), "rerankedZips": changed, "zipsWithUnmapped": added}
 
 
 def add_reported_zips(zips, reported, systems):
@@ -427,6 +486,8 @@ def main():
     for records in (lead_records, violation_records, pfas_records):
         for pwsid, fields in records.items():
             systems[pwsid].update(fields)
+    reported, far = near_reports(reported, zips, read_points(files["points"]), systems)
+    coverage.update(far)
     coverage.update(rank_zips(zips, reported, systems))
     coverage["reportedZips"] = add_reported_zips(zips, reported, systems)
     for row in json.loads(files["boundary"].read_text(encoding="utf-8")):

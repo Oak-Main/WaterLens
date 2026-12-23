@@ -122,9 +122,13 @@ try {
     ["48503", "MI0002310"],
     // EPA's map draws a 1,000-person rural district over most of this city.
     ["74601", "OK1021202"],
+    // Systems reported this ZIP code to EPA that its map does not show there.
+    ["80401", "CO0130040"],
   ]);
   assert.ok(epaRecord("OK3003602").overmapped);
   assert.ok(zipIndex["74604"].some(([id, residents]) => id === "OK1021202" && residents === null), "74604 lists its city supplier");
+  assert.ok(zipIndex["80401"].some(([, residents]) => residents === null), "80401 lists self-reported suppliers");
+  assert.ok(!Object.entries(zipIndex).some(([zip, items]) => !zip.startsWith("96") && items.some(([id]) => id.startsWith("HI"))), "a Hawaii system is listed outside Hawaii");
 
   async function getHtml(path, expectedStatus = 200, cookie = "") {
     const response = await fetch(origin + path, {
