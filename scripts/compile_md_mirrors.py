@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 try:
     from bs4 import BeautifulSoup, Tag
@@ -25,6 +25,28 @@ LAST_UPDATED_PATTERN = re.compile(r"Last updated:\s*(\d{4}-\d{2}-\d{2})", re.IGN
 
 def normalize_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
+
+
+def inline_links(root, base_url: str) -> None:
+    """Rewrite each <a> under root as [text](absolute URL) so its address survives text extraction."""
+    for a in root.find_all("a", href=True):
+        href = a["href"].strip()
+        url = urljoin(base_url, href)
+        if href.startswith("#") or not url.startswith(("https://", "http://")) or a.find_parent(["nav", "footer"]):
+            continue
+        # A linked card keeps its own blocks, so the link goes on its heading.
+        label = a.find(["h2", "h3", "h4", "p"]) or a
+        for hidden in label.find_all(attrs={"aria-hidden": "true"}):
+            hidden.decompose()
+        text = normalize_ws(label.get_text(" ", strip=True)).rstrip("→ ") or normalize_ws(a.get("aria-label", ""))
+        if text:
+            text = re.sub(r"([\[\]])", r"\\\1", text)
+            label.string = f"[{text}]({url.replace('(', '%28').replace(')', '%29')})"
+
+
+def block_text(node) -> str:
+    """Text of a block whose links are already Markdown, without a gap before closing punctuation."""
+    return re.sub(r"(\]\([^)\s]+\)) (?=[.,;:!?)])", r"\1", normalize_ws(node.get_text(" ", strip=True)))
 
 
 def route_from_html_path(dist_dir: Path, html_path: Path) -> str:
@@ -62,7 +84,7 @@ def render_table_markdown(table_tag) -> list[str]:
     rows = table_tag.find_all("tr")
     matrix: list[list[str]] = []
     for tr in rows:
-        cells = [normalize_ws(c.get_text(" ", strip=True)).replace("|", "\\|") for c in tr.find_all(["th", "td"])]
+        cells = [block_text(c).replace("|", "\\|") for c in tr.find_all(["th", "td"])]
         if cells:
             matrix.append(cells)
     if not matrix:
@@ -99,6 +121,7 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
     article_id = article.get("id") if hasattr(article, "get") else None
     article_id = article_id or slug_from_route(route)
 
+    inline_links(article, canonical_url)
     body_lines: list[str] = []
     seen_tables: set[int] = set()
 
@@ -113,13 +136,13 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
 
         if name in {"h1", "h2", "h3", "h4"}:
             level = int(name[1])
-            txt = normalize_ws(node.get_text(" ", strip=True))
+            txt = block_text(node)
             if txt:
                 body_lines.append(f"{'#' * level} {txt}")
                 body_lines.append("")
             return
-        if name == "p":
-            txt = normalize_ws(node.get_text(" ", strip=True))
+        if name == "p" or (name == "a" and not node.find(["h2", "h3", "h4", "p"])):
+            txt = block_text(node)
             if txt:
                 body_lines.append(txt)
                 body_lines.append("")
@@ -127,16 +150,9 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
         if name in {"ul", "ol"}:
             for idx, li in enumerate(node.find_all("li", recursive=False), start=1):
                 prefix = f"{idx}." if name == "ol" else "-"
-                parts = []
-                txt = normalize_ws(li.get_text(" ", strip=True))
-                links = [a.get("href") for a in li.find_all("a", href=True) if str(a.get("href", "")).startswith("https://")]
+                txt = block_text(li)
                 if txt:
-                    if links and links[0] not in txt:
-                        parts.append(f"{txt} ({links[0]})")
-                    else:
-                        parts.append(txt)
-                if parts:
-                    body_lines.append(f"{prefix} {' '.join(parts)}")
+                    body_lines.append(f"{prefix} {txt}")
             body_lines.append("")
             return
         if name == "table":
