@@ -43,10 +43,17 @@ const dataset = new URL("../data/epa/", import.meta.url);
 const readGzip = (name) => JSON.parse(gunzipSync(readFileSync(new URL(name, dataset))).toString("utf8"));
 const summary = JSON.parse(readFileSync(new URL("summary.json", dataset), "utf8"));
 const zipIndex = readGzip("zips.json.gz");
+const directoryRows = readGzip("directory.json.gz");
 function epaRecord(pwsid) {
   let shard = 2166136261;
   for (const character of pwsid) shard = Math.imul(shard ^ character.charCodeAt(0), 16777619) >>> 0;
   return readGzip(`systems/${String(shard % 256).padStart(3, "0")}.json.gz`)[pwsid];
+}
+// The same lookup, keeping each file in memory for checks that read every system.
+const loaded = new Map();
+function epaRecordFast(pwsid) {
+  if (!loaded.size) for (let i = 0; i < 256; i++) for (const s of Object.values(readGzip(`systems/${String(i).padStart(3, "0")}.json.gz`))) loaded.set(s.id, s);
+  return loaded.get(pwsid);
 }
 const ppb = (value) => `${Number((value * 1000).toPrecision(3)).toLocaleString("en-US")} ppb`;
 const plain = (html) => html.replace(/<!-- -->/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
@@ -169,7 +176,10 @@ try {
     assert.ok(html.includes(name), path);
     assert.ok(html.includes(official), path);
     checkRecords(html, pwsid);
-    assert.match(html, /name="robots" content="noindex, follow"/);
+    // Only larger systems with lead and PFAS results may be listed in search engines.
+    const record = epaRecord(pwsid);
+    const listed = record.population > 10_000 && Boolean(record.lead && record.pfas);
+    assert.ok(html.includes(`name="robots" content="${listed ? "index" : "noindex"}, follow"`), path + ": robots");
     assert.ok(html.includes(`rel="canonical" href="${canonicalOrigin}${path}"`), path);
     assert.doesNotMatch(html, /Above federal limit|sampling-chart|Filters certified for these contaminants|Data as of/i, path);
   }
@@ -195,7 +205,60 @@ try {
   assert.ok(directoryMain.includes('href="https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html"'));
   assert.doesNotMatch(directory, /MI0002360|TX0610001|above the federal limit|reported contaminant/i);
   const { html: sitemap } = await getHtml("/sitemap.xml");
-  assert.doesNotMatch(sitemap, /<loc>[^<]*\/pws\/[^<]+<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>[^<]*\/pws\/(?!state\/)[^<]+<\/loc>/);
+  assert.equal([...sitemap.matchAll(/\/pws\/state\/[a-z-]+<\/loc>/g)].length, 56);
+  const { html: robots } = await getHtml("/robots.txt");
+  for (const file of ["/sitemap.xml", "/pws/sitemap.xml"]) assert.ok(robots.includes(`Sitemap: ${canonicalOrigin}${file}`), file);
+
+  // The system sitemap lists exactly the systems whose pages allow indexing.
+  const { html: systemSitemap } = await getHtml("/pws/sitemap.xml");
+  const expectedSystems = directoryRows.map(([id]) => epaRecordFast(id))
+    .filter((s) => s.population > 10_000 && s.lead && s.pfas).map((s) => s.id).sort();
+  assert.ok(expectedSystems.length > 4000);
+  assert.deepEqual([...systemSitemap.matchAll(/<loc>[^<]*\/pws\/([A-Z0-9]{9})<\/loc>/g)].map((m) => m[1]).sort(), expectedSystems);
+
+  // The directory file agrees with the records it is built from.
+  assert.equal(directoryRows.length, summary.counts.systems);
+  for (const [id, name, state, counties, population, lead, below, , open] of directoryRows) {
+    const s = epaRecordFast(id);
+    assert.deepEqual([name, state, counties, population, lead, below, open], [s.name, s.state ?? null, s.counties?.join(", ") ?? null,
+      s.population, s.lead?.[0][2] ?? null, s.lead?.[0][3] ?? false, s.health?.open ?? 0], id);
+  }
+  for (const [slug, code] of [["ohio", "OH"], ["texas", "TX"], ["guam", "GU"], ["puerto-rico", "PR"]]) {
+    const { html } = await getHtml("/pws/state/" + slug);
+    const rows = directoryRows.filter((row) => row[2] === code);
+    const count = (value) => value.toLocaleString("en-US");
+    const text = plain(html);
+    assert.ok(text.includes(`EPA lists ${count(rows.length)} active community water systems here`), slug);
+    assert.ok(text.includes(`>${count(rows.filter((row) => row[5] > 0.015 && row[7] !== 1).length)}<`), slug + ": lead count");
+    assert.ok(text.includes(`>${count(rows.filter((row) => row[8] > 0).length)}<`), slug + ": open violations");
+    assert.ok(text.includes(`>${count(rows.filter((row) => row[9] === true).length)}<`), slug + ": PFAS count");
+    for (const [id] of rows.slice(0, 5)) assert.ok(html.includes(`href="/pws/${id}"`), slug + ": " + id);
+    assert.doesNotMatch(html, /name="robots" content="noindex/);
+    assert.doesNotMatch(text.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " "), /undefined|NaN|>null</);
+  }
+  await getHtml("/pws/state/OH", 404);
+
+  // A lone lead spike is still shown as above the action level, with a caution.
+  const { html: spike } = await getHtml("/pws/OH5703512");
+  assert.match(plain(spike), /470 ppb/);
+  assert.match(plain(spike), /Above the 15 ppb action level/);
+  assert.match(spike, /far above every other result listed for this system/);
+  assert.doesNotMatch(spike.match(/<meta name="description"[^>]*>/)[0], /470/);
+
+  for (const [query, id] of [["dayton public", "OH5703512"], ["OH5703512", "OH5703512"], ["flint michigan", "MI0002310"], ["o'connor", null], ["Newark Water Department", "NJ0714001"]]) {
+    const { html, response } = await getHtml("/pws/search?" + new URLSearchParams({ q: query }));
+    if (id) assert.ok(html.includes(`href="/pws/${id}"`), query);
+    else assert.match(html, /systems? match/);
+    assert.match(html, /name="robots" content="noindex, follow"/);
+    assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+    assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+  }
+  assert.match((await getHtml("/pws/search?q=07102")).html, /looks like a ZIP code/);
+  assert.match((await getHtml("/pws/search?q=zzzzqq")).html, /No active community water system matches/);
+  assert.doesNotMatch((await getHtml("/pws/search?q=" + encodeURIComponent("<script>alert(1)</script>"))).html, /<script>alert\(1\)/);
+  await getHtml("/pws/search");
+  console.log("PASS state pages, name search and the system sitemap match the EPA files");
   const directoryEntry = [...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].find(
     ([entry]) => entry.includes(`<loc>${canonicalOrigin}/pws</loc>`),
   );

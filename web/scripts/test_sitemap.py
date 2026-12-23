@@ -57,6 +57,21 @@ class SitemapTests(unittest.TestCase):
         result = self.run_verifier()
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def system_sitemap(self, route, dynamic=True):
+        (self.app / 'pws/sitemap.xml.body').write_text(
+            f'<urlset xmlns="{NS[1:-1]}"><url><loc>{self.origin}{route}</loc></url></urlset>')
+        path = self.build / 'prerender-manifest.json'
+        manifest = json.loads(path.read_text())
+        manifest['dynamicRoutes'] = {'/pws/[pwsid]': {}} if dynamic else {}
+        path.write_text(json.dumps(manifest))
+        return self.run_verifier()
+
+    def test_system_sitemap(self):
+        self.assertEqual(self.system_sitemap('/pws/OH5703512').returncode, 0)
+        self.assertNotEqual(self.system_sitemap('/pws/OH5703512', dynamic=False).returncode, 0)
+        self.assertNotEqual(self.system_sitemap('/pws/EMPTY').returncode, 0)
+        self.assertNotEqual(self.system_sitemap('/pws/not-a-system').returncode, 0)
+
     def test_noindex_page_in_sitemap_fails(self):
         self.routes.append('/pws/EMPTY')
         self.write_sitemap()

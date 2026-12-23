@@ -47,10 +47,16 @@ def verify(build_dir, site_url):
         return unquote(parsed.path).rstrip('/') or '/'
 
     app = build_dir / 'server/app'
-    sitemap = ET.parse(app / 'sitemap.xml.body').getroot()
-    require(sitemap.tag == NS + 'urlset', 'invalid sitemap root')
     sitemap_routes = {}
-    for entry in sitemap:
+    entries = []
+    # Water system pages have a sitemap of their own, and most are built on their first visit.
+    for name in ('sitemap.xml.body', 'pws/sitemap.xml.body'):
+        if name != 'sitemap.xml.body' and not (app / name).is_file():
+            continue
+        sitemap = ET.parse(app / name).getroot()
+        require(sitemap.tag == NS + 'urlset', 'invalid sitemap root')
+        entries += sitemap
+    for entry in entries:
         require(entry.tag == NS + 'url', 'invalid sitemap entry element')
         locs = entry.findall(NS + 'loc')
         dates = entry.findall(NS + 'lastmod')
@@ -92,6 +98,10 @@ def verify(build_dir, site_url):
         require(route_for(page.canonicals[0]) == route, 'canonical/route mismatch: ' + route)
         expected.add(route)
     require(REQUIRED_ROUTES <= expected, 'missing required static pages: ' + repr(sorted(REQUIRED_ROUTES - expected)))
+    on_demand = {route for route in set(sitemap_routes) - set(manifest['routes']) if re.fullmatch(r'/pws/[A-Z0-9]{9}', route)}
+    if on_demand:
+        require('/pws/[pwsid]' in manifest.get('dynamicRoutes', {}), 'no route builds the water system pages')
+    expected |= on_demand
     require(set(sitemap_routes) == expected,
             'route mismatch: missing=' + repr(sorted(expected - set(sitemap_routes)))
             + ', extra=' + repr(sorted(set(sitemap_routes) - expected)))

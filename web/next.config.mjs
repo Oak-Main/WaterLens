@@ -26,6 +26,7 @@ const nextConfig = {
     "/results": ["./data/epa/**/*.gz"],
     "/api/lookup": ["./data/epa/**/*.gz"],
     "/pws/*": ["./data/epa/**/*.gz"],
+    "/pws/search": ["./data/epa/directory.json.gz"],
   },
   async redirects() {
     // Keep older /check links usable; the address form lives on the homepage.
@@ -97,6 +98,15 @@ const nextConfig = {
         source: "/results",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        // Search words are in the address, so don't pass it on or cache it.
+        source: "/pws/search",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "Referrer-Policy", value: "no-referrer" },
         ],

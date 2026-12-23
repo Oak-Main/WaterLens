@@ -5,7 +5,9 @@ import { Button, Card, Container, Eyebrow, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { DISCLAIMER_PLUMBING } from "@/lib/constants";
 import { findSystem } from "@/lib/epa-dataset";
-import { displayName } from "@/lib/epa-labels";
+import { isListed } from "@/lib/epa-directory";
+import { displayName, isLeadSpike, periodLabel, ppb } from "@/lib/epa-labels";
+import { STATE_BY_CODE } from "@/lib/us-states";
 import { PUBLIC_WATER_SYSTEMS, publicWaterSystem } from "@/lib/public-water-systems";
 
 // Every active community water system in data/epa has a page, built on its first visit.
@@ -25,14 +27,18 @@ export async function generateMetadata(
 
   const name = publicWaterSystem(system.id)?.name ?? displayName(system.name);
   const title = `${name} (${system.id})`;
-  const description = `EPA records for ${name}: lead and copper results, violations and PFAS survey results.`;
+  const lead = system.lead?.[0];
+  const description = lead && !lead[4] && !isLeadSpike(system.lead!)
+    ? `Latest lead result in EPA’s records: ${lead[3] ? "below " : ""}${ppb(lead[2])} (${periodLabel(lead[0], lead[1])}, 90th percentile). See violations and PFAS survey results for ${name}.`
+    : `EPA records for ${name}: lead and copper results, violations and PFAS survey results.`;
   const url = `/pws/${system.id}`;
   return {
     title,
     description,
     openGraph: { title, description, url },
     alternates: { canonical: url },
-    robots: { index: false, follow: true },
+    // Larger systems with lead and PFAS results are listed in search engines. The rest stay out.
+    robots: { index: isListed(system), follow: true },
   };
 }
 
@@ -41,6 +47,7 @@ export default async function PwsPage({ params }: { params: Promise<{ pwsid: str
   if (!system) notFound();
   const profile = publicWaterSystem(system.id);
   const name = profile?.name ?? displayName(system.name);
+  const state = system.state ? STATE_BY_CODE.get(system.state) : undefined;
 
   return (
     <>
@@ -50,6 +57,7 @@ export default async function PwsPage({ params }: { params: Promise<{ pwsid: str
             items={[
               { label: "Home", href: "/" },
               { label: "Water systems", href: "/pws" },
+              ...(state ? [{ label: state.name, href: `/pws/state/${state.slug}` }] : []),
               { label: name },
             ]}
           />
@@ -83,6 +91,7 @@ export default async function PwsPage({ params }: { params: Promise<{ pwsid: str
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button href="/methodology" variant="ghost" size="sm">How we source the data <span aria-hidden="true">→</span></Button>
+              {state ? <Button href={`/pws/state/${state.slug}`} variant="ghost" size="sm">More systems in {state.name} <span aria-hidden="true">→</span></Button> : null}
               <Button href="/pws" variant="ghost" size="sm">Water systems directory <span aria-hidden="true">→</span></Button>
             </div>
           </Card>
