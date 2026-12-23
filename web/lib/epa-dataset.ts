@@ -75,6 +75,27 @@ export async function findSystem(pwsid: string): Promise<SystemRecord | null> {
   return Object.hasOwn(systems, pwsid) ? systems[pwsid] : null;
 }
 
+/** One row per system from directory.json.gz, most people served first. */
+export type DirectoryRow = [
+  id: string, name: string, state: string | null, counties: string | null, population: number,
+  /** Latest lead 90th percentile in mg/L, whether it is below the reporting limit, and a note: 1 may be an entry error, 2 is far above the other periods. */
+  lead: number | null, leadBelow: boolean, leadNote: 0 | 1 | 2,
+  /** Health-based violations still open. */
+  open: number,
+  /** Whether any PFAS survey average is above its 2024 limit. Null when there is no average. */
+  pfasAbove: boolean | null,
+];
+
+let directory: Promise<DirectoryRow[]> | null = null;
+
+export function allSystems(): Promise<DirectoryRow[]> {
+  directory ??= readGzip<DirectoryRow[]>("directory.json.gz").catch((error) => {
+    directory = null;
+    throw error;
+  });
+  return directory;
+}
+
 let zipIndex: Promise<Record<string, [string, number | null][]>> | null = null;
 
 /**

@@ -264,6 +264,9 @@ export default function LegalPage() {
                       <strong>Lookup.</strong> The form sends a five-digit ZIP code. Please leave out your street address.
                     </li>
                     <li>
+                      <strong>System search.</strong> When you search for a water system by name, the words you type appear in that page’s address. Please don’t type personal details. The search page opens without the analytics tag.
+                    </li>
+                    <li>
                       <strong>Report privacy.</strong> A first-party cookie keeps the ZIP code for five minutes so the results page can open without a location in the URL. A new search replaces it. On a shared device, close the report and clear site data when finished.
                     </li>
                     <li>

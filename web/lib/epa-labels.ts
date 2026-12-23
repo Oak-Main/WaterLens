@@ -1,4 +1,4 @@
-import type { HealthViolation, SystemRecord } from "./epa-dataset";
+import type { HealthViolation, LeadCopperPeriod, SystemRecord } from "./epa-dataset";
 import summary from "@/data/epa/summary.json";
 
 // Plain-language labels for the codes in EPA's files.
@@ -112,6 +112,16 @@ export function periodLabel(begin: string | null, end: string | null): string {
 /** Lead results arrive in mg/L. Readers and water reports mostly use parts per billion. */
 export function ppb(mgPerLitre: number): string {
   return `${Number((mgPerLitre * 1000).toPrecision(3)).toLocaleString("en-US")} ppb`;
+}
+
+/**
+ * One result above 100 ppb and at least 20 times every other period. It can be real, so pages still
+ * show it as above the action level and ask readers to confirm it. The build script has the same rule.
+ */
+export function isLeadSpike(periods: LeadCopperPeriod[], index = 0): boolean {
+  const [, , value, , flagged] = periods[index];
+  const others = periods.filter((_, i) => i !== index).map((period) => period[2]);
+  return !flagged && others.length > 0 && value > 0.1 && value >= 20 * Math.max(...others);
 }
 
 export function placeLabel(system: SystemRecord): string | null {

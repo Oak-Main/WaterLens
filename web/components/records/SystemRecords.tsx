@@ -4,7 +4,7 @@ import { Badge, Card, Stat } from "@/components/ui";
 import { contaminantPage } from "@/lib/contaminant-facts";
 import { EPA_DATA, type HealthViolation, type LeadCopperPeriod, type PfasRow, type SystemRecord } from "@/lib/epa-dataset";
 import {
-  contaminantLabel, displayName, monthYear, OWNER, periodLabel, placeLabel, ppb, PRIMARY_SOURCE, unitLabel,
+  contaminantLabel, displayName, isLeadSpike, monthYear, OWNER, periodLabel, placeLabel, ppb, PRIMARY_SOURCE, unitLabel,
   VIOLATION_STATUS, violationLabel,
 } from "@/lib/epa-labels";
 import { formatDate } from "@/lib/format";
@@ -74,6 +74,11 @@ function Lead({ system }: { system: SystemRecord }) {
                   {latest[2] > LEAD_ACTION_LEVEL ? "Above" : "Not above"} the {ppb(LEAD_ACTION_LEVEL)} action level
                 </Finding>}
           </div>
+          {isLeadSpike(periods) ? (
+            <p className={`mt-4 max-w-3xl ${BODY}`}>
+              <strong>This result is far above every other result listed for this system.</strong> EPA’s file doesn’t explain why. It could be a real spike or an entry error, so ask the supplier to confirm it.
+            </p>
+          ) : null}
           <p className={`mt-4 max-w-3xl ${BODY}`}>
             Nine in ten taps sampled had lead at or below this level. The rest could be higher, and your own tap may differ.
             {!latest[4] && latest[2] > LEAD_ACTION_LEVEL_2027 && latest[2] <= LEAD_ACTION_LEVEL
@@ -82,12 +87,13 @@ function Lead({ system }: { system: SystemRecord }) {
             The federal health goal for lead is zero. <a href={LCRI_RULE} className={LINK}>EPA’s lead rule</a>
           </p>
           <Table label="Lead: 90th percentile by monitoring period" head={["Monitoring period", "Result", `Compared with ${ppb(LEAD_ACTION_LEVEL)}`]}>
-            {periods.map(([begin, end, value, below, flagged]) => (
+            {periods.map(([begin, end, value, below, flagged], index) => (
               <tr key={`${begin}-${end}`}>
                 <th scope="row" className="px-4 py-3 font-medium">{periodLabel(begin, end)}</th>
                 <td className="px-4 py-3 font-mono tabular-nums">{below ? "Below " : ""}{ppb(value)}</td>
                 <td className="px-4 py-3">
                   {flagged ? "Unusually high. May be an entry error." : value > LEAD_ACTION_LEVEL ? <strong>Above</strong> : "Not above"}
+                  {isLeadSpike(periods, index) ? <span className="mt-0.5 block text-xs text-ink-600 dark:text-ink-300">Far above the other periods</span> : null}
                 </td>
               </tr>
             ))}

@@ -7,6 +7,7 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
 | --- | --- |
 | `summary.json` | Dates, national counts, code names, and the URL, size and SHA-256 of each download |
 | `zips.json.gz` | `{zip: [[system ID, residents], …]}`, most residents first |
+| `directory.json.gz` | One short row per system, most people served first, for search and the state pages |
 | `systems/000…255.json.gz` | One record per active community water system, split by a hash of the ID |
 
 `lib/epa-dataset.ts` reads the files and documents each column.
@@ -30,6 +31,10 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
   several results, the highest is kept. Dates are monitoring periods, not sample dates.
 - **Copper gap:** every copper result in the window is above 1.3 mg/L. A missing result is not a finding.
 - **Flags:** lead above 0.5 mg/L and copper above 13 mg/L are marked as possible entry errors, and still shown.
+- **Lead spikes:** a result above 0.1 mg/L that is at least 20 times every other period listed. It still counts as above
+  the action level, and pages ask readers to confirm it with the supplier.
+- **Search engines:** systems serving more than 10,000 people that have lead and PFAS results are indexed. All other
+  system pages are `noindex`. State pages are indexed.
 - **Violations:** health-based violations that began in the window, plus older ones still open. The newest 25 are listed;
   the totals count all of them. EPA defines the statuses on the SDWIS page above.
 - **PFAS:** ng/L; lithium is in µg/L. Results below the reporting level count as zero in an average, as EPA does.

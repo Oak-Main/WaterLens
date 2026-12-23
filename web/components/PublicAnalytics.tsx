@@ -7,7 +7,7 @@ export function PublicAnalytics() {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     const url = new URL(window.location.href);
-    setEnabled(url.pathname !== "/results" && !url.searchParams.has("address"));
+    setEnabled(!["/results", "/pws/search"].includes(url.pathname) && !url.searchParams.has("address"));
   }, []);
   if (!enabled) return null;
   return <>

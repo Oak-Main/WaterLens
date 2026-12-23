@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api"],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/pws/sitemap.xml`],
     // `host` is a non-standard (Yandex) robots directive that Google ignores;
     // it is dropped so robots.txt carries only standard fields.
   };

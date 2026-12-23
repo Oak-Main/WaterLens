@@ -5,6 +5,7 @@ import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
+  { href: "/pws", label: "Water Systems" },
   { href: "/registry", label: "Filter Registry" },
   { href: "/contaminants", label: "Contaminants" },
   { href: "/methodology", label: "Methodology" },

@@ -6,6 +6,7 @@ Standard library only.
 
   python3 scripts/build_epa_dataset.py --src DIR --download   # about 2 GB
   python3 scripts/build_epa_dataset.py --src DIR              # reuse DIR
+  python3 scripts/build_epa_dataset.py --directory-only       # rebuild only the directory file
 
 Facility contacts, emails, phone numbers and mailing addresses in EPA's files
 are never copied. See data/epa/README.md for definitions and limits.
@@ -32,6 +33,7 @@ YEARS = 5                 # violation window, in years
 LCR_PERIODS = 8           # lead or copper periods kept per system
 MAX_VIOLATIONS = 25       # health-based violations listed per system
 LEAD_REVIEW = 0.5         # mg/L; results above this are flagged for checking
+LEAD_SPIKE = (0.1, 20)     # mg/L, and times the next highest period; lib/epa-labels.ts has the same rule
 COPPER_REVIEW = 13.0      # mg/L; ten times the action level
 
 SAB_LAYER = "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0"
@@ -332,13 +334,43 @@ def write_gz(path, value):
     path.write_bytes(gzip.compress(data, 9, mtime=0))
 
 
+def lead_note(periods):
+    """1: flagged as a possible entry error. 2: far above every other period. 0: neither."""
+    latest, others = periods[0], [period[2] for period in periods[1:]]
+    if latest[4]:
+        return 1
+    return 2 if others and latest[2] > LEAD_SPIKE[0] and latest[2] >= LEAD_SPIKE[1] * max(others) else 0
+
+
+def write_directory(out):
+    """One short row per system, for search and the state pages. lib/epa-directory.ts documents the columns."""
+    rows = []
+    for path in sorted((out / "systems").glob("*.json.gz")):
+        for system in json.loads(gzip.decompress(path.read_bytes())).values():
+            lead = system.get("lead", [None])[0]
+            health = system.get("health")
+            pfas = system.get("pfas")
+            averages = [row[6] for row in pfas["rows"] if row[6] is not None] if pfas else []
+            rows.append([system["id"], system["name"], system.get("state"), ", ".join(system.get("counties", [])) or None,
+                         system["population"], lead and lead[2], bool(lead and lead[3]), lead_note(system["lead"]) if lead else 0, health["open"] if health else 0,
+                         any(averages) if averages else None])
+    rows.sort(key=lambda row: (-row[4], row[0]))
+    write_gz(out / "directory.json.gz", rows)
+    print("directory", len(rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--src", type=Path, required=True)
+    parser.add_argument("--src", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "data" / "epa")
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--retrieved", default=dt.date.today().isoformat())
+    parser.add_argument("--directory-only", action="store_true", help="rebuild directory.json.gz from the files in --out")
     args = parser.parse_args()
+    if args.directory_only:
+        return write_directory(args.out)
+    if not args.src:
+        parser.error("--src is required")
     args.src.mkdir(parents=True, exist_ok=True)
     if args.download:
         download(args.src)
@@ -381,6 +413,7 @@ def main():
     for shard, content in shards.items():
         write_gz(args.out / "systems" / f"{shard:03d}.json.gz", content)
     write_gz(args.out / "zips.json.gz", zips)
+    write_directory(args.out)
 
     def counted(key):
         return sum(key in s for s in systems.values())

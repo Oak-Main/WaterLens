@@ -17,7 +17,8 @@ const nextBin = require.resolve("next/dist/bin/next");
 // home plus the five most-linked non-home pages (ties broken by link occurrences).
 const ROUTES = ["/", "/standards/nsf-42-vs-53-vs-58-vs-372", "/methodology", "/contaminants", "/registry", "/about", "/pws", "/contaminants/CR6", "/contaminants/3014", "/contaminants/3100", "/contaminants/PB90", "/contaminants/1020",
   // Pages built from data/epa: a full record, one with little data, a ZIP with several systems and one with none.
-  "/pws/NJ0714001", "/pws/MI0002360", "/contaminants/PFOA", "/results", "/results?zip=82001", "/results?zip=00003"];
+  "/pws/NJ0714001", "/pws/MI0002360", "/contaminants/PFOA", "/results", "/results?zip=82001", "/results?zip=00003",
+  "/pws/state/ohio", "/pws/search?q=dayton", "/pws/search?q=zzzz", "/pws/OH5703512"];
 const STATES = [
   { name: "desktop-light", viewport: { width: 1440, height: 900 }, theme: "light" },
   { name: "mobile-light", viewport: { width: 390, height: 844 }, theme: "light" },
