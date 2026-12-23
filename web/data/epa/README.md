@@ -20,6 +20,7 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
 | [EPA UCMR 5](https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule) | PFAS and lithium survey, and the ZIP codes systems reported |
 | [EPA service areas, version 3](https://www.epa.gov/ground-water-and-drinking-water/public-water-system-service-areas) | Which systems cover each census block |
 | [Census 2020 ZCTA to block file](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) | Which ZIP area each block is in |
+| [Census 2020 ZCTA gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2020.html) | Distances that rule out misreported ZIP codes |
 
 ## Rules the pages rely on
 
@@ -29,8 +30,14 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
   boundaries, so a match can't confirm service.
 - **Oversized areas:** a system is marked `overmapped` when EPA's map gives it more than twice the residents it serves
   in one ZIP area, or more than five times in all. For ranking only, its residents are scaled down to the population it
-  serves. Where such a system tops the map, systems that reported the ZIP code for UCMR 5 but aren't mapped there are
-  listed right after the first match. Example: the map draws Kay Co RWD #3 (1,000 people) over most of Ponca City, OK.
+  serves. Example: the map draws Kay Co RWD #3 (1,000 people) over most of Ponca City, OK.
+- **Unmapped systems:** systems that reported a ZIP code for UCMR 5 but aren't mapped there have `null` residents. They
+  follow the mapped systems, or come right after the first match where an oversized area tops the map.
+- **Misreported ZIP codes:** some UCMR 5 lists hold customers' mailing addresses (a Hawaii system reported Manhattan).
+  A report counts only within 30 km of a ZIP area where the system is mapped, or 125 km in its own state where EPA
+  maps nothing in the ZIP code. There, a mapped ZIP code with the same first three digits also
+  counts. A PO box ZIP code uses the location of the closest number, and a system with no mapped
+  area must be in the right state.
 - **Lead and copper:** 90th percentiles in mg/L for periods ending in the last five years, up to eight. If a period has
   several results, the highest is kept. Dates are monitoring periods, not sample dates.
 - **Copper gap:** every copper result in the window is above 1.3 mg/L. A missing result is not a finding.
