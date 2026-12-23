@@ -76,6 +76,8 @@ def verify(build_dir, site_url):
     handlers = {path[:-len('/route')] for path in app_paths if path.endswith('/route')}
     expected = set()
     for route in manifest['routes']:
+        if route == '/_global-error':
+            continue  # Next 16 prerenders its own error page here. It isn't site content.
         # App Router HTML routes do not require a Pages Router dataRoute field.
         html_path = app / ('index.html' if route == '/' else route.lstrip('/') + '.html')
         if not html_path.is_file() and route in handlers:
