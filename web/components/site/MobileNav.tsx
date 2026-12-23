@@ -46,7 +46,7 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="-mr-1 inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink-700 transition-colors hover:bg-ink-100 md:hidden dark:text-ink-200 dark:hover:bg-white/10"
+        className="-mr-1 inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink-700 transition-colors hover:bg-ink-100 lg:hidden dark:text-ink-200 dark:hover:bg-white/10"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           {open ? (
@@ -70,7 +70,7 @@ export function MobileNav({
       {open ? (
         <div
           id={panelId}
-          className="absolute inset-x-0 top-full border-b border-t border-ink-100 bg-white shadow-card md:hidden dark:border-white/10 dark:bg-surface-raised"
+          className="absolute inset-x-0 top-full border-b border-t border-ink-100 bg-white shadow-card lg:hidden dark:border-white/10 dark:bg-surface-raised"
         >
           <nav aria-label="Primary (mobile)" className="mx-auto w-full max-w-content px-6 py-2">
             <ul>

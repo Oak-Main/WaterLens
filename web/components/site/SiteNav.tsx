@@ -18,7 +18,7 @@ export function SiteNav() {
       <Container className="relative flex h-16 items-center justify-between gap-3">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
