@@ -51,6 +51,11 @@ jobs:
             --config aeo.config.json \
             --dist-dir web/.next/server/app
 
+      - name: Check the KV bundle only holds taptoglass.com keys
+        run: |
+          node --test scripts/test-md-mirrors-kv.mjs
+          node scripts/md-mirrors-kv.mjs check taptoglass.com web/.next/server/app/_aeo_kv/kv_upload.json
+
       - name: Run Deterministic AEO Build Linter (Master Mode)
         run: |
           python scripts/aeo_build_linter.py \
