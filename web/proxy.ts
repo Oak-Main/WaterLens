@@ -3,7 +3,7 @@ import { LEGACY_CONTAMINANTS } from "@/lib/legacy-contaminants";
 
 const CONTAMINANT_PREFIX = "/contaminants/";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
 
   // Send old contaminant addresses to the page that replaced them.

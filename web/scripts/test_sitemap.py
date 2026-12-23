@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -24,7 +25,7 @@ class SitemapTests(unittest.TestCase):
         self.routes = sorted(REQUIRED_ROUTES | {'/contaminants/1005', '/pws/DEMO'})
         # Next App Router entries can omit dataRoute or explicitly set it null.
         manifest = {route: ({'dataRoute': None} if i % 2 else {}) for i, route in enumerate(self.routes)}
-        manifest.update({'/sitemap.xml': {}, '/robots.txt': {}, '/pws/EMPTY': {}, '/_not-found': {}})
+        manifest.update({'/sitemap.xml': {}, '/robots.txt': {}, '/pws/EMPTY': {}, '/_not-found': {}, '/_global-error': {}})
         (self.build / 'prerender-manifest.json').write_text(json.dumps({'routes': manifest}))
         (self.build / 'server/app-paths-manifest.json').write_text(json.dumps({
             '/sitemap.xml/route': 'app/sitemap.xml/route.js', '/robots.txt/route': 'app/robots.txt/route.js'}))
@@ -32,6 +33,7 @@ class SitemapTests(unittest.TestCase):
             self.html(route, f'<link rel="canonical" href="{self.origin}{route}">')
         self.html('/pws/EMPTY', '<meta content="follow, noindex" name="robots">')
         self.html('/_not-found', '<meta name="robots" content="noindex">')
+        self.html('/_global-error', '')
         self.write_sitemap()
 
     def html(self, route, body):
@@ -45,7 +47,7 @@ class SitemapTests(unittest.TestCase):
 
     def run_verifier(self):
         before = {p.relative_to(self.build): p.read_bytes() for p in self.build.rglob('*') if p.is_file()}
-        result = subprocess.run(['python3', str(SCRIPT), str(self.build)], text=True, capture_output=True,
+        result = subprocess.run([sys.executable, str(SCRIPT), str(self.build)], text=True, capture_output=True,
                                 env=dict(os.environ, NEXT_PUBLIC_SITE_URL=self.origin + '/', PYTHONOPTIMIZE='1'))
         after = {p.relative_to(self.build): p.read_bytes() for p in self.build.rglob('*') if p.is_file()}
         self.assertEqual(before, after, 'verifier must not modify build output')
