@@ -29,7 +29,9 @@ function Candidates({ items }: { items: ZipCandidate[] }) {
           <span className="mt-0.5 block text-sm text-ink-600 dark:text-ink-300">
             {system.residents_in_zip == null
               ? "The system reported serving this ZIP code."
-              : `Mapped service area covers about ${system.residents_in_zip.toLocaleString("en-US")} residents here.`}
+              : system.overmapped
+                ? `EPA’s map gives this system far more residents than the ${(system.population_served ?? 0).toLocaleString("en-US")} it serves, so its area is probably drawn too large.`
+                : `Mapped service area covers about ${system.residents_in_zip.toLocaleString("en-US")} residents here.`}
           </span>
         </li>
       ))}
@@ -84,7 +86,13 @@ export default async function ResultsPage() {
 
   const several = candidates.length > 1;
   const residents = utility.residents_in_zip;
-  const basis = residents == null
+  // The system EPA's map puts first here. If its area is too large, the map can't settle the match.
+  const mapped = candidates.reduce((a, b) => ((b.residents_in_zip ?? -1) > (a.residents_in_zip ?? -1) ? b : a));
+  const basis = utility.overmapped
+    ? `${several ? `EPA’s records link ${candidates.length} systems to this area. ` : ""}EPA’s map gives this one far more residents than the ${(utility.population_served ?? 0).toLocaleString("en-US")} it serves, so another system or a private well may supply your address.`
+    : mapped.overmapped
+    ? `EPA’s records link ${candidates.length} systems to this area. EPA’s map puts ${mapped.name} first, but gives it far more residents than it serves. This one is our best match, but check the others below.`
+    : residents == null
     ? "EPA maps no service area here, but this system reported serving the ZIP code in an EPA survey."
     : several
       ? `EPA’s map places ${candidates.length} systems in this area. This one covers the most residents, about ${residents.toLocaleString("en-US")}.`

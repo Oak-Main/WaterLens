@@ -9,6 +9,8 @@
   "mappedZips": 29479,
   "zctas": 33791,
   "inactiveBoundaries": 604,
+  "overmapped": 3797,
+  "rerankedZips": 429,
   "reportedZips": 2532,
   "withLead": 44291,
   "withPfas": 9952,

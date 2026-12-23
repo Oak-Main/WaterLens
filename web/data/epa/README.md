@@ -6,7 +6,7 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
 | File | Contents |
 | --- | --- |
 | `summary.json` | Dates, national counts, code names, and the URL, size and SHA-256 of each download |
-| `zips.json.gz` | `{zip: [[system ID, residents], …]}`, most residents first |
+| `zips.json.gz` | `{zip: [[system ID, residents], …]}`, most likely supplier first |
 | `directory.json.gz` | One short row per system, most people served first, for search and the state pages |
 | `systems/000…255.json.gz` | One record per active community water system, split by a hash of the ID |
 
@@ -27,6 +27,10 @@ These files hold the EPA records shown on `/results`, `/pws/[pwsid]` and in `/ap
 - **ZIP matches:** residents are 2020 census counts for blocks inside a system's service area. `null` means EPA maps no
   area there and the match comes from UCMR 5. ZIP areas only approximate postal ZIP codes, and EPA modeled some
   boundaries, so a match can't confirm service.
+- **Oversized areas:** a system is marked `overmapped` when EPA's map gives it more than twice the residents it serves
+  in one ZIP area, or more than five times in all. For ranking only, its residents are scaled down to the population it
+  serves. Where such a system tops the map, systems that reported the ZIP code for UCMR 5 but aren't mapped there are
+  listed right after the first match. Example: the map draws Kay Co RWD #3 (1,000 people) over most of Ponca City, OK.
 - **Lead and copper:** 90th percentiles in mg/L for periods ending in the last five years, up to eight. If a period has
   several results, the highest is kept. Dates are monitoring periods, not sample dates.
 - **Copper gap:** every copper result in the window is above 1.3 mg/L. A missing result is not a finding.
