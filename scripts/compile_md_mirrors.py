@@ -342,6 +342,7 @@ def compile_mirrors(config_path: Path, dist_dir: Path) -> dict:
     if not isinstance(section_slugs, list):
         raise ValueError("public_section_mirrors must be a list of section slugs")
     public_sections = (config_path.parent / "web" / "public" / "aeo").resolve()
+    section_meta = []
     for slug in section_slugs:
         if not isinstance(slug, str) or not SECTION_SLUG_PATTERN.fullmatch(slug):
             raise ValueError("Invalid public Markdown section slug")
@@ -352,11 +353,13 @@ def compile_mirrors(config_path: Path, dist_dir: Path) -> dict:
         if not filename.is_relative_to(public_sections):
             raise ValueError(f"Markdown section is outside the public directory: {slug}")
         section_markdown = filename.read_bytes().decode("utf-8")
-        if not section_markdown.strip() or UTM_PATTERN.search(section_markdown):
+        heading = section_markdown.partition("\n")[0].removeprefix("# ").strip()
+        if not section_markdown.startswith("# ") or not heading or UTM_PATTERN.search(section_markdown):
             raise ValueError(f"Invalid content for public Markdown section: {slug}")
         add_kv(key, section_markdown)
+        section_meta.append({"title": heading, "route": f"/aeo/{slug}"})
 
-    llms_txt = build_llms_txt(config, pages_meta, origin)
+    llms_txt = build_llms_txt(config, pages_meta + section_meta, origin)
     (dist_resolved / "llms.txt").write_text(llms_txt, encoding="utf-8", newline="\n")
     (kv_dir / "llms.txt").write_text(llms_txt, encoding="utf-8", newline="\n")
     add_kv(f"{host}/llms.txt", llms_txt)

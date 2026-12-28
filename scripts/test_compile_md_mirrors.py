@@ -57,6 +57,10 @@ class SectionMirrorTests(unittest.TestCase):
             bundle = {entry["key"]: entry["value"] for entry in entries}
             self.assertEqual(bundle["taptoglass.com/aeo/public-water-records.md"], section)
             self.assertEqual(bundle["taptoglass.com/aeo/methodology.md"], bundle["taptoglass.com/methodology.md"])
+            self.assertEqual(
+                bundle["taptoglass.com/llms.txt"].splitlines()[-1],
+                "- [Official records](https://taptoglass.com/aeo/public-water-records.md)",
+            )
             self.assertEqual(set(bundle), {
                 "taptoglass.com/methodology.md",
                 "taptoglass.com/aeo/methodology.md",
