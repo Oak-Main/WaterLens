@@ -57,7 +57,12 @@ class SectionMirrorTests(unittest.TestCase):
             bundle = {entry["key"]: entry["value"] for entry in entries}
             self.assertEqual(bundle["taptoglass.com/aeo/public-water-records.md"], section)
             self.assertEqual(bundle["taptoglass.com/aeo/methodology.md"], bundle["taptoglass.com/methodology.md"])
-            self.assertTrue(all(key.startswith("taptoglass.com/") for key in bundle))
+            self.assertEqual(set(bundle), {
+                "taptoglass.com/methodology.md",
+                "taptoglass.com/aeo/methodology.md",
+                "taptoglass.com/aeo/public-water-records.md",
+                "taptoglass.com/llms.txt",
+            })
 
 
 if __name__ == "__main__":
