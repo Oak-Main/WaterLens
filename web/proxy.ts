@@ -14,16 +14,24 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // Strip legacy location parameters before rendering any HTML, Flight data or analytics.
-  if (!url.searchParams.has("address") && !url.searchParams.has("dwelling_type")) {
+  const zips = url.searchParams.getAll("zip");
+  const invalidZip = zips.length > 0 && (zips.length !== 1 || !/^\d{5}$/.test(zips[0]));
+  const legacyLocation = url.searchParams.has("address") || url.searchParams.has("dwelling_type");
+  const sanitize = invalidZip || legacyLocation;
+  if (!sanitize && url.pathname === "/results") {
     return NextResponse.next();
   }
-  url.search = "";
-  const response = NextResponse.redirect(url, 307);
+  // Strip unusable location input before rendering HTML or Flight data, and
+  // clear the cookie so the cleaned URL opens the lookup form.
+  const destination = new URL("/results", request.url);
+  if (!sanitize) destination.search = url.search;
+  const response = NextResponse.redirect(destination, sanitize ? 307 : 308);
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  response.cookies.set("water-zip", "", { path: "/results", maxAge: 0 });
+  if (sanitize) {
+    response.cookies.set("water-zip", "", { path: "/results", maxAge: 0, httpOnly: true, sameSite: "lax" });
+  }
   return response;
 }
 

@@ -114,7 +114,13 @@ try {
   }
   const missing = await fetch(`${origin}/check-missing-route`, { redirect: "manual", signal: AbortSignal.timeout(10000) });
   assert.equal(missing.status, 404, "Unrelated unknown paths must remain 404");
-  console.log("PASS unrelated unknown route remains 404");
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /name="robots" content="noindex(?:, follow)?"/);
+  assert.equal(summary.counts.systems, directoryRows.length);
+  assert.equal(summary.counts.zips, Object.keys(zipIndex).length);
+  const directoryCount = summary.counts.systems.toLocaleString("en-US");
+  assert.match(plain(missingHtml), new RegExp(`>${directoryCount}</span>\\s*<span[^>]*>active community water systems</span>`));
+  console.log(`PASS noindex 404 uses the EPA directory total (${directoryCount} active community water systems)`);
 
   const forbidden = /NJ-2026-004[45]|MI-2026-0012|Clear Springs Water District|July 1, 2026|SDWIS_LCR|\bNo reported (?:contaminant|exceedance)|All reported values within federal limits/i;
   const reports = new Map([
@@ -137,9 +143,11 @@ try {
   assert.ok(!Object.entries(zipIndex).some(([zip, items]) => !zip.startsWith("96") && items.some(([id]) => id.startsWith("HI"))), "a Hawaii system is listed outside Hawaii");
 
   async function getHtml(path, expectedStatus = 200, cookie = "") {
+    // Streamed reports use the crawler response so raw HTML includes metadata.
+    const headers = path.startsWith("/results") ? { "User-Agent": "Twitterbot/1.0" } : {};
+    if (cookie) headers.Cookie = cookie;
     const response = await fetch(origin + path, {
-      // Streamed reports use the crawler response so raw HTML includes metadata.
-      headers: path.startsWith("/results") ? { "User-Agent": "Twitterbot/1.0", Cookie: cookie } : {},
+      headers,
       redirect: "manual",
       signal: AbortSignal.timeout(10000),
     });
@@ -364,21 +372,22 @@ try {
   assert.equal(reached.size, 27, "two old addresses share a page");
   await getHtml("/contaminants/not-a-contaminant", 404);
   console.log("PASS " + reached.size + " old contaminant addresses redirect once to the matching page");
+
+  const supplierReport = /Possible supplier for ZIP code|EPA records for/i;
+  const cheyenneReport = /Cheyenne Board of Public Utilities|WY5600011|Possible supplier for ZIP code 82001/i;
+
+  function checkPrivateReportHeaders(response) {
+    assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+    assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+    assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+  }
+
   const { html: shortHtml, response: shortResponse } = await getHtml("/results");
   assert.match(shortHtml, /<title>[^<]*Water report/);
   assert.match(shortHtml, /Enter your ZIP code/);
   assert.match(shortHtml, /name="robots" content="noindex, nofollow"/);
-  assert.equal(shortResponse.headers.get("x-robots-tag"), "noindex, nofollow");
-  assert.match(shortResponse.headers.get("cache-control") ?? "", /no-store/);
-  assert.equal(shortResponse.headers.get("referrer-policy"), "no-referrer");
-  const legacy = await fetch(origin + "/results?address=SyntheticStreet", {
-    headers: { "User-Agent": "Twitterbot/1.0" }, redirect: "manual",
-  });
-  assert.equal(legacy.status, 307);
-  // NextURL canonicalizes a numeric loopback host to localhost in middleware.
-  // Require the same local server, a clean path, no query and no fragment.
-  const target = new URL(legacy.headers.get("location"), origin);
-  assert.ok([origin + "/results", "http://localhost:" + port + "/results"].includes(target.href), target.href);
+  assert.doesNotMatch(shortHtml, supplierReport);
+  checkPrivateReportHeaders(shortResponse);
   assert.equal((await fetch(origin + "/api/lookup?address=SyntheticStreet")).status, 422);
 
   function checkCandidateHtml(html, zip) {
@@ -405,20 +414,78 @@ try {
     assert.doesNotMatch(JSON.stringify(report), forbidden);
   }
 
-  async function getReport(zip) {
+  async function setReportContext(zip) {
     const response = await fetch(origin + "/api/report", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ zip }),
     });
     assert.equal(response.status, 204);
+    checkPrivateReportHeaders(response);
     const cookie = response.headers.get("set-cookie");
     assert.match(cookie, /Path=\/results/i);
     assert.match(cookie, /HttpOnly/i);
     assert.match(cookie, /Max-Age=300/i);
-    const result = await getHtml("/results", 200, cookie.split(";")[0]);
-    assert.match(result.response.headers.get("cache-control") ?? "", /no-store/);
+    assert.match(cookie, /SameSite=Lax/i);
+    const context = cookie.split(";")[0];
+    assert.equal(context, "water-zip=" + zip);
+    return context;
+  }
+
+  async function getReport(zip) {
+    const result = await getHtml("/results", 200, await setReportContext(zip));
+    checkPrivateReportHeaders(result.response);
     assert.doesNotMatch(result.html, /<title>[^<]*\d{5}|[?&]address=/i);
     return result;
   }
+
+  const staleCookie = await setReportContext("82001");
+  const { html: staleControl } = await getHtml("/results", 200, staleCookie);
+  assert.match(staleControl, cheyenneReport);
+  checkCandidateHtml(staleControl, "82001");
+  for (const cookie of ["", staleCookie]) {
+    const { html, response } = await getHtml("/results?zip=96729", 200, cookie);
+    assert.match(plain(html), /Possible supplier for ZIP code 96729/);
+    assert.match(html, /<h1\b[^>]*>Hoolehua<\/h1>/);
+    assert.doesNotMatch(plain(html), cheyenneReport);
+    checkCandidateHtml(html, "96729");
+    checkPrivateReportHeaders(response);
+    assert.match(html, /name="robots" content="noindex, nofollow"/);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+  const noCandidate = await getHtml("/results?zip=00003", 200, staleCookie);
+  assert.match(noCandidate.html, /<h1\b[^>]*>00003<\/h1>/);
+  assert.match(plain(noCandidate.html), /We couldn't confirm your water system/);
+  assert.doesNotMatch(noCandidate.html, supplierReport);
+  assert.doesNotMatch(noCandidate.html, cheyenneReport);
+  checkPrivateReportHeaders(noCandidate.response);
+  const { response: slashReport } = await getHtml("/results/?zip=96729", 308, staleCookie);
+  const slashTarget = new URL(slashReport.headers.get("location"), origin);
+  assert.equal(slashTarget.pathname + slashTarget.search, "/results?zip=96729");
+  assert.equal(slashReport.headers.get("set-cookie"), null);
+  checkPrivateReportHeaders(slashReport);
+  console.log("PASS absent input, fresh and conflicting-cookie Hoolehua URLs, and no-candidate ZIP");
+
+  for (const path of [
+    "/results?zip=",
+    "/results?zip=QA_INVALID_ZIP",
+    "/results?zip=96729&zip=82001",
+    "/results?zip=96729&zip=96729",
+    "/results?address=QA_LEGACY_STREET&zip=96729",
+    "/results?dwelling_type=SINGLE_FAMILY&zip=96729",
+    "/results/?address=QA_LEGACY_STREET&dwelling_type=SINGLE_FAMILY&zip=96729",
+  ]) {
+    const { html, response } = await getHtml(path, 307, staleCookie);
+    const target = new URL(response.headers.get("location"), origin);
+    // NextURL can normalize a loopback host to localhost.
+    assert.ok([origin + "/results", "http://localhost:" + port + "/results"].includes(target.href), target.href);
+    const cleared = response.headers.get("set-cookie") ?? "";
+    assert.match(cleared, /^water-zip=;/i);
+    assert.match(cleared, /;\s*Path=\/results(?:;|$)/i);
+    assert.match(cleared, /;\s*Max-Age=0(?:;|$)/i);
+    checkPrivateReportHeaders(response);
+    assert.doesNotMatch(html, /QA_INVALID_ZIP|QA_LEGACY_STREET|SINGLE_FAMILY/);
+    assert.doesNotMatch(html, supplierReport);
+  }
+  console.log("PASS blank, malformed, duplicate and legacy URLs strip input and expire the cookie");
 
   for (const [address, pwsid] of reports) {
     const { html } = await getReport(address);
@@ -503,7 +570,43 @@ try {
         assert.equal(await page.evaluate(() => document.cookie.includes("water-zip")), false);
         await page.close();
       }
-      console.log("PASS private ZIP lookup and hydrated Newark and Flint results in Chrome");
+      console.log("PASS private ZIP form submitting only ZIP in Chrome");
+
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+      const page = await context.newPage();
+      const reportCookie = async () => (await context.cookies(origin + "/results")).find(({ name }) => name === "water-zip");
+      const seeded = await context.request.post(origin + "/api/report", { data: { zip: "82001" } });
+      assert.equal(seeded.status(), 204);
+      const cookie = await reportCookie();
+      assert.equal(cookie?.value, "82001");
+      assert.equal(cookie?.httpOnly, true);
+      await page.goto(origin + "/results", { waitUntil: "networkidle" });
+      assert.match(await page.locator("main").innerText(), cheyenneReport);
+      await page.goto(origin + "/results?zip=96729", { waitUntil: "networkidle" });
+      const main = await page.locator("main").innerText();
+      assert.match(main, /Possible supplier for ZIP code 96729[\s\S]*Hoolehua[\s\S]*HI0000230/i);
+      assert.doesNotMatch(main, cheyenneReport);
+      assert.equal((await reportCookie())?.value, "82001");
+
+      await context.addCookies([{ ...cookie, expires: Math.floor(Date.now() / 1000) - 60 }]);
+      assert.equal(await reportCookie(), undefined);
+      const expired = await page.goto(origin + "/results", { waitUntil: "networkidle" });
+      assert.doesNotMatch(await expired.request().headerValue("cookie") ?? "", /water-zip/);
+      assert.match(await page.locator("main").innerText(), /Enter your ZIP code/);
+      assert.doesNotMatch(await page.locator("main").innerText(), supplierReport);
+
+      for (const path of ["/results?zip=", "/results/?address=QA_LEGACY_STREET&dwelling_type=SINGLE_FAMILY&zip=96729"]) {
+        assert.equal((await context.request.post(origin + "/api/report", { data: { zip: "82001" } })).status(), 204);
+        await page.goto(origin + path, { waitUntil: "networkidle" });
+        assert.equal(page.url(), origin + "/results");
+        assert.equal(await reportCookie(), undefined);
+        assert.match(await page.locator("main").innerText(), /Enter your ZIP code/);
+        assert.doesNotMatch(await page.locator("main").innerText(), supplierReport);
+      }
+      await context.close();
+      console.log("PASS browser honors the explicit ZIP, omits an expired cookie and clears sanitized requests");
     } finally {
       await browser.close();
     }
@@ -514,5 +617,5 @@ try {
     server.kill();
     await stopped;
   }
-  assert.doesNotMatch(output, /Unexpected external request:|EPA dataset could not be read/, output);
+  assert.doesNotMatch(output, /Unexpected external request:|EPA dataset could not be read|QA_INVALID_ZIP|QA_LEGACY_STREET/, output);
 }

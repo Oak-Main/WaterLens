@@ -21,6 +21,8 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Let proxy.ts strip location input from /results/ before canonicalizing it.
+  skipTrailingSlashRedirect: true,
   // lib/epa-dataset.ts opens these files at run time, so the build can't find them by itself.
   outputFileTracingIncludes: {
     "/results": ["./data/epa/**/*.gz"],
@@ -31,6 +33,7 @@ const nextConfig = {
   async redirects() {
     // Keep older /check links usable; the address form lives on the homepage.
     return [
+      { source: "/:path((?!results/$).+)/", destination: "/:path", permanent: true },
       { source: "/check", destination: "/#lookup", permanent: false },
       // Legal routes readers and crawlers expect. The text lives on /legal (sections #privacy and #terms).
       { source: "/privacy", destination: "/legal#privacy", permanent: true },

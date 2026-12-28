@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -13,12 +14,19 @@ const { chromium } = require("playwright");
 const axePath = require.resolve("axe-core/axe.min.js");
 const nextBin = require.resolve("next/dist/bin/next");
 
+const RESULT_HEADINGS = new Map([
+  ["/results", "Enter your ZIP code to find possible suppliers"],
+  ["/results?zip=82001", "Cheyenne Board of Public Utilities"],
+  ["/results?zip=00003", "00003"],
+  ["/results?zip=96729", "Hoolehua"],
+]);
+const MISSING_ROUTE = "/check-missing-route";
+
 // Selected from the rendered internal-link crawl documented in the D1 evidence:
 // home plus the five most-linked non-home pages (ties broken by link occurrences).
 const ROUTES = ["/", "/standards/nsf-42-vs-53-vs-58-vs-372", "/methodology", "/contaminants", "/registry", "/about", "/pws", "/contaminants/CR6", "/contaminants/3014", "/contaminants/3100", "/contaminants/PB90", "/contaminants/1020",
-  // Pages built from data/epa: a full record, one with little data, a ZIP with several systems and one with none.
-  "/pws/NJ0714001", "/pws/MI0002360", "/contaminants/PFOA", "/results", "/results?zip=82001", "/results?zip=00003",
-  "/pws/state/ohio", "/pws/search?q=dayton", "/pws/search?q=zzzz", "/pws/OH5703512"];
+  "/pws/NJ0714001", "/pws/MI0002360", "/contaminants/PFOA", ...RESULT_HEADINGS.keys(),
+  "/pws/state/ohio", "/pws/search?q=dayton", "/pws/search?q=zzzz", "/pws/OH5703512", MISSING_ROUTE];
 const STATES = [
   { name: "desktop-light", viewport: { width: 1440, height: 900 }, theme: "light" },
   { name: "mobile-light", viewport: { width: 390, height: 844 }, theme: "light" },
@@ -123,12 +131,30 @@ try {
 
     for (const route of ROUTES) {
       const url = new URL(route, origin).href;
-      const zip = new URL(url).searchParams.get("zip");
-      if (zip) await context.addCookies([{ name: "water-zip", value: zip, url: origin }]);
-      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
+      if (route === "/results?zip=96729") {
+        // A still-valid cookie for Cheyenne must never supply an explicit Hoolehua report.
+        await context.addCookies([{
+          name: "water-zip", value: "82001", domain: new URL(origin).hostname, path: "/results",
+          httpOnly: true, secure: url.startsWith("https:"), sameSite: "Lax",
+        }]);
+      }
+      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
+      assert.equal(response?.status(), route === MISSING_ROUTE ? 404 : 200, route);
+      const heading = RESULT_HEADINGS.get(route);
+      if (heading) {
+        await page.getByRole("heading", { level: 1, name: heading, exact: true }).waitFor();
+        const report = await page.locator("main").innerText();
+        if (route === "/results?zip=96729") {
+          assert.match(report, /HI0000230/);
+          assert.match(report, /matched it using information published by the supplier or its state/);
+          assert.doesNotMatch(report, /82001|Cheyenne Board of Public Utilities|WY5600011/);
+          await context.clearCookies({ name: "water-zip" });
+        } else if (route === "/results" || route === "/results?zip=00003") {
+          assert.doesNotMatch(report, /Possible supplier for ZIP code|EPA records for/i);
+        }
+      }
       await page.evaluate(() => document.fonts?.ready);
       await page.waitForTimeout(250);
-      if (zip && !(await page.textContent("main")).includes(zip)) throw new Error(`${route} did not load a report`);
       await page.addScriptTag({ path: axePath });
       const results = await page.evaluate(async () => window.axe.run(document));
       const entry = {

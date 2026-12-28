@@ -1,8 +1,11 @@
-"""Links on a page must keep their text and address in its Markdown mirror."""
+"""Check Markdown link preservation and publication of public section mirrors."""
 
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from compile_md_mirrors import extract_article_markdown
+from compile_md_mirrors import compile_mirrors, extract_article_markdown
 
 HTML = """<main><nav><a href="/">Home</a></nav><h1>Title</h1>
 <p>See the <a href="/registry">guide [v2]</a>. Then <a href="#top">go up</a>.</p>
@@ -29,6 +32,41 @@ class LinkTests(unittest.TestCase):
         ]:
             self.assertIn(expected, body)
         self.assertNotIn("Home", body)
+
+
+class SectionMirrorTests(unittest.TestCase):
+    def test_publishes_public_section_at_its_existing_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dist = root / "dist"
+            dist.mkdir()
+            (dist / "methodology.html").write_text(HTML, encoding="utf-8")
+            public = root / "web" / "public" / "aeo"
+            public.mkdir(parents=True)
+            section = "# Official records\n\nSee the EPA drinking water records.\n"
+            (public / "public-water-records.md").write_text(section, encoding="utf-8")
+            config = root / "aeo.config.json"
+            config.write_text(json.dumps({
+                "origin": "https://taptoglass.com",
+                "pages": [{"path": "/methodology"}],
+                "public_section_mirrors": ["public-water-records"],
+            }), encoding="utf-8")
+
+            summary = compile_mirrors(config, dist)
+            entries = json.loads(Path(summary["kv_upload_path"]).read_text(encoding="utf-8"))
+            bundle = {entry["key"]: entry["value"] for entry in entries}
+            self.assertEqual(bundle["taptoglass.com/aeo/public-water-records.md"], section)
+            self.assertEqual(bundle["taptoglass.com/aeo/methodology.md"], bundle["taptoglass.com/methodology.md"])
+            self.assertEqual(
+                bundle["taptoglass.com/llms.txt"].splitlines()[-1],
+                "- [Official records](https://taptoglass.com/aeo/public-water-records.md)",
+            )
+            self.assertEqual(set(bundle), {
+                "taptoglass.com/methodology.md",
+                "taptoglass.com/aeo/methodology.md",
+                "taptoglass.com/aeo/public-water-records.md",
+                "taptoglass.com/llms.txt",
+            })
 
 
 if __name__ == "__main__":
