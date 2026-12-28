@@ -3,8 +3,7 @@ import Link from "next/link";
 import { Button, Card, Container, Section } from "@/components/ui";
 import { WaveDivider } from "@/components/graphics/WaveDivider";
 import { CONTAMINANTS, FILTERS } from "@/lib/data";
-
-import { PUBLIC_WATER_SYSTEMS } from "@/lib/public-water-systems";
+import { EPA_DATA } from "@/lib/epa-dataset";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -33,8 +32,8 @@ const references = [
   {
     href: "/pws",
     title: "Water systems directory",
-    count: PUBLIC_WATER_SYSTEMS.length,
-    unit: "public water systems",
+    count: EPA_DATA.counts.systems,
+    unit: "active community water systems",
     description:
       "System identifiers and links to official water quality records.",
   },
@@ -78,9 +77,8 @@ export default function NotFound() {
               We couldn&rsquo;t resolve that page
             </h1>
             <p className="mx-auto mt-4 max-w-md text-lede text-ink-600 dark:text-ink-300">
-              The link may be outdated or the page may have moved. Your water data
-              is still a single lookup away — start from your ZIP code, or head back
-              to the homepage.
+              The link may be outdated or the page may have moved. Look up possible
+              water suppliers by ZIP code or return to the homepage.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -119,7 +117,7 @@ export default function NotFound() {
                   <span className="font-mono text-2xl font-semibold tabular-nums text-ink-900 dark:text-white">
                     {r.count.toLocaleString("en-US")}
                   </span>
-                  <span className="mt-1 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                  <span className="mt-1 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-300">
                     {r.unit}
                   </span>
                   <h3 className="mt-4 text-title-2 text-ink-900 dark:text-white">

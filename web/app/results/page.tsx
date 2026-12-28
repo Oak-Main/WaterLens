@@ -41,9 +41,13 @@ function Candidates({ items }: { items: ZipCandidate[] }) {
   );
 }
 
-export default async function ResultsPage() {
-  const zip = (await cookies()).get("water-zip")?.value ?? "";
-  if (!/^\d{5}$/.test(zip)) {
+export default async function ResultsPage({ searchParams }: {
+  searchParams: Promise<{ zip?: string | string[] }>;
+}) {
+  const { zip: requestedZip } = await searchParams;
+  // A report link must use its own ZIP. The cookie is only for the form's bare /results URL.
+  const zip = requestedZip === undefined ? (await cookies()).get("water-zip")?.value : requestedZip;
+  if (typeof zip !== "string" || !/^\d{5}$/.test(zip)) {
     return (
       <Section tone="sunken" density="loose">
         <Container>
