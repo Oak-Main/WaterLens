@@ -21,6 +21,7 @@ except ImportError:  # pragma: no cover - bs4 is installed in .venv and CI
 MAX_LLMS_BYTES = 4096
 UTM_PATTERN = re.compile(r"[?&]utm_[a-z0-9_]+=", re.IGNORECASE)
 LAST_UPDATED_PATTERN = re.compile(r"Last updated:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
+SECTION_SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def normalize_ws(text: str) -> str:
@@ -335,6 +336,25 @@ def compile_mirrors(config_path: Path, dist_dir: Path) -> dict:
         slug = slug_from_route(route)
         add_kv(f"{host}/aeo/{slug}.md", markdown)
         pages_meta.append(meta)
+
+    # The Next.js AEO gate checks these public files against their source sections.
+    section_slugs = config.get("public_section_mirrors", [])
+    if not isinstance(section_slugs, list):
+        raise ValueError("public_section_mirrors must be a list of section slugs")
+    public_sections = (config_path.parent / "web" / "public" / "aeo").resolve()
+    for slug in section_slugs:
+        if not isinstance(slug, str) or not SECTION_SLUG_PATTERN.fullmatch(slug):
+            raise ValueError("Invalid public Markdown section slug")
+        key = f"{host}/aeo/{slug}.md"
+        if key in seen_kv_keys:
+            raise ValueError(f"Duplicate Markdown key: {key}")
+        filename = (public_sections / f"{slug}.md").resolve()
+        if not filename.is_relative_to(public_sections):
+            raise ValueError(f"Markdown section is outside the public directory: {slug}")
+        section_markdown = filename.read_bytes().decode("utf-8")
+        if not section_markdown.strip() or UTM_PATTERN.search(section_markdown):
+            raise ValueError(f"Invalid content for public Markdown section: {slug}")
+        add_kv(key, section_markdown)
 
     llms_txt = build_llms_txt(config, pages_meta, origin)
     (dist_resolved / "llms.txt").write_text(llms_txt, encoding="utf-8", newline="\n")
