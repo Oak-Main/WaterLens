@@ -55,7 +55,7 @@ export default async function StatePage({ params }: Props) {
             <Eyebrow>Water systems by state</Eyebrow>
             <h1 className="text-display-2">{state.name} water systems</h1>
             <p data-aeo-answer="true" className="mt-5 text-lede text-ink-600 dark:text-ink-300">
-              EPA lists {n(summary.total)} active community water system{summary.total === 1 ? "" : "s"} in {state.name}, including {n(summary.large)} serving more than {n(LARGE_SYSTEM)} people, with lead, violation, and PFAS survey records below.
+              EPA lists {n(summary.total)} active community water system{summary.total === 1 ? "" : "s"} here. {n(summary.large)} of them serve{summary.large === 1 ? "s" : ""} more than {n(LARGE_SYSTEM)} people, with lead, violation, and PFAS survey records below.
             </p>
           </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
