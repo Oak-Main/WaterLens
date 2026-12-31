@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { parseHtmlDocument } from './aeo-geo-lint.mjs';
+import { collectSourceLinks, parseHtmlDocument } from './aeo-geo-lint.mjs';
 import { computeSubstantiveHashes } from './build-symbiotic-geo.mjs';
 
 const INDEXNOW_KEY = 'd390aee0a606d453b3585684871efd3e';
@@ -141,7 +141,6 @@ function main() {
 
   // Extract machine-readable page facts from built HTML
   const pages = [];
-  const siteApex = new URL(CANONICAL_ORIGIN).hostname.replace(/^www\./, '').toLowerCase();
   for (const htmlFile of htmlFiles) {
     const rawHtml = fs.readFileSync(htmlFile, 'utf8');
     const doc = parseHtmlDocument(rawHtml);
@@ -162,17 +161,7 @@ function main() {
     const titleEl = queryAll(doc, (el) => el.tag === 'title', true)[0];
     const pageTitle = titleEl ? rawTextOf(titleEl).replace(/\s+/g, ' ').trim() : 'TapToGlass';
 
-    const citations = [...DEFAULT_CITATIONS];
-    for (const a of queryAll(doc, (el) => el.tag === 'a' && Boolean(el.attrs.href))) {
-      const href = a.attrs.href.trim();
-      if (!href.startsWith('https://')) continue;
-      try {
-        const host = new URL(href).hostname.replace(/^www\./, '').toLowerCase();
-        if (host !== siteApex) citations.push(href);
-      } catch {
-        // ignore invalid href
-      }
-    }
+    const citations = collectSourceLinks(doc, CANONICAL_ORIGIN, DEFAULT_CITATIONS);
 
     const entities = [];
     for (const s of queryAll(
