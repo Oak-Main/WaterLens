@@ -44,17 +44,25 @@ const homeJsonLd = {
         price: "0",
         priceCurrency: "USD",
       },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      citation: [
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+      ],
+      isBasedOn: [
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+      ],
     },
     {
       "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: [
         {
           "@type": "Question",

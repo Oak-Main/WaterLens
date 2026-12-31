@@ -123,7 +123,7 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
     description: info.summary,
     dateModified: REFERENCE_CHECKED,
     about: { "@type": "Thing", name: c.name },
-    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
     citation: [EPA_STANDARDS, CCR_LANGUAGE],
   };
   return (
@@ -147,7 +147,9 @@ export default async function ContaminantPage(props: { params: Promise<{ code: s
             <h1 className="text-display-2 text-ink-900 dark:text-white">
               {c.name}
             </h1>
-            <p className="mt-4 text-lede text-ink-600 dark:text-ink-300">{info.summary}</p>
+            <p data-aeo-answer="true" className="mt-4 text-lede text-ink-600 dark:text-ink-300">
+              {info.summary} Review the {info.label.toLowerCase()} ({info.value}), public health goal ({info.goal}), common sources, and NSF/ANSI filter verification steps below.
+            </p>
             <p className="mt-3 text-sm text-ink-600 dark:text-ink-300">
               Last updated: <time dateTime={REFERENCE_CHECKED} className="font-mono">{REFERENCE_CHECKED}</time>
             </p>

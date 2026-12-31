@@ -82,6 +82,7 @@ export function HowItWorks() {
     <>
       <Section id="how-it-works" tone="sunken">
         <Container>
+          <div data-geo-methodology="true">
           <Reveal>
             <SectionHeading
               eyebrow="How it works"
@@ -113,6 +114,7 @@ export function HowItWorks() {
               ))}
             </ol>
           </Reveal>
+          </div>
         </Container>
       </Section>
 

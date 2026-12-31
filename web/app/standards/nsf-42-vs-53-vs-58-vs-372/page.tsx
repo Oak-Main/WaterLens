@@ -97,18 +97,16 @@ const pageJsonLd = {
       datePublished: "2026-12-13",
       dateModified: "2026-12-13",
       mainEntityOfPage: `${SITE_URL}${PAGE_PATH}`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
       author: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      citation: KEY_FACTS.map((fact) => fact.href),
+      isBasedOn: KEY_FACTS.map((fact) => fact.href),
     },
     {
       "@type": "FAQPage",
+      "@id": `${SITE_URL}${PAGE_PATH}#faq`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: [
         {
           "@type": "Question",

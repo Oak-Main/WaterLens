@@ -12,9 +12,15 @@ export interface Crumb {
  * array so the visible trail and the structured data can never disagree.
  */
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const leafSlug = (items[items.length - 1]?.label ?? "page")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${SITE_URL}/#breadcrumb-${leafSlug || "page"}`,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     itemListElement: items.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
