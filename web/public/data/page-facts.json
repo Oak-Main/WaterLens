@@ -1,0 +1,1608 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "dom_taptoglass",
+  "canonical_origin": "https://www.taptoglass.com",
+  "indexnow_key": "d390aee0a606d453b3585684871efd3e",
+  "generated_at_utc": "2026-12-22T00:00:00Z",
+  "pages": [
+    {
+      "page_url": "https://www.taptoglass.com/about",
+      "route": "/about",
+      "title": "About · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "The information needed to understand your tap water already exists — it is just buried in federal databases, written for engineers, and surrounded by companies with something to sell. We translate that public record into a clear, honest answer, and we do it without selling you the hardware.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "057a0c196b0b4e111a86566a64846d179ccb8801872b56f401bbaf941afd9c9c",
+      "jsonld_graph_sha256": "07825a1a3b83c0c857fdb4d64e87cd548eddc92c9e6d62a63228dacacaaf8494"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1005",
+      "route": "/contaminants/1005",
+      "title": "Arsenic in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, arsenic can cause skin damage and circulation problems, and may raise the risk of cancer. Review the legal mcl ( 10 µg/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "bf56d9a3f786391734edd7e051393a611f11d9e98e3a3422b226e407f1a7ba0b",
+      "jsonld_graph_sha256": "4178ac1546eedf8669ccd382c56aee39db3e7c0c4007d57981a6324276035c83"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1010",
+      "route": "/contaminants/1010",
+      "title": "Barium in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, barium can raise blood pressure. Review the legal mcl ( 2 mg/L ), public health goal ( 2 mg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "16854955007ca86080c3f08d2b3fc174be45df295cd5adf2a724a9a0026b4e8b",
+      "jsonld_graph_sha256": "0fed55092bfba371f5d963d84c5c0198bd837840fbf4782ce9fd6d62184b3aa1"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1015",
+      "route": "/contaminants/1015",
+      "title": "Cadmium in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, cadmium can cause kidney damage. Review the legal mcl ( 0.0050 mg/L ), public health goal ( 0.0050 mg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "be83e5123a419380ce322cc62e7bb5d551bce105ea77ac09d6280b799fca4041",
+      "jsonld_graph_sha256": "3f7d92a46140a7b190e9eb3dbbfc69e75e59e478536a7f4d61825f7b753b4790"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1020",
+      "route": "/contaminants/1020",
+      "title": "Total Chromium in Drinking Water — Federal total chromium limit",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "The federal standard covers total chromium, including chromium-3 and chromium-6. Review the federal mcl ( 100 µg/L ), public health goal ( 100 µg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/chromium-drinking-water",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "5f42cbf1d2abefca0f547ea2f3f4ab7556a17bf92ef616c4c2bf90b0e783ef07",
+      "jsonld_graph_sha256": "c9963be01c8edf1a0fd769110452b58b964b461f075d058c4c5db3b84c7af4d9"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1035",
+      "route": "/contaminants/1035",
+      "title": "Mercury (inorganic) in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Well above the limit for many years, inorganic mercury can cause kidney damage. Review the legal mcl ( 0.0020 mg/L ), public health goal ( 0.0020 mg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "5bc4f08de8fdb410b470cac3f508e29f1b153e6066a2d227ef446d2415c10c10",
+      "jsonld_graph_sha256": "1d9066f32b3eac5652e6110f22347d9d7d2386b199b6e54ea12fc0f1a13cbb47"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1040",
+      "route": "/contaminants/1040",
+      "title": "Nitrate in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit, nitrate can make infants under six months seriously ill. Follow local public health instructions. Review the legal mcl ( 10 mg/L as nitrogen ), public health goal ( 10 mg/L as nitrogen ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "2435016198aefa327189a6b5e30739da6f45e1cfb123a33641dfdab1d2655fcf",
+      "jsonld_graph_sha256": "59e970466ff2bfdc019b8969aec2560bef459755728a90b20abd4094f69d1c40"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1041",
+      "route": "/contaminants/1041",
+      "title": "Nitrite in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit, nitrite can make infants under six months seriously ill. Follow local public health instructions. Review the legal mcl ( 1 mg/L as nitrogen ), public health goal ( 1 mg/L as nitrogen ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "82a89213be559d7308b8ec2611f2c076c4441eebdb6428d9ff7301ce20843944",
+      "jsonld_graph_sha256": "575b41e713898220baf7abb238142b21aab3b54fef628dc4f353ac60454e9e2f"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/1925",
+      "route": "/contaminants/1925",
+      "title": "Fluoride in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, fluoride can cause bone disease. At 2 mg/L or more, it can stain or pit the teeth of children under nine. Review the legal mcl ( 4 mg/L ), public health goal ( 4 mg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "55520c54fcb46dd3ce90adee1021733ddf582c97d9c5dd562cc3fecd4e82e154",
+      "jsonld_graph_sha256": "a5e0dc7a973ff7d93f04ffc2877386f0d5d37bfa203a63fa929c5ee400f17bab"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2050",
+      "route": "/contaminants/2050",
+      "title": "Atrazine in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Well above the limit for many years, atrazine can cause heart and circulation problems or reproductive difficulties. Review the legal mcl ( 3 µg/L ), public health goal ( 3 µg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c2ec33044f255f3a54ae67905c75a51d2101629322596c02528b91d5b12d7e66",
+      "jsonld_graph_sha256": "434fcaaab886cb888844dad2215eb0e1cdd99169e1505be142adc4d83147bd35"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2456",
+      "route": "/contaminants/2456",
+      "title": "Haloacetic Acids (HAA5) in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "This limit covers a group of disinfection byproducts. Some individual compounds have their own health goals. Review the legal mcl ( 60 µg/L ), public health goal ( No group goal ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c6d1bc7bc320a2efb110869ffbd0d115375094b408214f85d9be9d011e3c755c",
+      "jsonld_graph_sha256": "619279c23e51335bcf7d095f6735bf2d989c18d771b25612b6a4662ec07234b3"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2950",
+      "route": "/contaminants/2950",
+      "title": "Total Trihalomethanes in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "This limit covers a group of disinfection byproducts. Some individual compounds have their own health goals. Review the legal mcl ( 80 µg/L ), public health goal ( No group goal ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c8ab64fbd4f29fdbf3a60569503904e8eb15e233e3c28c4b90bce01e5c785a4b",
+      "jsonld_graph_sha256": "33fb3c481e760ebe4c920280d400a10cf6d3e63baf46dd4da2fb269e88b09f71"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2984",
+      "route": "/contaminants/2984",
+      "title": "Trichloroethylene in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, trichloroethylene can cause liver problems and may raise the risk of cancer. Review the legal mcl ( 5 µg/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "6f8959776e4f450ee7312857cf7b42719bb4a0891c3a1065f05c7bed6e871079",
+      "jsonld_graph_sha256": "3212c191eb8a4081883da0d4d3087bbace60fbb70c8f89d8dd0d352db5233e1b"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2987",
+      "route": "/contaminants/2987",
+      "title": "Tetrachloroethylene in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, tetrachloroethylene can cause liver problems and may raise the risk of cancer. Review the legal mcl ( 5 µg/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "2b44a488a6eec1269278c06e112d82ddc9a102672a6132f85b681dfcea9b52c8",
+      "jsonld_graph_sha256": "674552cd4d35c185b318159432193808cc719ac57eb5854e9413879362b244a4"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/2990",
+      "route": "/contaminants/2990",
+      "title": "Benzene in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, benzene can cause anemia or fewer blood platelets, and may raise the risk of cancer. Review the legal mcl ( 5 µg/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "477612e5aa512b71749a3c9d5e535a8e2621109656c49e952229cb4a12e6a442",
+      "jsonld_graph_sha256": "cf2ff2be60c5186d66b6ae434b09c824166863d6bdc5e45eab33878e0f008d79"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/3014",
+      "route": "/contaminants/3014",
+      "title": "E. coli in Drinking Water — Routine and repeat testing",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "E. coli in drinking water can indicate fecal contamination. Follow local advisories right away. Review the federal standard ( Based on routine and repeat testing ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.law.cornell.edu/cfr/text/40/141.52",
+        "https://www.law.cornell.edu/cfr/text/40/141.63"
+      ],
+      "substantive_body_sha256": "198698629dbde35366f48eab932ee2c11458a68bb7ccc1b47daf1d78dd7fe4f3",
+      "jsonld_graph_sha256": "862587eb0641c2ea566e63c19c199b500cb6cbbfb9d21a01f9dc7d393dc9130b"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/3100",
+      "route": "/contaminants/3100",
+      "title": "Total Coliform in Drinking Water — Testing and follow-up",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "A positive total coliform result calls for follow-up. One result alone does not establish a federal violation. Review the federal rule ( Treatment technique ), public health goal ( Check utility findings ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.law.cornell.edu/cfr/text/40/141.859"
+      ],
+      "substantive_body_sha256": "29ec552bbdb1b9e6adf7eea7abc7eb5a9055292749c4f203c53f0c0a94bf13c3",
+      "jsonld_graph_sha256": "f3a344000f85eee1afab48f6cad870d735a158a1a7e115a4c70924a779ad58db"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/4006",
+      "route": "/contaminants/4006",
+      "title": "Uranium in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, uranium may raise the risk of cancer and kidney damage. Review the legal mcl ( 30 µg/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "6cc81b92d45847ee35d1c36c8d63d9a74da3a6fc1e36ba2a779a976859caabad",
+      "jsonld_graph_sha256": "b82c8a765b0e8e8926e927f92bb2e52ed07fd50129f7a20299cd637ba17b1f1c"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/4010",
+      "route": "/contaminants/4010",
+      "title": "Combined Radium 226/228 in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Above the limit for many years, radium may raise the risk of cancer. Review the legal mcl ( 5 pCi/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "dbb3f791f707c70628edf36d6953350a1afbcc0c6239399c7a5d9995d756d379",
+      "jsonld_graph_sha256": "6d4261968141a6ff6928ba024d88bc95a259c60cb65f47f11b25443949aabbf8"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/6590",
+      "route": "/contaminants/6590",
+      "title": "PFBS in Drinking Water — Drinking Water Standards",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "PFBS has no limit of its own. EPA’s 2024 rule counts it in a mixture calculation, and EPA has proposed removing that part. Review the 2024 epa rule ( Mixture assessment ), public health goal ( Not set in this rule ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d2b855e9037dbb5adff35b9b872e56b9b7ea6bf4a13a8d300298799f372f2cb2",
+      "jsonld_graph_sha256": "bf91d23eec1a44f82ff964abaa4d4913fbbce03c9709e5461ba1862178db084a"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/CR6",
+      "route": "/contaminants/CR6",
+      "title": "Hexavalent Chromium in Drinking Water — California limit and public health goal",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "California regulates hexavalent chromium separately. The federal limit applies to total chromium. Review the california mcl ( 10 µg/L ), public health goal ( 0.02 µg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/chromium-drinking-water",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Chromium6.html",
+        "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/SWRCBDDW-21-003_hexavalent_chromium.html"
+      ],
+      "substantive_body_sha256": "e06d85df879afedae089a4ab58879643d8326ba4c92ae929134ad2dffae921b9",
+      "jsonld_graph_sha256": "c22dc1c537a58874bd334a6f5e114faff850367f19e043b7bd1432787b975544"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/CU90",
+      "route": "/contaminants/CU90",
+      "title": "Copper in Drinking Water — Action Level",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "A utility report cannot tell you the copper level at your own faucet. Review the action level (90th percentile) ( 1.3 mg/L ), public health goal ( 1.3 mg/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c00f41397b6aba8f3e09f8733ebd4ba9a2b1d214d490f8f82b71c162ae8d38b5",
+      "jsonld_graph_sha256": "701baa166861a0724f33616db8f0473a7a66dd7e3d76ea21cfc250f358ecfb15"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/GENX",
+      "route": "/contaminants/GENX",
+      "title": "GenX (HFPO-DA) in Drinking Water — EPA’s 2024 PFAS rule",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA set this limit in 2024. Water systems have until April 26, 2029 to meet it, and EPA has proposed changes. Review the 2024 epa mcl ( 10 ng/L ), public health goal ( 10 ng/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "993f22d4bcfb3bd3c00a146b31533002ee90ad540495df98dbcd9284186aec30",
+      "jsonld_graph_sha256": "5c537b6b155ec51a805342863311d32d67c4bb2d6b6f519b4383cf2adbbb1c7f"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/PB90",
+      "route": "/contaminants/PB90",
+      "title": "Lead in Drinking Water — Action Level",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "A utility report cannot tell you the lead level at your own faucet. Review the action level (90th percentile) ( 15 ppb, then 10 ppb from November 2027 ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "https://www.epa.gov/lead/frequent-questions-about-lead-drinking-water",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.nsf.org/gb/en/knowledge-library/nsf-ansi-58-reverse-osmosis-drinking-water-treatment-systems"
+      ],
+      "substantive_body_sha256": "1c9e8fd360256439c3ff55a617f3ba70d7d728f5decf9575059313f70e328c76",
+      "jsonld_graph_sha256": "6646db35c4db5c2ec3f6b22f933fd0ba5117df2ea58ffe6e442c991829fd907e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/PFHXS",
+      "route": "/contaminants/PFHXS",
+      "title": "PFHxS in Drinking Water — EPA’s 2024 PFAS rule",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA set this limit in 2024. Water systems have until April 26, 2029 to meet it, and EPA has proposed changes. Review the 2024 epa mcl ( 10 ng/L ), public health goal ( 10 ng/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "cb6754d6fed3ed23b0dd7714d3ab5d353eb8c7254756abbab7d7137de498f9e1",
+      "jsonld_graph_sha256": "47ae350ea919f002a03a8a3e2714a710c02b9a108474e0a8d4892462dcc3fc36"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/PFNA",
+      "route": "/contaminants/PFNA",
+      "title": "PFNA in Drinking Water — EPA’s 2024 PFAS rule",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA set this limit in 2024. Water systems have until April 26, 2029 to meet it, and EPA has proposed changes. Review the 2024 epa mcl ( 10 ng/L ), public health goal ( 10 ng/L ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "0cf3986ae80db506e736ec999148b038f6e3c751af9e3e21694cc017a530f63c",
+      "jsonld_graph_sha256": "975df20db6cef3056ab79da46b1e98e5a582ae7cc3497e607a5e978d3986f1fb"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/PFOA",
+      "route": "/contaminants/PFOA",
+      "title": "PFOA in Drinking Water — EPA’s 2024 PFAS rule",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA set this limit in 2024. Water systems have until April 26, 2029 to meet it, and EPA has proposed changes. Review the 2024 epa mcl ( 4 ng/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "80ad947d4a22295a57ac0fd7ba5dba0c237d0aae34cf057fa1bb6e7912cab0d7",
+      "jsonld_graph_sha256": "1cbf7b3ff28aa1a6f1c336c8530542d4ef896aa0de994488c3dc5c6e8587846f"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants/PFOS",
+      "route": "/contaminants/PFOS",
+      "title": "PFOS in Drinking Water — EPA’s 2024 PFAS rule",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA set this limit in 2024. Water systems have until April 26, 2029 to meet it, and EPA has proposed changes. Review the 2024 epa mcl ( 4 ng/L ), public health goal ( 0 ), common sources, and NSF/ANSI filter verification steps below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.ecfr.gov/current/title-40/part-141/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d2d22ff1ac48e6094a39e44055e8e6280c84d248d07018538ce8df9197b570e0",
+      "jsonld_graph_sha256": "2e94a20cf18d0fc912cdeff9a3571e300d3742435361bf8de6dc26e04addcb9e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/contaminants",
+      "route": "/contaminants",
+      "title": "Drinking Water Contaminant Glossary · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Compare federal and state drinking water rules. Some use a concentration limit. Others require follow-up based on sampling patterns. Check the substance, units, jurisdiction and monitoring period in your supplier’s report.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "a057e0cdb23055636be70db0e171f92fa46c65ebedfd64c2d7f8bc20cdf33a16",
+      "jsonld_graph_sha256": "fa27e67aed94181b6e957c2549f86a22d4b6674853c96e11f39a343c8bd9e7fd"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/",
+      "route": "/",
+      "title": "TapToGlass — Public water system records",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "TapToGlass matches five-digit US ZIP codes to community water systems and shows EPA’s lead, violation and PFAS survey records for each one, with zero accounts or personal data capture. Under the EPA Lead and Copper Rule Improvements (LCRI), public water systems face a 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level beginning November 1, 2027, alongside a 0 mg/L Maximum Contaminant Level Goal (MCLG) rather than a numeric federal MCL. Households evaluating lead filters should verify NSF/ANSI 53 or 58 certification for their exact model and cartridge.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.cityofmadison.com/news/2026-05-26/madison-water-utility-releases-latest-annual-drinking-water-quality-report",
+        "https://www.cityofmadison.com/water/documents/water-quality/WaterQualityEnglish.pdf",
+        "https://www.epa.gov/ccr/ccr-information-consumers",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.phoenix.gov/administration/departments/waterservices/water-quality/water-quality-reports.html",
+        "https://www.phoenix.gov/content/dam/phoenix/waterservicessite/documents/wsdprimarywqr.pdf",
+        "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf"
+      ],
+      "substantive_body_sha256": "0aaf50063503267f8f4d80af4e4e08f0271b04b52788dd3bba67ace875b717e3",
+      "jsonld_graph_sha256": "35c31a2c282d123d68f01274f0b9cb81737f3093de6eb9f9f2c3bd618aeeedfe"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/methodology",
+      "route": "/methodology",
+      "title": "Methodology · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "The lookup matches your ZIP code to EPA’s service-area map, then shows what EPA’s records list for each system. The filter registry explains how to check a reduction claim.",
+      "citations": [
+        "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://media.githubusercontent.com/media/USEPA/ORD_SAB_Model/HEAD/Version_History/3_0/Census_Tables/Blocks_V_3_0.csv",
+        "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_System_Boundaries/FeatureServer/0",
+        "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_zcta_national.zip",
+        "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt"
+      ],
+      "substantive_body_sha256": "a845df49a8b4e506a92551d15ed853915a1d9eb5b54bbffe6216f7e8c54cde00",
+      "jsonld_graph_sha256": "074e7618537c4c4e1082ff92034e6eb644fa7e4a9931dfc359a909d7c15fb8f6"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/MI0002310",
+      "route": "/pws/MI0002310",
+      "title": "City of Flint (MI0002310) · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists other systems as selling water to this one. Tests of that water may appear in the seller’s records: Genesee County Water System , Great Lakes Water Authority .",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH:::::PWSID:MI0002310",
+        "https://www.cityofflint.com/document_category/water-quality-report/",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/DWEHD/Community-Water-Supply/Contact-Information-Maps/community-water-supply-list.pdf?rev=e1e5a42a038a465ab022b6711a1c9c28"
+      ],
+      "substantive_body_sha256": "8e6f4df37b87363402a42f8f5b709e19a2ae79100182d664c71109bc2eb084fe",
+      "jsonld_graph_sha256": "2997cc9f61194fda61e5b310673ce85f9a79bd839f0150cc828c76b93f4d7f5e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/NJ0714001",
+      "route": "/pws/NJ0714001",
+      "title": "Newark Water Department (NJ0714001) · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists other systems as selling water to this one. Tests of that water may appear in the seller’s records: Belleville Water Dept , N.J.D.W.S.C. - Wanaque North .",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH:::::PWSID:NJ0714001",
+        "https://water.newarknj.gov/waterquality",
+        "https://www.epa.gov/ccr",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.nj.gov/cgi-bin/dep/watersupply/pwsdetail.pl?id=0714001"
+      ],
+      "substantive_body_sha256": "6765fcc5ec82bfb8debdb447c91a95e5165b6099c16d09db5ece71e7699d1ca6",
+      "jsonld_graph_sha256": "499fcdbef86f6fd541bbffd216152bc88e02330278e5ac2cee86b151e58ae1c4"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/alabama",
+      "route": "/pws/state/alabama",
+      "title": "Alabama Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 501 active community water system s here. 133 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "7977999b948c534a591c756a1d24ecca146260aeca7942409caa57e8c4d13b4b",
+      "jsonld_graph_sha256": "04968fcebdfd3fdad81274b730a5058a3c01a9922e152bfff33bbc85a8c479ec"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/alaska",
+      "route": "/pws/state/alaska",
+      "title": "Alaska Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 406 active community water system s here. 9 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "e4678a8f67ebbe7c82ed7f471cf1faaa570db8ddc614354fd7eb131e0dfcdf34",
+      "jsonld_graph_sha256": "b23db1cfa59817984aef70f7b10637f860aa7586083ba8659a2730277665b7f0"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/american-samoa",
+      "route": "/pws/state/american-samoa",
+      "title": "American Samoa Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 10 active community water system s here. 1 of them serve s more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "cf900fa1b602a2773f43a7769b980a09e947b9902aca3ee6ec11b781abd5e5a0",
+      "jsonld_graph_sha256": "ac5ac89334877d02fca8abba17f06cd985d7f9930bd47438319f8e6689891af4"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/arizona",
+      "route": "/pws/state/arizona",
+      "title": "Arizona Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 887 active community water system s here. 77 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "701901ec58081cca85b0c807f6877b84f93f7d01944d0bf8a60edae7d4a2982b",
+      "jsonld_graph_sha256": "8da0c3297c804ab5ca9ca47cde5fc9a0261511753bfd50a1e3eee36b7c6f41ed"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/arkansas",
+      "route": "/pws/state/arkansas",
+      "title": "Arkansas Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 658 active community water system s here. 54 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "807ef0c3c7dd235e2a084dff48fd11bdbe97240cc1a140f5db42740b74c975ed",
+      "jsonld_graph_sha256": "e079abc048c4498b21ec5c8e7e1f882db9254c2c777a37313e4eff5d783acd15"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/california",
+      "route": "/pws/state/california",
+      "title": "California Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 2,830 active community water system s here. 435 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "3307bf1015dcc05db0d75600ef5d5b031abd75efa0c9da20cfd3e1f1ad8d75ce",
+      "jsonld_graph_sha256": "9f00669cba760a61dcb03c137c38a1cb0ac28bd7112872bcf3df7599009524a8"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/colorado",
+      "route": "/pws/state/colorado",
+      "title": "Colorado Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,058 active community water system s here. 96 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "9b59099b7dba3691d839dbd8fb3b0feb6d538bd5baf438de318003a16ca23d66",
+      "jsonld_graph_sha256": "45361e0facccfd1aa40757c25eeee4b528c69f79b7b9ca478cc695483e8cd835"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/connecticut",
+      "route": "/pws/state/connecticut",
+      "title": "Connecticut Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 476 active community water system s here. 38 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "15d2cdcb6fd76d70a6cc560eca676cfcc789ca92a136fe10e3cc7ef39c64d80c",
+      "jsonld_graph_sha256": "b436095e89f2079381f559ef275bb50bcf9743b1ce9eaa61b0dd3a0a3c536531"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/delaware",
+      "route": "/pws/state/delaware",
+      "title": "Delaware Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 204 active community water system s here. 18 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d855f9771640a3d5e9d0a22459e142b496b67df8cb160853c68df1f49fa0ab05",
+      "jsonld_graph_sha256": "92e48debed644906c4a0424011de05b18d137e7c7a2a204f2d95c9866d3b9ff7"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/district-of-columbia",
+      "route": "/pws/state/district-of-columbia",
+      "title": "District of Columbia Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 4 active community water system s here. 3 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "3ae8c66dfb760c4b6e1c6cc5a50490e0280dfee1db19515dcaa3e56627c6afff",
+      "jsonld_graph_sha256": "40a6aef65ed91d8d51fb59fca3000882122dbc5cf1a8a90c9d10a6a896d19659"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/florida",
+      "route": "/pws/state/florida",
+      "title": "Florida Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,593 active community water system s here. 253 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c51ec987ed85f9a2658f4cf84dc07d10f4ea5f861a2b2a48ee4d953bec27f9c4",
+      "jsonld_graph_sha256": "b2466490938e644c2c7d9c7e91052f75f9ebf153707c7168f4047f8e85db6d3e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/georgia",
+      "route": "/pws/state/georgia",
+      "title": "Georgia Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,743 active community water system s here. 128 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "ea7a2bac3ebbd7f14e668752441f1590f644a2170745ebaa837fb244eb46df61",
+      "jsonld_graph_sha256": "1d3d70076a9001c39521decaf432834fea32164eda30e12c74b8832876ba3cc3"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/guam",
+      "route": "/pws/state/guam",
+      "title": "Guam Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 5 active community water system s here. 2 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "62bcc5f23c13ebb145066dd352088685572f41afd5a1bfc67c3ced65da7fa1a4",
+      "jsonld_graph_sha256": "bd71a7d9e4770b00625cf54dbbf49a7e583b178b0d778117031157ab4876a050"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/hawaii",
+      "route": "/pws/state/hawaii",
+      "title": "Hawaii Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 118 active community water system s here. 16 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "57f52fa4a9fa7de61e38eefb8a0b43792535361632f381adf113d2ea0ca5a8ee",
+      "jsonld_graph_sha256": "85c304a924f80da323910ee2cfc013a6e0806d497243bac36170774013b9c408"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/idaho",
+      "route": "/pws/state/idaho",
+      "title": "Idaho Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 771 active community water system s here. 28 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "53f5f44e593695571f968beb01622b0962e717d4924f5fc528f34e64f0632e63",
+      "jsonld_graph_sha256": "d38e51d2350779e2af173c37a41e24e578d00de9656ec4bf8c68d438d0a477e1"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/illinois",
+      "route": "/pws/state/illinois",
+      "title": "Illinois Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,788 active community water system s here. 226 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c783004a5806f7fefd3d83a1ddf003ba062d8001e2ff88b59ed044fbb4854d21",
+      "jsonld_graph_sha256": "b24afef76851caeb8ed3a3e881bc82714d5b945f2e0b2e05aeb55b2ce956ece5"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/indiana",
+      "route": "/pws/state/indiana",
+      "title": "Indiana Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 767 active community water system s here. 93 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "37fe1dad98f34c7b89d36decbcdbee13aacd88a5ca7f4b1098cf39bff2acf45d",
+      "jsonld_graph_sha256": "99f8ebd176b4883e0c2f5944ae70c562e5b6af23f32e84b95a6e1b9f94b803b5"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/iowa",
+      "route": "/pws/state/iowa",
+      "title": "Iowa Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,082 active community water system s here. 51 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "484b56e3d23448b473d8ce1c4132338bb884059eae4ddf4adaf84ba2aa35c09e",
+      "jsonld_graph_sha256": "c1ae92ec2ea7c04802caf350422a73f1426f2b0533f88103c1a5872ac671d45c"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/kansas",
+      "route": "/pws/state/kansas",
+      "title": "Kansas Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 853 active community water system s here. 33 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "a3e03dcf01c0bc5b0d004b72c47493bf313260ab3be6fa71bde80d0a5a301d66",
+      "jsonld_graph_sha256": "e89529c47c80577f603906481abdbeb257c12a43ffe6a7ac9d255ceab72828cb"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/kentucky",
+      "route": "/pws/state/kentucky",
+      "title": "Kentucky Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 372 active community water system s here. 95 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "b94fc2657b39d2a53b6c4c0788975b5661702cb8edd65548f7f862b02e4b8f6a",
+      "jsonld_graph_sha256": "1d591f3a73c2c78c5be237bce3cab7d914877daf5c5b11d5bbdc8324bd2ce0b4"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/louisiana",
+      "route": "/pws/state/louisiana",
+      "title": "Louisiana Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 898 active community water system s here. 86 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "0199211e62d81414c4b1af0785a094839bbdb91c24187dd3bbddff9150b2ae93",
+      "jsonld_graph_sha256": "c28ab8cfd186a9987aa45b4861c71ab228d25eb7bd385e5e6d0226a97a12e346"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/maine",
+      "route": "/pws/state/maine",
+      "title": "Maine Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 386 active community water system s here. 13 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "7d2e12532a0536f2d8bd51f15e1ee80c19321f6abaa5c2e10487f484b892a913",
+      "jsonld_graph_sha256": "9fd38f094dc9b66c263217fbb4cd12ab6485d607731f540157669e3a2e512049"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/maryland",
+      "route": "/pws/state/maryland",
+      "title": "Maryland Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 460 active community water system s here. 32 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "4f526407190531295108d6817dbeac6de4a5c88634da0d50069edf10e9f25c8b",
+      "jsonld_graph_sha256": "468fdc95f21a1b927505e46a4ff24863dbfcb832454740dca4f1a32281f6861c"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/massachusetts",
+      "route": "/pws/state/massachusetts",
+      "title": "Massachusetts Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 528 active community water system s here. 170 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "75a2dcb89c9430ede09f5a9a292a201a64ca4187176cba7f5b89c5d863504086",
+      "jsonld_graph_sha256": "adc2ff91f4e77b9e456850e272ba89d53ee78c9365fdb82025ed2f564fd7739e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/michigan",
+      "route": "/pws/state/michigan",
+      "title": "Michigan Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,376 active community water system s here. 138 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "0a9181607290a358d069ea6ad9c0fddb7873ad3b1e938fba25d05ddaa93f5c70",
+      "jsonld_graph_sha256": "f3becda7181bf70e0a0dcc40e46a33b17e5e35dc09b894cee0c6c5ad5dd0859b"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/minnesota",
+      "route": "/pws/state/minnesota",
+      "title": "Minnesota Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 969 active community water system s here. 96 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "56cb3bd04543b1a6ecb99438031e13e222c31f524086010143f39aa42b4b3030",
+      "jsonld_graph_sha256": "6d1f2561c500cbf1e07e27db51c80793a48a8a05cc5b52301662234b3da890b6"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/mississippi",
+      "route": "/pws/state/mississippi",
+      "title": "Mississippi Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,011 active community water system s here. 56 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "b25a457d53a0a00318d5aea86ae750ac0561048d56c772041bd74d49284a1136",
+      "jsonld_graph_sha256": "8a1fea3bcbfae5d832a71587fecba68c0934df0adda643ba8da182dbdad7f277"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/missouri",
+      "route": "/pws/state/missouri",
+      "title": "Missouri Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,434 active community water system s here. 80 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d2e19fb6d0f3d5bcbf5b1cfe5d13d649da1114e4d00a79e19f3ebb44bfdc7d8a",
+      "jsonld_graph_sha256": "2ec6fe9111edc3e51d701e7bc996ce258ac22c1802199646ecd3624d41a32183"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/montana",
+      "route": "/pws/state/montana",
+      "title": "Montana Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 804 active community water system s here. 10 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "f0ea3b51126c5207e1565fe57f77e82794b8dc74a203d09f4af59698aa40820e",
+      "jsonld_graph_sha256": "c0dc930ad2b5be368b04e9d360e20e73ecd92c275a49d4cadebc47d833436ad6"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/nebraska",
+      "route": "/pws/state/nebraska",
+      "title": "Nebraska Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 583 active community water system s here. 14 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "cd5320042acb19129c2d6a09c475ae2c9e400c1ed38f06285cd3ab753dc27b5e",
+      "jsonld_graph_sha256": "7ed0422c0a6b1a8643e396badd3af7e09a860643d0cbb74731c30a5a65696a80"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/nevada",
+      "route": "/pws/state/nevada",
+      "title": "Nevada Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 214 active community water system s here. 14 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "dd3204f0aee27059048fb6bc1ee9ae3e0908126b886f1a90a875f42c8349f9f3",
+      "jsonld_graph_sha256": "beb14f3227838d7e217eb872795d5f59f986a8b9ea2a58ece418fc8ca817af5f"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/new-hampshire",
+      "route": "/pws/state/new-hampshire",
+      "title": "New Hampshire Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 706 active community water system s here. 18 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d27a018213e6bf7345a9b94273cfc9e773a915982582ea825bca9dee1ccde095",
+      "jsonld_graph_sha256": "72376015e8810893fecf6b52e3578a484e4249739f4ce20a83d9b582eadf091b"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/new-jersey",
+      "route": "/pws/state/new-jersey",
+      "title": "New Jersey Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 555 active community water system s here. 160 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "c9e1558ec19421eb4b389a00f99c63e0234c797a67ca7cab9c9ed31554ff2956",
+      "jsonld_graph_sha256": "db8b551b2ef2c1210ab5dbd759b4b0688c4685345972653acf6c8c2472fb3722"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/new-mexico",
+      "route": "/pws/state/new-mexico",
+      "title": "New Mexico Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 620 active community water system s here. 35 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d72db2b7c0e66d7576bbed489ce5cca76c4972e8df1aa3e30efbe4777caa1769",
+      "jsonld_graph_sha256": "274f1e2ea465c7a2bb896596b61e1872e8790e2f8ceac62fe8b53c8a2a7aa95d"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/new-york",
+      "route": "/pws/state/new-york",
+      "title": "New York Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 2,246 active community water system s here. 149 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "b30303d0547d45ce8edf0bd62d63ecfa5b49aebe20e7e5003512e20227b9da32",
+      "jsonld_graph_sha256": "69305a9cd0bde69f12c04b732ea88e6ae6853e9abaaf01e527d6d3b6e3789541"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/north-carolina",
+      "route": "/pws/state/north-carolina",
+      "title": "North Carolina Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,978 active community water system s here. 150 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "fa493fb02a0e8ac4c5fe4bb5566e25ee853e7ae2e0d59b0cc10a648824c0284c",
+      "jsonld_graph_sha256": "76f1f563a820b8e2ca7084032bf9f2c98be6c67446f499e5eeee7eedcefb244f"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/north-dakota",
+      "route": "/pws/state/north-dakota",
+      "title": "North Dakota Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 305 active community water system s here. 10 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d786b7885b21ff6b3c299212ef0af6714a8bc9fd6ba76e4d4db70f6a3f3be82c",
+      "jsonld_graph_sha256": "16ea00c7d30ec412171aed5ec4b1fd98f47245a06b75ba22b0df0624747c61c8"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/northern-mariana-islands",
+      "route": "/pws/state/northern-mariana-islands",
+      "title": "Northern Mariana Islands Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 35 active community water system s here. 1 of them serve s more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "22c5fa85d15de3cfd3ff7ee5bbd05254df088fc31311dbfc71ad00abaa508fa3",
+      "jsonld_graph_sha256": "2037bb1568864175e0542c9b368d1415a541f1c941fd1b53a2390ffc8643e99e"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/ohio",
+      "route": "/pws/state/ohio",
+      "title": "Ohio Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,122 active community water system s here. 156 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "5c58b4243e32245ca51dd1765f83546770af78464833e0546d651dd7d3039f07",
+      "jsonld_graph_sha256": "e01cc6998f3654b5cbe80a6db387781da0f99ce2c4b96b3d8c76c73573981885"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/oklahoma",
+      "route": "/pws/state/oklahoma",
+      "title": "Oklahoma Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 890 active community water system s here. 53 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "6862c615edc7c8863bcc5742c2f92bb43be9bd1230ab2ab508d6885d4b05de78",
+      "jsonld_graph_sha256": "b8dd28901178815ee02eb879dc5a03fcd5bdabe38411dc7b400af2d249335732"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/oregon",
+      "route": "/pws/state/oregon",
+      "title": "Oregon Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 947 active community water system s here. 65 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "23b5263058a5e3a063dd4276d3e36ab212d53c734ab2e09ed23e6c7a832d8e0e",
+      "jsonld_graph_sha256": "32195e2750c687785974a40cde9b256b5d609e0e1413a5a6d8b9839bf79ccdf3"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/pennsylvania",
+      "route": "/pws/state/pennsylvania",
+      "title": "Pennsylvania Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,849 active community water system s here. 145 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "57fb21483e6fd0e09fc3fc7cb14b084c638a33c63a32c50a76bda8bd53502587",
+      "jsonld_graph_sha256": "4b0c1e6bc65b5867726098fab76b6761106db5f9b156ddf684fee8b0bc64ea51"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/puerto-rico",
+      "route": "/pws/state/puerto-rico",
+      "title": "Puerto Rico Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 404 active community water system s here. 55 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "b63b57f1ad182db586ae4dee3ed2a41e19b47a8e8546884df0e824588025b2a4",
+      "jsonld_graph_sha256": "9329a3a51b514d5e498c83e37c726253bd6ba6dc334b1df38f8987b26d230fad"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/rhode-island",
+      "route": "/pws/state/rhode-island",
+      "title": "Rhode Island Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 88 active community water system s here. 15 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "614077d89db50ec768b4d1fce9b3b522e9d6c6cc53beaeb65a898780ef22ebac",
+      "jsonld_graph_sha256": "8d3c02c897cdfa4f322021eb1ce9ea1f460e48499e0d5502e2ef7af20ac75cf9"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/south-carolina",
+      "route": "/pws/state/south-carolina",
+      "title": "South Carolina Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 559 active community water system s here. 82 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "360b1edb276b6f96db42498074f5a3e0b3904b215f31b1ec713e800ebaea2643",
+      "jsonld_graph_sha256": "fd6e8f0f01829706c3b1ae5a4ac6f8f960b0e160e84f62a4979f4bd38181d11a"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/south-dakota",
+      "route": "/pws/state/south-dakota",
+      "title": "South Dakota Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 460 active community water system s here. 19 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "d0b14cda01602cd91249b64ac13f06e6ac09d1210090520bd02702178754e76a",
+      "jsonld_graph_sha256": "f10761bb794560b2af2f370ce7cbcf15610585cc5788c3adc3aac3d63b4544a4"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/tennessee",
+      "route": "/pws/state/tennessee",
+      "title": "Tennessee Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 445 active community water system s here. 148 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "4a7923995193270e2ec01b7c7941e391022525bf328ba006170a646782f5fe61",
+      "jsonld_graph_sha256": "54f6b6d306888027c35e80f2788b3d6db207aa0772f1db2e838b285f44a8ebf9"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/texas",
+      "route": "/pws/state/texas",
+      "title": "Texas Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 4,757 active community water system s here. 419 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "8a186294fcaf03a252d273404d16c1db8dbb83ec7c049afcd1e7602c5c680356",
+      "jsonld_graph_sha256": "e11f0248638c39c785b62461c5a02774247ac34766e7b16326466328bbede73d"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/us-virgin-islands",
+      "route": "/pws/state/us-virgin-islands",
+      "title": "U.S. Virgin Islands Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 77 active community water system s here. 2 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "f9da5da9d8b62edab62cf0a5a68e8b88cb02df1ae3faab6ba28596ca73c2681b",
+      "jsonld_graph_sha256": "89f365f0c6b1de5a06ebfb81bd8b6106062cc3054936855798639834c868e12c"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/utah",
+      "route": "/pws/state/utah",
+      "title": "Utah Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 515 active community water system s here. 71 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "081ab41994731af682c7c20f8f76a810c2af43533dbc68127493665c996ca490",
+      "jsonld_graph_sha256": "dd155f9340a8484e9983895be258db44c83e9875354566b40020847d1a59b964"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/vermont",
+      "route": "/pws/state/vermont",
+      "title": "Vermont Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 404 active community water system s here. 8 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "e811ba468a1a8461858bf996be862225f41787da0e3ade6ce77dd3b79f861413",
+      "jsonld_graph_sha256": "6233d7df7f3d1a4840d483020e1e0227d8bffc7f896499d61f67a9ae491257dc"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/virginia",
+      "route": "/pws/state/virginia",
+      "title": "Virginia Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,056 active community water system s here. 71 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "898c3554b8b3c8cc5c1e70a8a427cb28d697057e396e143f7df7dce87d2f80da",
+      "jsonld_graph_sha256": "1342a2c9d3ecf8f1c0f4b11b5cb6d888688d68f65066fa7e3967f8919aea5ae0"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/washington",
+      "route": "/pws/state/washington",
+      "title": "Washington Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 2,369 active community water system s here. 131 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "1262b3bf83cf7e3b7a1983a08e9bb67bc5dc32bf90d8bd4f517dac15d9f85a2e",
+      "jsonld_graph_sha256": "fe0cf76571be5ccc5dddddad8b314e1d222d1465cf2a9253cbcc80bbd41b3aa5"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/west-virginia",
+      "route": "/pws/state/west-virginia",
+      "title": "West Virginia Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 413 active community water system s here. 24 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "6c34c96e622e7454ade08d297a74180c70df368d607a2ad614799b675aef2300",
+      "jsonld_graph_sha256": "9276ff6a8516cd71747376e3ad8d6b868e91d28a641ce12d012074499b76f06d"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/wisconsin",
+      "route": "/pws/state/wisconsin",
+      "title": "Wisconsin Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 1,022 active community water system s here. 90 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "929db32051d54676b814ccb7d90ca4fa1d72a6ca2c5cd7705f02ece9ef1fe0e4",
+      "jsonld_graph_sha256": "dba9618efee5e3bc45381482e3c7c54665142ce326380983dc117f02e356c4ba"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws/state/wyoming",
+      "route": "/pws/state/wyoming",
+      "title": "Wyoming Water Systems: Lead, PFAS and Violations · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "EPA lists 325 active community water system s here. 11 of them serve more than 10,000 people, with lead, violation, and PFAS survey records below.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "832d974166ebe45b0db115d20318325d4fdfbbdb3268182e9115fe5b254f487d",
+      "jsonld_graph_sha256": "1ca7267ec769b16a8ddeb86c8dc39fb1e9922eb7b090c6b0d22a1fb201481db3"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/pws",
+      "route": "/pws",
+      "title": "Water Systems Directory · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "See what EPA’s records list for 49,342 active community water systems. Search by name or ID, browse by state, or start with your ZIP code.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.cdc.gov/drinking-water/about/how-to-read-drinking-water-quality-reports.html",
+        "https://www.epa.gov/ccr/ccr-information-consumers",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead"
+      ],
+      "substantive_body_sha256": "da60150d2fbba87850b32dc941ad7e5f187c7baf1f9173df2396fc4123ac04ea",
+      "jsonld_graph_sha256": "69bdd9f44918f5e7c632b7fee1facc6a58d32194855fdf80438545dba3fe1850"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/registry",
+      "route": "/registry",
+      "title": "Filter Certification Registry · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Match the model on your filter with the replacement cartridge you use. A product’s appearance here does not establish that it reduces a particular contaminant.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.nsf.org/gb/en/knowledge-library/nsf-ansi-58-reverse-osmosis-drinking-water-treatment-systems"
+      ],
+      "substantive_body_sha256": "25ecf75a1e60d8ac2b0961bfe364626bf3a9e427e4ce5247c85020f8af7d1fc2",
+      "jsonld_graph_sha256": "a8ca3cbdd5a38498dee923c7c1c52f3c826f2ff5575adaead8de681a0dc7d2fa"
+    },
+    {
+      "page_url": "https://www.taptoglass.com/standards/nsf-42-vs-53-vs-58-vs-372",
+      "route": "/standards/nsf-42-vs-53-vs-58-vs-372",
+      "title": "NSF/ANSI 42 vs. 53 vs. 58 vs. 372 (and 401): Lead Water Filter Standards · TapToGlass",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-22",
+      "answer_lead": "Only drinking water filters certified under NSF/ANSI 53 or NSF/ANSI 58 with an explicit lead reduction listing are verified to remove lead at the tap. NSF/ANSI 42 certifies aesthetic chlorine, taste, odor, and particulate reduction without testing health-effects lead removal. NSF/ANSI 372 verifies lead-free wetted hardware materials only, while NSF/ANSI 401 covers trace emerging compounds such as pharmaceuticals. Confirm both the exact filter housing model and replacement cartridge in an accredited public directory before relying on any lead reduction claim.",
+      "citations": [
+        "https://echo.epa.gov/tools/data-downloads",
+        "https://info.nsf.org/Certified/DWTU/",
+        "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+        "https://www.nsf.org/gb/en/knowledge-library/nsf-ansi-58-reverse-osmosis-drinking-water-treatment-systems"
+      ],
+      "substantive_body_sha256": "2b2a42a17f157df19e187564cfbd8826b01fb6ea17a0b814b16722561c152d41",
+      "jsonld_graph_sha256": "0376efb406febf891f6304611394c4c3560a0fd8d45d75ae83e4691b7641cc3f"
+    }
+  ]
+}

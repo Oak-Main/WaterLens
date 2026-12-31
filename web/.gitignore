@@ -1,5 +1,6 @@
 /node_modules
 /.next
+/.symbiotic-dist
 /out
 /build
 .DS_Store

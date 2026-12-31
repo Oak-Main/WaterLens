@@ -1,0 +1,60 @@
+name: Symbiotic AEO + GEO Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: symbiotic-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aeo-geo-lint:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies and build site
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Stage Symbiotic dist artifact
+        run: node scripts/stage-symbiotic-dist.mjs
+
+      - name: Capture PR diff
+        run: |
+          if [ -n "${{ github.event.pull_request.base.sha }}" ]; then
+            git diff "${{ github.event.pull_request.base.sha }}...HEAD" > /tmp/caller-pr.diff
+          else
+            git diff HEAD~1...HEAD > /tmp/caller-pr.diff || true
+          fi
+
+      - name: Run Symbiotic AEO + GEO Linter (AGL-001..AGL-006)
+        run: |
+          node scripts/aeo-geo-lint.mjs \
+            --workspace-dir . \
+            --dist-dir web/.symbiotic-dist \
+            --domain-id dom_taptoglass \
+            --canonical-origin https://www.taptoglass.com \
+            --vertical CALCULATOR_UTILITY \
+            --layout-lock-status STANDARD \
+            --diff-file /tmp/caller-pr.diff \
+            --report-out /tmp/aeo-geo-lint-report.json

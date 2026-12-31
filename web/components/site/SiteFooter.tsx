@@ -48,7 +48,7 @@ export function SiteFooter() {
             </Button>
           </div>
           {groups.map((g) => (
-            <div key={g.title}>
+            <div key={g.title} data-geo-methodology={g.title === "Data sources" ? "true" : undefined}>
               <h2 className="text-sm font-semibold text-ink-900 dark:text-white">
                 {g.title}
               </h2>

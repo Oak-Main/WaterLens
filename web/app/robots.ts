@@ -5,6 +5,18 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "ClaudeBot",
+        ],
+        allow: "/",
+        disallow: ["/api"],
+      },
+      {
         userAgent: "*",
         allow: "/",
         // /results is deliberately NOT disallowed: it carries a noindex

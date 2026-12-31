@@ -48,12 +48,13 @@ export function CitableSummaryHeader() {
           </span>
         </div>
 
-        <p className="aeo-bluf mt-4 max-w-4xl text-base leading-relaxed text-ink-800 dark:text-ink-100">
+        <p data-aeo-answer="true" className="aeo-bluf mt-4 max-w-4xl text-base leading-relaxed text-ink-800 dark:text-ink-100">
           TapToGlass matches five-digit US ZIP codes to community water systems and shows EPA’s lead, violation and PFAS survey records for each one, with zero accounts or personal data capture. Under the EPA Lead and Copper Rule Improvements (LCRI), public water systems face a 0.010 mg/L (10 ppb) 90th-percentile Lead Action Level beginning November 1, 2027, alongside a 0 mg/L Maximum Contaminant Level Goal (MCLG) rather than a numeric federal MCL. Households evaluating lead filters should verify NSF/ANSI 53 or 58 certification for their exact model and cartridge.
         </p>
 
         <aside
           aria-label="Key facts"
+          data-geo-provenance="true"
           className="aeo-key-facts mt-6"
         >
           <Card className="p-5 sm:p-6">

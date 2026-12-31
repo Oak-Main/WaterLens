@@ -64,6 +64,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const PRIMARY_SOURCE_CITATIONS = [
+  "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+  "https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead",
+  "https://echo.epa.gov/tools/data-downloads",
+  "https://info.nsf.org/Certified/DWTU/",
+];
+
+const INDEXNOW_KEY = "d390aee0a606d453b3585684871efd3e";
+
 const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -82,7 +91,18 @@ const siteJsonLd = {
       url: SITE_URL,
       description: SITE_DESC,
       publisher: { "@id": `${SITE_URL}/#organization` },
-
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      name: SITE_TITLE,
+      url: SITE_URL,
+      description: SITE_DESC,
+      dateModified: "2026-12-22",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      citation: PRIMARY_SOURCE_CITATIONS,
+      isBasedOn: PRIMARY_SOURCE_CITATIONS,
     },
   ],
 };
@@ -100,6 +120,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="indexnow-key" content={INDEXNOW_KEY} />
+        <link rel="alternate" type="application/json" href="/data/page-facts.json" />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script
           type="application/ld+json"
